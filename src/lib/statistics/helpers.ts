@@ -1,3 +1,5 @@
+export const PAID_STATISTICS_MARKETS = ["ou25", "btts", "double_chance"] as const;
+
 export type PickResult =
   | "pending"
   | "won"

@@ -294,7 +294,7 @@ export default function StatisticsDashboard({data, view}: Props) {
         <Link className={styles.leagueStatsLink} href="/statistics">STATISTICS CENTRE</Link>
       </div>
       <PerformanceSection eyebrow={free ? "FREE RECORD" : "MEMBER RECORD"} title={free ? "FREE PICKS" : "PAID PICKS"} summary={data.overall} markets={data.byMarket} months={data.byMonth} voids={data.voidPicks} />
-      <div className={styles.disclaimer}>Statistics use settled picks stored in the live database. ROI uses a fixed 1-unit stake per priced won/lost pick; VOID stakes are refunded and excluded from ROI. Units use published odds. Data timezone: Europe/Sofia.</div>
+      <div className={styles.disclaimer}>{!free && "Paid statistics cover Over/Under 2.5, BTTS and Double Chance. "}Statistics use settled picks stored in the live database. ROI uses a fixed 1-unit stake per priced won/lost pick; VOID stakes are refunded and excluded from ROI. Units use published odds. Data timezone: Europe/Sofia.</div>
     </main>
   );
 }

@@ -5,6 +5,7 @@ import {
   createAdminSupabaseClient,
 } from "@/lib/supabase/admin";
 import {
+  PAID_STATISTICS_MARKETS,
   sofiaMonthKey,
   summarizePerformance,
   type PerformanceRow,
@@ -22,7 +23,6 @@ type RecommendationRow =
     market:
       | "ou25"
       | "btts"
-      | "one_x_two"
       | "double_chance";
     selection: string;
   };
@@ -34,13 +34,7 @@ function db() {
 function marketBreakdown(
   rows: RecommendationRow[],
 ) {
-  const markets = [
-    "ou25",
-    "btts",
-    "double_chance",
-  ] as const;
-
-  return markets.map(
+  return PAID_STATISTICS_MARKETS.map(
     (market) => ({
       market,
       ...summarizePerformance(
@@ -106,7 +100,7 @@ async function loadRows(tier: StatisticsAccessTier): Promise<RecommendationRow[]
       .select("id,market,selection,odds,published_at,result_status,unit_profit")
       .order("published_at", { ascending: true }).order("id", { ascending: true })
       .range(offset, offset + 499);
-    if (tier === "paid") query = query.eq("access_tier", "paid");
+    if (tier === "paid") query = query.eq("access_tier", "paid").in("market", PAID_STATISTICS_MARKETS);
     const { data, error } = await query;
     if (error) throw new Error(`Could not load ${tier} statistics: ${error.message}`);
     rows.push(...(data ?? []).map((row: Omit<RecommendationRow, "access_tier">) => ({ ...row, access_tier: tier })));

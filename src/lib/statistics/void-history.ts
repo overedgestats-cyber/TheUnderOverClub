@@ -1,5 +1,6 @@
 import "server-only";
 
+import { PAID_STATISTICS_MARKETS } from "@/lib/statistics/helpers";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 
 export type VoidPickHistoryRow = {
@@ -53,7 +54,7 @@ export async function getVoidPickHistory(
       .order("id", { ascending: true })
       .range(offset, offset + 199);
 
-    if (tier === "paid") query = query.eq("access_tier", "paid");
+    if (tier === "paid") query = query.eq("access_tier", "paid").in("market", PAID_STATISTICS_MARKETS);
 
     const { data, error } = await query;
     if (error) throw new Error(`Could not load ${tier} VOID picks: ${error.message}`);
