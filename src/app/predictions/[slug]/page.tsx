@@ -63,6 +63,53 @@ function metricValue(team: TeamMetrics | undefined, key: keyof TeamMetrics) {
   return typeof value === "number" && Number.isFinite(value) ? value : undefined;
 }
 
+function describeGoalTrend(name: string, team: TeamMetrics | undefined, over: boolean) {
+  const rate = metricValue(team, over ? "over25Rate" : "under25Rate");
+  if (rate === undefined || rate < 0 || rate > 1) return null;
+
+  const games = metricValue(team, "games");
+  const goals = over ? "at least three goals" : "two goals or fewer";
+  if (games !== undefined && Number.isInteger(games) && games > 0) {
+    const matches = Math.round(rate * games);
+    if (Math.abs(matches / games - rate) < 0.001) {
+      return `${matches} of the ${games} ${name} matches in our pre-match sample finished with ${goals}.`;
+    }
+  }
+
+  return `${(rate * 100).toFixed(1)}% of ${name}’s matches in our pre-match sample finished with ${goals}.`;
+}
+
+function PickExplanation({ pick }: { pick: Prediction }) {
+  const selection = pick.selection.toLowerCase();
+  const over = selection.startsWith("over");
+  const under = selection.startsWith("under");
+  const trends = over || under ? [
+    describeGoalTrend(pick.home, pick.teamMetrics?.home, over),
+    describeGoalTrend(pick.away, pick.teamMetrics?.away, over),
+  ].filter(Boolean) : [];
+
+  const rank = pick.rank === 1
+    ? "This was our highest-ranked free pick among the matches our model analysed for that day’s slate."
+    : "This was our second-highest-ranked free pick among the matches our model analysed for that day’s slate.";
+
+  return (
+    <section className={styles.panel} aria-labelledby="why-picked">
+      <h2 id="why-picked">Why we picked this match</h2>
+      <p>
+        We picked {pick.selection} goals for {pick.home} vs {pick.away}.
+        {trends.length > 0 ? ` ${trends.join(" ")}` : ""}
+        {" "}The model estimated a {pick.modelProbabilityPct}% chance of the pick landing.
+      </p>
+      <p>
+        {rank} We ranked candidates by model confidence and used the estimated probability to break ties.
+        {pick.confidenceBand === "fallback"
+          ? ` At ${pick.confidencePct}% confidence, it was below our usual 75% threshold but still ranked high enough to make the slate.`
+          : ""}
+      </p>
+    </section>
+  );
+}
+
 function TeamStatistics({ pick }: { pick: Prediction }) {
   const home = pick.teamMetrics?.home;
   const away = pick.teamMetrics?.away;
@@ -151,6 +198,8 @@ export default async function FreePredictionPage({ params }: Props) {
           </div>
         </dl>
       </section>
+
+      <PickExplanation pick={pick} />
 
       <TeamStatistics pick={pick} />
 
