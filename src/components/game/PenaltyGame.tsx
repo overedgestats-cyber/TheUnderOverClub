@@ -4,6 +4,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 
@@ -115,6 +116,17 @@ export default function PenaltyGame() {
   const [loading, setLoading] = useState(true);
   const [shooting, setShooting] = useState(false);
   const [pendingZone, setPendingZone] = useState<ShotZone | null>(null);
+
+  // TUOC_SYNC_SHOT_V2: separate motion phase from persisted shot outcome.
+  const [animationPhase, setAnimationPhase] = useState<"idle" | "launch" | "dive" | "reset">("idle");
+  const animationTimers = useRef<number[]>([]);
+
+  useEffect(() => {
+    const scheduledTimers = animationTimers.current;
+    return () => {
+      scheduledTimers.forEach((timer) => window.clearTimeout(timer));
+    };
+  }, []);
   const [error, setError] = useState<string | null>(null);
   const [lastResult, setLastResult] = useState<ShotResult | null>(null);
   const [sofiaTime, setSofiaTime] = useState("");
@@ -174,8 +186,11 @@ export default function PenaltyGame() {
 
     setShooting(true);
     setPendingZone(zone);
+    setAnimationPhase("launch");
     setLastResult(null);
     setError(null);
+
+    let confirmedByServer = false;
 
     try {
       const response = await fetch("/api/game/shoot", {
@@ -205,6 +220,8 @@ export default function PenaltyGame() {
 
       const result = json.result as ShotResult;
       setLastResult(result);
+      confirmedByServer = true;
+      setAnimationPhase("dive");
 
       setState((previous) => {
         if (!previous) return previous;
@@ -239,23 +256,45 @@ export default function PenaltyGame() {
           : "Shot failed",
       );
     } finally {
-      window.setTimeout(() => {
-        setShooting(false);
+      if (confirmedByServer) {
+        // Hold the confirmed dive briefly before resetting both sprites.
+        animationTimers.current.push(window.setTimeout(() => {
+          setAnimationPhase("reset");
+          setPendingZone(null);
+        }, 520));
+        animationTimers.current.push(window.setTimeout(() => {
+          setAnimationPhase("idle");
+          setShooting(false);
+        }, 850));
+      } else {
+        // Failed requests must not consume a displayed attempt or show a save.
+        setAnimationPhase("reset");
         setPendingZone(null);
-      }, 950);
+        animationTimers.current.push(window.setTimeout(() => {
+          setAnimationPhase("idle");
+          setShooting(false);
+        }, 280));
+      }
     }
   };
 
+  // Ball and goalkeeper launch in the same React render on click.
+  // Final keeper position always comes from the verified server response.
   const activeZone =
-    pendingZone ?? lastResult?.shotZone ?? null;
+    animationPhase === "launch" || animationPhase === "dive"
+      ? pendingZone ?? lastResult?.shotZone ?? null
+      : null;
 
   const ballClass = activeZone
     ? styles[`ball_${activeZone}`]
     : styles.ballStart;
 
-  const keeperClass = lastResult
-    ? styles[`keeper_${lastResult.keeperZone}`]
-    : styles.keeper_center;
+  const keeperClass =
+    animationPhase === "launch"
+      ? `${styles.keeper_center} ${styles.keeperInstantReaction}`
+      : animationPhase === "dive" && lastResult
+        ? styles[`keeper_${lastResult.keeperZone}`]
+        : styles.keeper_center;
 
   const resultText = useMemo(() => {
     if (!lastResult) return null;
@@ -359,17 +398,19 @@ export default function PenaltyGame() {
                 <PixelBall />
               </div>
 
-              <div className={styles.actionPrompt}>
-                <span>‹</span>
-                <strong>
-                  {shooting
-                    ? "SHOT IN PROGRESS..."
-                    : state.attemptsRemaining > 0
-                      ? "CLICK A TARGET TO SHOOT"
-                      : "DAILY SHOOTOUT COMPLETE"}
-                </strong>
-                <span>›</span>
-              </div>
+            </div>
+
+            {/* TUOC_GAME_LAYOUT_V1 */}
+            <div className={styles.actionPrompt}>
+              <span>‹</span>
+              <strong>
+                {shooting
+                  ? "SHOT IN PROGRESS..."
+                  : state.attemptsRemaining > 0
+                    ? "CLICK A TARGET TO SHOOT"
+                    : "DAILY SHOOTOUT COMPLETE"}
+              </strong>
+              <span>›</span>
             </div>
 
             <div

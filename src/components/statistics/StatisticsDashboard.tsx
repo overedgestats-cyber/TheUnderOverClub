@@ -1,5 +1,9 @@
 "use client";
 
+
+
+import type { VoidPickHistoryRow } from "@/lib/statistics/void-history";
+import VoidHistoryPanel from "@/components/statistics/VoidHistoryPanel";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -35,6 +39,7 @@ type MonthSummary = PerformanceSummary & {
 };
 
 type StatisticsPayload = {
+  voidPicks?: VoidPickHistoryRow[];
   overall: PerformanceSummary;
   byMarket?: MarketSummary[];
   byMonth?: MonthSummary[];
@@ -105,12 +110,14 @@ function PerformanceSection({
   summary,
   markets,
   months,
+  voids,
 }: {
   title: string;
   eyebrow: string;
   summary: PerformanceSummary;
   markets?: MarketSummary[];
   months?: MonthSummary[];
+  voids?: VoidPickHistoryRow[];
 }) {
   const hasSettledPicks = summary.settledPicks > 0;
 
@@ -123,7 +130,7 @@ function PerformanceSection({
         </div>
 
         <div className={styles.recordBadge}>
-          {summary.settledPicks} SETTLED · {summary.pendingPicks} PENDING
+          {summary.settledPicks} SETTLED · {summary.void} VOID · {summary.pendingPicks} PENDING
         </div>
       </div>
 
@@ -152,6 +159,7 @@ function PerformanceSection({
           tone="blue"
         />
 
+        {title !== "FREE PICKS" && (
         <MetricCard
           icon="▲"
           label="SETTLED PICKS"
@@ -161,6 +169,15 @@ function PerformanceSection({
           }`}
           tone="green"
         />
+        )}
+        <MetricCard
+          icon="◇"
+          label="VOID PICKS"
+          value={String(summary.void)}
+          sub="Stake refunded · 0 units P/L"
+          tone="neutral"
+        />
+
 
         <MetricCard
           icon="◆"
@@ -212,7 +229,7 @@ function PerformanceSection({
               <span>ROI</span>
             </div>
 
-            {markets.map((row) => (
+            {markets.filter((row) => row.market !== "one_x_two").map((row) => (
               <div className={styles.tableRow} key={row.market}>
                 <strong>
                   {MARKET_LABELS[row.market] ?? row.market.toUpperCase()}
@@ -261,6 +278,7 @@ function PerformanceSection({
           )}
         </div>
       ) : null}
+          <VoidHistoryPanel picks={voids ?? []} />
     </section>
   );
 }
@@ -316,6 +334,7 @@ export default function StatisticsDashboard({ free, paid }: Props) {
           summary={free.overall}
           markets={free.byMarket}
           months={free.byMonth}
+          voids={free.voidPicks}
         />
       ) : null}
 
@@ -326,12 +345,13 @@ export default function StatisticsDashboard({ free, paid }: Props) {
           summary={paid.overall}
           markets={paid.byMarket}
           months={paid.byMonth}
+          voids={paid.voidPicks}
         />
       ) : null}
 
       <div className={styles.disclaimer}>
         Statistics use settled picks stored in the live database. ROI uses a
-        fixed 1-unit stake per priced settled pick. Units use published odds.
+        fixed 1-unit stake per priced won/lost pick; VOID stakes are refunded and excluded from ROI. Units use published odds.
         Data timezone: Europe/Sofia.
       </div>
     </div>

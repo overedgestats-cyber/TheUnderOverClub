@@ -18,7 +18,6 @@ export const metadata: Metadata = {
   description:
     "Data-led football predictions, free Over/Under 2.5 picks when value qualifies, members-only picks, and transparent win rate and ROI statistics.",
   category: "sports",
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_GB",

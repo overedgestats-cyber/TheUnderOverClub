@@ -132,10 +132,11 @@ function TeamBadge({
 }
 
 export default function PaidPicksBoard({
-  picks,
+  picks: incomingPicks,
 }: {
   picks: PaidPick[];
 }) {
+  const picks = incomingPicks.filter((pick) => !["one_x_two", "1x2", "match_winner"].includes(pick.market.toLowerCase()));
   const [
     filter,
     setFilter,
@@ -256,7 +257,7 @@ export default function PaidPicksBoard({
     <div className={styles.boardLayout}>
       <section className={styles.board}>
         <div className={styles.filters}>
-          {filters.map(
+          {filters.filter((item) => item.key !== "one_x_two").map(
             (item) => (
               <button
                 key={item.key}

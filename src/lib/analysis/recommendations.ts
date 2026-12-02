@@ -4,6 +4,7 @@
 import {
   calculateMarketConfidence,
 } from "@/lib/analysis/confidence";
+import type { V4Live } from "@/lib/analysis/v4-one-x-two.mjs";
 import type {
   ConsensusOdd,
   MarketKey,
@@ -206,7 +207,7 @@ export function oneXTwoSanityReason({
   return null;
 }
 
-export function buildRecommendationCandidates({
+function buildRecommendationCandidatesWithLegacy1X2({
   probabilities,
   components,
   consensusOdds,
@@ -214,6 +215,7 @@ export function buildRecommendationCandidates({
   home,
   away,
   headToHead,
+  oneXTwoV4,
 }: {
   probabilities: MatchProbabilities;
   components: ProbabilityComponents;
@@ -222,6 +224,7 @@ export function buildRecommendationCandidates({
   home: TeamAnalysis;
   away: TeamAnalysis;
   headToHead: HeadToHeadSummary;
+  oneXTwoV4?: V4Live;
 }): RecommendationCandidate[] {
   const oddsMap = new Map(
     consensusOdds.map((odd) => [
@@ -235,7 +238,38 @@ export function buildRecommendationCandidates({
       probabilities,
     ),
   )
-    .map((selection) => {
+    .map((baseSelection) => {
+      // Legacy V2 determines the most probable outcome first; V4 instead
+      // chooses the highest expected-return qualifying outcome across all 3.
+      // Exactly one 1X2 candidate is still returned per fixture for storage.
+      const useV4 = baseSelection.market === "one_x_two" && !!oneXTwoV4;
+      // Confidence uses the strength-adjusted V3B component probabilities.
+      const v4Components: ProbabilityComponents = useV4
+        ? {
+            poisson: { ...components.poisson, oneXTwo: oneXTwoV4!.poisson ?? components.poisson.oneXTwo },
+            empirical: { ...components.empirical, oneXTwo: oneXTwoV4!.empirical ?? components.empirical.oneXTwo },
+          }
+        : components;
+      // Evaluate confidence and fair value for every H/D/A candidate,
+      // BEFORE choosing the highest expected-return outcome.
+      const v4FullyQualified = useV4
+        ? oneXTwoV4!.candidates.filter((candidate) => {
+            if (!candidate.qualifies || candidate.modelProbability === null ||
+                candidate.fairEdge === null || candidate.fairEdge < MINIMUM_VALUE_EDGE) return false;
+            const confidence = calculateMarketConfidence({
+              market: "one_x_two", selection: candidate.selection,
+              modelProbability: candidate.modelProbability, dataQuality,
+              components: v4Components, home, away, headToHead,
+            }).confidence;
+            return confidence >= MINIMUM_CONFIDENCE;
+          }).sort((a, b) => (b.expectedReturn ?? -Infinity) - (a.expectedReturn ?? -Infinity))
+        : [];
+      const v4Choice = useV4
+        ? v4FullyQualified[0] ?? oneXTwoV4!.trackingCandidate
+        : null;
+      const selection = useV4 && v4Choice
+        ? { ...baseSelection, selection: v4Choice.selection, probability: v4Choice.modelProbability ?? 0 }
+        : baseSelection;
       const odd = oddsMap.get(
         `${selection.market}:${selection.selection}`,
       );
@@ -250,7 +284,7 @@ export function buildRecommendationCandidates({
             selection.selection,
           modelProbability,
           dataQuality,
-          components,
+          components: v4Components,
           home,
           away,
           headToHead,
@@ -318,6 +352,15 @@ export function buildRecommendationCandidates({
         );
       }
 
+      // V4-specific qualification must fail closed, even when the old
+      // thresholds happen to pass for a rejected candidate.
+      if (useV4) {
+        if (!v4Choice || v4FullyQualified.length === 0) {
+          rejectionReasons.push("V4 team-strength qualification failed");
+          if (v4Choice) rejectionReasons.push(...v4Choice.rejectionReasons);
+        }
+      }
+
       const sanityReason =
         oneXTwoSanityReason({
           market:
@@ -378,3 +421,9 @@ export function buildRecommendationCandidates({
     });
 }
 
+
+
+// New predictions only. Historic 1X2 settlement remains available.
+export function buildRecommendationCandidates(...args: Parameters<typeof buildRecommendationCandidatesWithLegacy1X2>): ReturnType<typeof buildRecommendationCandidatesWithLegacy1X2> {
+  return buildRecommendationCandidatesWithLegacy1X2(...args).filter(candidate => candidate.market !== 'one_x_two');
+}

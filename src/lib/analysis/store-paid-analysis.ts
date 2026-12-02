@@ -11,7 +11,6 @@ import type {
 const REQUIRED_MARKETS: MarketKey[] = [
   "ou25",
   "btts",
-  "one_x_two",
   "double_chance",
 ];
 
@@ -69,12 +68,12 @@ function adminDb() {
   return createAdminSupabaseClient() as any;
 }
 
-function assertFourMarkets(
+function assertThreeMarkets(
   candidates: RecommendationCandidate[],
 ) {
-  if (candidates.length !== 4) {
+  if (candidates.length !== 3) {
     throw new Error(
-      `Expected 4 strongest market candidates, received ${candidates.length}`,
+      `Expected 3 strongest market candidates, received ${candidates.length}`,
     );
   }
 
@@ -440,7 +439,7 @@ function buildSnapshotRows({
   >;
   capturedAt: string;
 }) {
-  assertFourMarkets(
+  assertThreeMarkets(
     analysis.recommendations,
   );
 
@@ -509,7 +508,9 @@ function buildSnapshotRows({
           candidate.rejectionReasons,
 
         model_version:
-          analysis.model.version,
+          candidate.market === "one_x_two"
+            ? analysis.model.oneXTwoModel
+            : analysis.model.version,
 
         analysis_snapshot: {
           model: analysis.model,
@@ -524,6 +525,8 @@ function buildSnapshotRows({
             analysis.shadowV3,
           shadowV3b:
             analysis.shadowV3b,
+          oneXTwoV4:
+            analysis.oneXTwoV4,
           home: analysis.home,
           away: analysis.away,
           headToHead:
@@ -752,9 +755,9 @@ async function saveFixtureAnalysis({
       );
   }
 
-  if (snapshots.length !== 4) {
+  if ((snapshots.length !== 3 && snapshots.length !== 4)) {
     throw new Error(
-      `Expected exactly 4 frozen tracking snapshots for ${fixture.home_team_name} vs ${fixture.away_team_name}; found ${snapshots.length}`,
+      `Expected 3 new or 4 historical frozen tracking snapshots for ${fixture.home_team_name} vs ${fixture.away_team_name}; found ${snapshots.length}`,
     );
   }
 
@@ -814,7 +817,7 @@ async function saveFixtureAnalysis({
       fixture.provider_fixture_id,
     match:
       `${fixture.home_team_name} vs ${fixture.away_team_name}`,
-    trackingRows: 4,
+    trackingRows: snapshots.length,
     officialPicks:
       officialRows.length,
     createdSnapshots,
@@ -837,7 +840,7 @@ export async function previewPaidAnalysisStorage(
         fixture.provider_fixture_id,
       );
 
-    assertFourMarkets(
+    assertThreeMarkets(
       analysis.recommendations,
     );
 
@@ -856,7 +859,7 @@ export async function previewPaidAnalysisStorage(
         `${fixture.home_team_name} vs ${fixture.away_team_name}`,
       competition:
         fixture.competition_name,
-      trackingRows: 4,
+      trackingRows: 3,
       thresholdPassing:
         analysis.recommendations.filter(
           (candidate) =>
@@ -892,7 +895,7 @@ export async function previewPaidAnalysisStorage(
     fixtureCount:
       fixtures.length,
     trackingRows:
-      fixtures.length * 4,
+      fixtures.length * 3,
     officialPickCount:
       matches.reduce(
         (sum, match) =>
@@ -986,7 +989,7 @@ export async function storePaidAnalysis(
     fixtureCount:
       fixtures.length,
     trackingRows:
-      fixtures.length * 4,
+      results.reduce((sum, row) => sum + row.trackingRows, 0),
     officialPickCount:
       recommendationCount,
     immutable: true,

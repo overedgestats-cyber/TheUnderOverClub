@@ -1,4 +1,5 @@
 import { auth } from "@clerk/nextjs/server";
+import { pageMetadata } from "@/lib/seo/metadata";
 import Link from "next/link";
 
 import { getConfiguredPlans } from "@/lib/stripe/plans";
@@ -7,6 +8,12 @@ import TrustStrip from "@/components/retro/TrustStrip";
 import TrackedCheckoutForm from "@/components/analytics/TrackedCheckoutForm";
 
 import styles from "./subscription.module.css";
+
+export const metadata = pageMetadata(
+  "Football Picks Membership | Daily, Weekly & Monthly Plans",
+  "Unlock premium football predictions covering Over/Under 2.5, BTTS, 1X2 and Double Chance. Explore Daily Pass, Weekly, Monthly and Yearly plans.",
+  "/subscription",
+);
 
 export const dynamic = "force-dynamic";
 

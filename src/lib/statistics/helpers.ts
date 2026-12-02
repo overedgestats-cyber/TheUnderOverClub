@@ -1,4 +1,4 @@
-﻿export type PickResult =
+export type PickResult =
   | "pending"
   | "won"
   | "lost"
@@ -161,32 +161,25 @@ export function summarizePerformance(
   const resolved =
     won + lost;
 
-  const settledRows =
-    rows.filter(
-      (row) =>
-        row.result_status !==
-        "pending",
-    );
+  // A void selection returns the stake, so it does not count
+  // as money risked in the ROI denominator. Pending and unpriced
+  // selections are excluded as well.
+  const pricedResolved = rows.filter(
+    (row) =>
+      (row.result_status === "won" || row.result_status === "lost") &&
+      row.odds !== null &&
+      Number.isFinite(Number(row.odds)) &&
+      Number(row.odds) > 1 &&
+      row.unit_profit !== null &&
+      Number.isFinite(Number(row.unit_profit)),
+  );
 
-  const pricedSettled =
-    settledRows.filter(
-      (row) =>
-        row.odds !== null &&
-        row.unit_profit !== null,
-    );
+  const unitsProfit = pricedResolved.reduce(
+    (sum, row) => sum + Number(row.unit_profit),
+    0,
+  );
 
-  const unitsProfit =
-    pricedSettled.reduce(
-      (sum, row) =>
-        sum +
-        Number(
-          row.unit_profit ?? 0,
-        ),
-      0,
-    );
-
-  const totalStakeUnits =
-    pricedSettled.length;
+  const totalStakeUnits = pricedResolved.length;
 
   const oddsRows =
     rows.filter(

@@ -112,12 +112,6 @@ export default function PrivacyPage() {
           theunderoverclub@gmail.com
         </a>.
       </p>
-
-      <div style={{ marginTop: 22, padding: 18, border: "1px solid #2c6846", background: "#0a1b11", color: "#b7c6bc" }}>
-        Before launch at scale, add the confirmed legal identity and contact
-        details of the data controller and, if applicable, the competent
-        supervisory-authority information.
-      </div>
     </LegalShell>
   );
 }

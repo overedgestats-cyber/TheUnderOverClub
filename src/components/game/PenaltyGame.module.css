@@ -149,10 +149,10 @@
   height: 112px;
   pointer-events: none;
   transition:
-    left 0.46s steps(5, end),
-    top 0.46s steps(5, end),
-    bottom 0.46s steps(5, end),
-    transform 0.46s steps(5, end);
+    left 0.26s steps(5, end),
+    top 0.26s steps(5, end),
+    bottom 0.26s steps(5, end),
+    transform 0.26s steps(5, end);
 }
 
 .keeper_center {
@@ -297,10 +297,10 @@
     inset -7px -7px 0 #b9b9b0;
   pointer-events: none;
   transition:
-    left 0.52s steps(6, end),
-    top 0.52s steps(6, end),
-    width 0.52s steps(6, end),
-    transform 0.52s steps(6, end);
+    left 0.30s steps(6, end),
+    top 0.30s steps(6, end),
+    width 0.30s steps(6, end),
+    transform 0.30s steps(6, end);
 }
 
 .ballPatchCenter,
@@ -793,3 +793,152 @@
   text-shadow: 2px 2px 0 #000;
   pointer-events: none;
 }
+
+/* TUOC_GAME_LAYOUT_V1_BEGIN */
+/* Keep the stadium image pixel-perfect; move status text to its own row. */
+.page {
+  overflow: visible;
+}
+
+.gamePanel {
+  overflow: hidden; /* Clip only the intentionally enlarged mobile stage. */
+}
+
+/* Fit the pitch above the result strip on shorter desktop displays. */
+@media (min-width: 761px) {
+  .scene {
+    width: min(100%, max(680px, calc(193.18dvh - 454px)));
+    margin-inline: auto;
+  }
+}
+
+/* A smaller, proportional football; its flight positions remain unchanged. */
+.ball {
+  width: clamp(52px, 5.8vw, 76px);
+}
+
+.ballStart {
+  top: 73%;
+}
+
+.ball_top_left,
+.ball_top_right,
+.ball_center,
+.ball_bottom_left,
+.ball_bottom_right {
+  width: 28px;
+}
+
+/* Status message is outside the field, never covering the ball or targets. */
+.actionPrompt {
+  position: relative;
+  z-index: 1;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 11px 14px;
+  border: 0;
+  border-top: 2px solid #30383e;
+  display: grid;
+  grid-template-columns: minmax(18px, 1fr) minmax(0, auto) minmax(18px, 1fr);
+  align-items: center;
+  justify-content: stretch;
+  gap: 10px;
+  background: #071016;
+  color: #f5f2e8;
+  text-align: center;
+  white-space: normal;
+  font-size: clamp(8px, 1vw, 11px);
+  line-height: 1.5;
+}
+
+.actionPrompt > span:first-child { text-align: left; }
+.actionPrompt > span:last-child { text-align: right; }
+.actionPrompt > strong { overflow-wrap: anywhere; }
+
+.topBar { flex-wrap: wrap; }
+
+.attempts {
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+}
+
+@media (max-width: 760px) {
+  /* Enlarge the stadium so all five targets remain realistically tappable.
+     The center of the goal is at ~52.7% of the source image width. */
+  .scene {
+    position: relative;
+    width: max(100%, 570px);
+    max-width: none;
+    left: 50%;
+    transform: translateX(-52.7%);
+    margin: 0;
+  }
+
+  /* Independent scale leaves the keeper's existing dive transforms intact. */
+  .keeperWrap { scale: 0.70; }
+
+  .target { min-height: 44px; }
+  .target_center { min-height: 44px; }
+
+  .ball { width: 52px; }
+  .ball_top_left,
+  .ball_top_right,
+  .ball_center,
+  .ball_bottom_left,
+  .ball_bottom_right { width: 23px; }
+
+  .actionPrompt {
+    grid-template-columns: 18px minmax(0, 1fr) 18px;
+    min-height: 52px;
+    padding: 10px 12px;
+    font-size: 9px;
+  }
+
+  .actionPrompt > span { font-size: 17px; }
+  .centerTargetLabel { font-size: 10px; }
+  .topBar { row-gap: 6px; }
+  .topBar strong { font-size: 9px; }
+  .topBar > span { font-size: 8px; }
+}
+
+@media (max-width: 390px) {
+  .actionPrompt { padding: 10px 8px; }
+  .topBar { padding-inline: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ball, .keeperWrap { transition: none; }
+}
+/* TUOC_GAME_LAYOUT_V1_END */
+
+/* TUOC immediate goalkeeper reaction — cosmetic only, no gameplay or probability changes. */
+.keeperInstantReaction {
+  animation: tuocKeeperImmediateLaunch 0.32s steps(5, end) both;
+}
+
+@keyframes tuocKeeperImmediateLaunch {
+  0% { transform: translateX(-50%) translateY(0); }
+  25% { transform: translateX(-50%) translateY(-7px); }
+  65% { transform: translateX(-50%) translateY(-23px); }
+  100% { transform: translateX(-50%) translateY(-17px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keeperInstantReaction { animation: none; }
+}
+
+/* TUOC_PIXEL_BALL_V1 — Exact user-provided football sprite; removed green background. */
+.ball {
+  border: 0;
+  border-radius: 0;
+  background: transparent url('/game/tuoc-pixel-ball.png') center / contain no-repeat;
+  box-shadow: none;
+  image-rendering: pixelated;
+}
+/* Hide the old CSS football patches; the new ball is the PNG sprite. */
+.ball > span { display: none !important; }
+
+/* TUOC_SYNC_SHOT_V2: Reset sprites to start after the outcome has been confirmed. */

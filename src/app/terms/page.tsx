@@ -111,12 +111,6 @@ export default function TermsPage() {
           theunderoverclub@gmail.com
         </a>.
       </p>
-
-      <div style={{ marginTop: 22, padding: 18, border: "1px solid #2c6846", background: "#0a1b11", color: "#b7c6bc" }}>
-        Before scaling paid advertising, add the legal name, business address
-        and any required company/VAT identification details for the operator
-        once those details are confirmed.
-      </div>
     </LegalShell>
   );
 }

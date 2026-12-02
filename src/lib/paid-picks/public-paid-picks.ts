@@ -313,8 +313,9 @@ export async function getPaidPicks(
     );
   }
 
-  const rows =
-    (recommendationData ?? []) as RecommendationRow[];
+  const rows = (recommendationData ?? []).filter((row: RecommendationRow) =>
+    !['one_x_two', '1x2', 'match_winner'].includes(String(row.market).toLowerCase())
+  ) as RecommendationRow[];
 
   /*
    * Re-check the CURRENT 1X2 safety rules on read.

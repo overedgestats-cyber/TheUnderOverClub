@@ -1,3 +1,4 @@
+import { getVoidPickHistory } from "@/lib/statistics/void-history";
 import "server-only";
 
 import {
@@ -36,7 +37,6 @@ function marketBreakdown(
   const markets = [
     "ou25",
     "btts",
-    "one_x_two",
     "double_chance",
   ] as const;
 
@@ -138,7 +138,7 @@ export async function getRecommendationStatistics(
       winRate:
         "wins / (wins + losses); voids excluded",
       roi:
-        "net unit profit / priced settled stakes",
+        "net unit profit / priced won-or-lost stakes; voids and pending picks excluded",
       unitsProfit:
         "win = odds - 1, loss = -1, void = 0; unpriced Free Picks excluded from unit/ROI calculations",
     },
@@ -148,6 +148,7 @@ export async function getRecommendationStatistics(
       marketBreakdown(rows),
     byMonth:
       monthBreakdown(rows),
+    voidPicks: await getVoidPickHistory(accessTier),
   };
 }
 

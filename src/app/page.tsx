@@ -1,10 +1,17 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 import { getPublicFreePicks } from "@/lib/free-picks/public-free-picks";
 
 import RetroHero from "@/components/retro/RetroHero";
 import TrustStrip from "@/components/retro/TrustStrip";
 import styles from "./home.module.css";
+
+export const metadata = pageMetadata(
+  "Football Predictions, Free Picks & ROI Statistics",
+  "Explore free Over/Under 2.5 football picks, premium match analysis and transparent Free and Paid Picks ROI statistics at The Under Over Club.",
+  "/",
+);
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;

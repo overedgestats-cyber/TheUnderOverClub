@@ -13,6 +13,7 @@ import { buildRecommendationCandidates } from "@/lib/analysis/recommendations";
 import { analyzeTeamForm } from "@/lib/analysis/team-form";
 import { buildPaidV3Shadow } from "@/lib/analysis/shadow-v3";
 import { buildPaidV3bShadow } from "@/lib/analysis/shadow-v3b";
+import { buildOneXTwoV4Live } from "@/lib/analysis/v4-one-x-two.mjs";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 
 type FixtureRow = {
@@ -246,8 +247,21 @@ export async function analyzePaidFixture(
     ) / 2,
   );
 
+  // V4 probabilities are calculated exclusively from V3B team strength.
+  // Bookmaker quotations are used for value/qualification, not to form probabilities.
+  const oneXTwoV4 = buildOneXTwoV4Live({
+    v3b: shadowV3b,
+    consensusOdds,
+    dataQuality,
+    capturedAt: new Date().toISOString(),
+    fixtureKickoff: fixture.kickoff_at,
+  });
+  // Emergency rollback: set PAID_1X2_V4_ENABLED=false and redeploy.
+  const oneXTwoV4Enabled = process.env.PAID_1X2_V4_ENABLED !== "false";
+
   const recommendations =
     buildRecommendationCandidates({
+      oneXTwoV4: oneXTwoV4Enabled ? oneXTwoV4 : undefined,
       probabilities,
       components,
       consensusOdds,
@@ -262,6 +276,7 @@ export async function analyzePaidFixture(
     model: {
       version:
         "paid-confidence-v2",
+      oneXTwoModel: oneXTwoV4Enabled ? "paid-1x2-v4-live" : "paid-confidence-v2",
       sampleMatches: 12,
       expectedGoalsType:
         "internal statistical estimate",
@@ -288,6 +303,7 @@ export async function analyzePaidFixture(
       components,
     shadowV3,
     shadowV3b,
+    oneXTwoV4,
     consensusOdds,
     recommendations,
     qualifyingRecommendations:
