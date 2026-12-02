@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import RetroHero from "@/components/retro/RetroHero";
@@ -83,20 +84,19 @@ export default function AboutPage() {
         variant="green"
       />
 
-      <section className={styles.statusStrip} aria-label="Our values">
-        <div><span className={styles.green}>▥</span><p><small>APPROACH</small><strong>STATISTICS</strong></p></div>
-        <div><span className={styles.gold}>◆</span><p><small>SELECTION</small><strong>VALUE</strong></p></div>
-        <div><span className={styles.blue}>◎</span><p><small>PERFORMANCE</small><strong>ROI</strong></p></div>
-        <div><span className={styles.purple}>◇</span><p><small>PHILOSOPHY</small><strong>TRANSPARENCY</strong></p></div>
-      </section>
-
       <section className={styles.panel}>
         <div className={styles.panelTitle}>
           <div><span>★</span><h2>OUR STORY</h2></div>
           <strong>FOOTBALL + DATA</strong>
         </div>
         <div className={styles.intro}>
-          <div className={styles.introBadge}>TUOC</div>
+          <Image
+            className={styles.introLogo}
+            src="/brand/under-over-club-logo.png"
+            alt="The Under Over Club logo"
+            width={150}
+            height={150}
+          />
           <div>
             <h1>BUILT FOR FANS WHO LOOK BEYOND THE SCORELINE.</h1>
             <p>
@@ -120,33 +120,16 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <figure style={{
-        margin: 0,
-        overflow: "hidden",
-        border: "3px solid var(--retro-line)",
-        background: "#05080b",
-        boxShadow: "inset 0 0 0 2px #020304, 4px 4px 0 #000",
-      }}>
-        <img
-          src="/brand/about-club-wales.jpg"
-          alt="Wales football players celebrating with a banner reading Stats. Goals. Profit. In that Order."
-          loading="lazy"
-          decoding="async"
-          style={{
-            display: "block",
-            width: "100%",
-            height: "auto",
-          }}
-        />
-        <figcaption style={{
-          padding: "14px 18px",
-          color: "var(--retro-cream)",
-          fontSize: "12px",
-          letterSpacing: "0.05em",
-          textAlign: "center",
-        }}>
-          STATS. GOALS. PROFIT. IN THAT ORDER.
-        </figcaption>
+      <figure className={styles.clubPhoto}>
+        <div className={styles.clubPhotoImage}>
+          <img
+            src="/brand/about-club-wales.jpg"
+            alt="Wales football players celebrating with a banner reading Stats. Goals. Profit. In that Order."
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <figcaption>STATS. GOALS. PROFIT. IN THAT ORDER.</figcaption>
       </figure>
 
       <section className={styles.panel}>
