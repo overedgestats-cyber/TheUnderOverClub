@@ -405,41 +405,6 @@ export default function TodayFreePicks({
 
         <aside className={styles.sideRail}>
           <article className={styles.sideCard}>
-            <span>
-              FREE PICKS TODAY
-            </span>
-
-            <div className={styles.hearts}>
-              <b>♥</b>
-              <b>♥</b>
-              <strong>
-                {data.picks.length} / 2
-              </strong>
-            </div>
-
-            <p>
-              {data.picks.length === 2
-                ? "TODAY'S FREE SLATE IS PUBLISHED."
-                : "WAITING FOR THE NEXT COMPLETE SLATE."}
-            </p>
-          </article>
-
-          <article className={styles.sideCard}>
-            <span className={styles.purpleTitle}>
-              SLATE DATE
-            </span>
-            <div className={styles.clock}>
-              ◷
-            </div>
-            <strong className={styles.dateValue}>
-              {formatDate(
-                data.displayDate,
-              )}
-            </strong>
-            <p>EUROPE / SOFIA</p>
-          </article>
-
-          <article className={styles.sideCard}>
             <span className={styles.goldTitle}>
               MODEL RULES
             </span>
