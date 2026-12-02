@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { guideArticles } from "@/lib/guides/articles";
+import { leagueLinks, statisticsLinks } from "@/lib/seo-stats/navigation";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://www.theunderoverclub.com";
@@ -22,11 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/`, changeFrequency: "daily", priority: 1 },
     { url: `${base}/today`, changeFrequency: "daily", priority: 0.9 },
     { url: `${base}/statistics`, changeFrequency: "daily", priority: 0.8 },
-    {
-      url: `${base}/stats/over-2-5-leagues`,
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
+    ...statisticsLinks.map(item => ({url: base+item.href, changeFrequency:"daily" as const, priority:0.8})),
+    ...leagueLinks.map(item => ({url:base+"/statistics/leagues/"+item.slug,changeFrequency:"daily" as const,priority:0.8})),
     { url: `${base}/subscription`, changeFrequency: "monthly", priority: 0.8 },
     ...guidePages,
     { url: `${base}/about`, changeFrequency: "monthly", priority: 0.7 },

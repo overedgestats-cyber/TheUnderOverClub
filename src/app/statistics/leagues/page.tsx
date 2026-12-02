@@ -1,0 +1,6 @@
+import Link from "next/link";
+import {pageMetadata} from "@/lib/seo/metadata";
+import {leagueLinks,marketLinks} from "@/lib/seo-stats/navigation";
+import styles from "../centre.module.css";
+export const metadata = pageMetadata("Football League Statistics | Goals & BTTS","Explore current-season football league goal and BTTS statistics across ten European leagues.","/statistics/leagues");
+export default function LeaguesPage(){return <main className={styles.page}><nav className={styles.crumbs}><Link href="/statistics">Statistics Centre</Link> / League statistics</nav><header className={styles.hero}><span className={styles.eyebrow}>CURRENT SEASON</span><h1>Football League Statistics</h1><p>Compare completed matches by goals, both teams to score and scoring averages.</p></header><nav className={styles.nav}>{marketLinks.map(m=><Link key={m.slug} href={"/statistics/leagues/"+m.slug}>{m.name}</Link>)}</nav><section><h2 className={styles.heading}>Explore by league</h2><div className={styles.grid}>{leagueLinks.map(l=><Link key={l.slug} className={styles.card} href={"/statistics/leagues/"+l.slug}><span className={styles.eyebrow}>{l.country}</span><h3>{l.name}</h3><p>Over 2.5, Under 2.5, BTTS and average goals.</p><span className={styles.arrow}>View league statistics →</span></Link>)}</div></section></main>;}

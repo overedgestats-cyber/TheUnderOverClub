@@ -5,7 +5,6 @@
 import type { VoidPickHistoryRow } from "@/lib/statistics/void-history";
 import VoidHistoryPanel from "@/components/statistics/VoidHistoryPanel";
 import Link from "next/link";
-import { useState } from "react";
 
 import RetroHero from "@/components/retro/RetroHero";
 
@@ -46,9 +45,8 @@ type StatisticsPayload = {
 };
 
 type Props = {
-  free: StatisticsPayload;
-  paid: StatisticsPayload;
-  overview?: unknown;
+  data: StatisticsPayload;
+  view: "free" | "paid";
 };
 
 type Tone =
@@ -283,77 +281,20 @@ function PerformanceSection({
   );
 }
 
-export default function StatisticsDashboard({ free, paid }: Props) {
-  const [view, setView] = useState<"free" | "paid">("free");
-
+export default function StatisticsDashboard({data, view}: Props) {
+  const free = view === "free";
   return (
-    <div className={styles.page}>
-      <RetroHero
-        eyebrow="LIVE DATABASE"
-        title={
-          <>
-            PLAYER <span className={styles.green}>STATISTICS</span>
-          </>
-        }
-        subtitle="REAL RESULTS. REAL PUBLISHED ODDS. NO SIMULATED PERFORMANCE."
-        badge="1 UNIT PER OFFICIAL PICK"
-        variant="blue"
-      />
-
+    <main className={styles.page}>
+      <RetroHero eyebrow="PICKS PERFORMANCE" title={free ? "Free Picks Statistics" : "Paid Picks Statistics"} subtitle="Real published odds and recorded results." badge="1 UNIT PER OFFICIAL PICK" />
       <div className={styles.statsActions}>
-        <nav className={styles.tabs} aria-label="Statistics views">
-          {[
-            ["free", "FREE PICKS"],
-            ["paid", "PAID PICKS"],
-          ].map(([key, label]) => (
-            <button
-              type="button"
-              className={view === key ? styles.tabActive : styles.tab}
-              onClick={() => setView(key as "free" | "paid")}
-              key={key}
-            >
-              {label}
-            </button>
-          ))}
+        <nav className={styles.tabs} aria-label="Picks performance">
+          <Link className={free ? styles.tabActive : styles.tab} href="/statistics/free-picks" aria-current={free ? "page" : undefined}>FREE PICKS</Link>
+          <Link className={!free ? styles.tabActive : styles.tab} href="/statistics/paid-picks" aria-current={!free ? "page" : undefined}>PAID PICKS</Link>
         </nav>
-
-        <Link
-          className={styles.leagueStatsLink}
-          href="/stats/over-2-5-leagues"
-        >
-          <span aria-hidden="true">▲</span>
-          LEAGUE STATS
-          <small>O2.5 · U2.5 · BTTS</small>
-        </Link>
+        <Link className={styles.leagueStatsLink} href="/statistics">STATISTICS CENTRE</Link>
       </div>
-
-      {view === "free" ? (
-        <PerformanceSection
-          eyebrow="FREE RECORD"
-          title="FREE PICKS"
-          summary={free.overall}
-          markets={free.byMarket}
-          months={free.byMonth}
-          voids={free.voidPicks}
-        />
-      ) : null}
-
-      {view === "paid" ? (
-        <PerformanceSection
-          eyebrow="MEMBER RECORD"
-          title="PAID PICKS"
-          summary={paid.overall}
-          markets={paid.byMarket}
-          months={paid.byMonth}
-          voids={paid.voidPicks}
-        />
-      ) : null}
-
-      <div className={styles.disclaimer}>
-        Statistics use settled picks stored in the live database. ROI uses a
-        fixed 1-unit stake per priced won/lost pick; VOID stakes are refunded and excluded from ROI. Units use published odds.
-        Data timezone: Europe/Sofia.
-      </div>
-    </div>
+      <PerformanceSection eyebrow={free ? "FREE RECORD" : "MEMBER RECORD"} title={free ? "FREE PICKS" : "PAID PICKS"} summary={data.overall} markets={data.byMarket} months={data.byMonth} voids={data.voidPicks} />
+      <div className={styles.disclaimer}>Statistics use settled picks stored in the live database. ROI uses a fixed 1-unit stake per priced won/lost pick; VOID stakes are refunded and excluded from ROI. Units use published odds. Data timezone: Europe/Sofia.</div>
+    </main>
   );
 }

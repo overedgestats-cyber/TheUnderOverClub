@@ -9,7 +9,6 @@ const items = [
   { href: "/today", label: "Free Picks" },
   { href: "/paid-picks", label: "Paid Picks" },
   { href: "/statistics", label: "Statistics" },
-  { href: "/stats/over-2-5-leagues", label: "League Stats" },
   { href: "/guides", label: "Guides" },
   { href: "/game", label: "Game" },
   { href: "/subscription", label: "Subscription" },

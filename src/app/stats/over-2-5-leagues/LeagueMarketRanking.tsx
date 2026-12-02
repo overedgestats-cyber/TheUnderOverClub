@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import Link from "next/link";
+import { leagueLinks, marketLinks } from "@/lib/seo-stats/navigation";
 
 import type { Over25LeagueStat } from "@/lib/seo-stats/over25-leagues";
 
@@ -10,6 +11,7 @@ type Market = "over25" | "under25" | "btts";
 
 type Props = {
   rankings: Over25LeagueStat[];
+  market: Market;
 };
 
 const MARKET_LABELS: Record<Market, string> = {
@@ -59,16 +61,9 @@ function sortRankings(
 }
 
 export default function LeagueMarketRanking({
-  rankings,
+  rankings, market,
 }: Props) {
-  const [market, setMarket] =
-    useState<Market>("over25");
-
-  const sorted = useMemo(
-    () => sortRankings(rankings, market),
-    [rankings, market],
-  );
-
+  const sorted = sortRankings(rankings, market);
   const topThree = sorted.slice(0, 3);
 
   return (
@@ -84,26 +79,8 @@ export default function LeagueMarketRanking({
           role="group"
           aria-label="League ranking market"
         >
-          {(
-            [
-              ["over25", "OVER 2.5"],
-              ["under25", "UNDER 2.5"],
-              ["btts", "BTTS"],
-            ] as const
-          ).map(([key, label]) => (
-            <button
-              type="button"
-              key={key}
-              className={
-                market === key
-                  ? styles.marketButtonActive
-                  : styles.marketButton
-              }
-              onClick={() => setMarket(key)}
-              aria-pressed={market === key}
-            >
-              {label}
-            </button>
+          {marketLinks.map(item => (
+            <Link key={item.key} href={"/statistics/leagues/"+item.slug} className={market === item.key ? styles.marketButtonActive : styles.marketButton} aria-current={market === item.key ? "page" : undefined}>{item.name}</Link>
           ))}
         </div>
       </section>
@@ -135,7 +112,7 @@ export default function LeagueMarketRanking({
                   </span>
 
                   <small>{league.country}</small>
-                  <h3>{league.league}</h3>
+                  <h3><Link href={'/statistics/leagues/'+(leagueLinks.find(item=>item.key===league.key)?.slug ?? '')}>{league.league}</Link></h3>
 
                   <div className={styles.primaryMarket}>
                     <strong
@@ -230,7 +207,7 @@ export default function LeagueMarketRanking({
               </strong>
 
               <div className={styles.leagueCell}>
-                <strong>{league.league}</strong>
+                <strong><Link href={'/statistics/leagues/'+(leagueLinks.find(item=>item.key===league.key)?.slug ?? '')}>{league.league}</Link></strong>
                 <small>{league.country}</small>
               </div>
 
