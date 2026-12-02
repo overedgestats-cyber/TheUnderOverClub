@@ -2,7 +2,6 @@ import Link from "next/link";
 import { predictionArchivePath, predictionPath } from "@/lib/free-picks/prediction-url";
 
 import RetroHero from "@/components/retro/RetroHero";
-import TrustStrip from "@/components/retro/TrustStrip";
 
 import styles from "./TodayFreePicks.module.css";
 
@@ -145,8 +144,6 @@ export default function TodayFreePicks({
           data.displayDate,
         )}
       />
-
-      <TrustStrip />
 
       <div className={styles.contentGrid}>
         <section className={styles.mainPanel}>

@@ -67,7 +67,6 @@ export default async function RetroShell({ children }: Props) {
 
   const stats = (statistics as AnyRecord | null) ?? {};
   const combined = (stats.combined ?? stats.overall ?? stats) as AnyRecord;
-  const settled = numberValue(combined.settledPicks ?? combined.resolvedPicks);
 
   // Equal-weight average of the independently calculated free and paid ROI.
   // Do not merge their picks into a single pooled ROI denominator.
@@ -138,15 +137,6 @@ export default async function RetroShell({ children }: Props) {
               <small>TOTAL PICKS</small>
               <strong>{numberValue(combined.totalPicks)}</strong>
               <em>LIVE DATABASE</em>
-            </div>
-          </div>
-
-          <div className={styles.hudStat}>
-            <span className={styles.hudIconGreen} aria-hidden="true">▲</span>
-            <div>
-              <small>SETTLED PICKS</small>
-              <strong>{settled}</strong>
-              <em>{numberValue(combined.pendingPicks)} PENDING</em>
             </div>
           </div>
 

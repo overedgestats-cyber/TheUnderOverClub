@@ -84,8 +84,7 @@ export default async function Home() {
             <span className={styles.heroAccent}>PROFIT.</span>
           </>
         }
-        subtitle="IN THAT ORDER. LIVE FOOTBALL PICKS BUILT ON DATA, NOT GUT FEELING."
-        badge="MODEL ONLINE"
+        subtitle="IN THAT ORDER."
       />
 
       <section className={styles.panel}>
@@ -218,51 +217,7 @@ export default async function Home() {
         <p><Link href={predictionArchivePath}>Free Pick archive</Link></p>
       </section>
 
-      <section className={styles.widgetGrid}>
-        <article className={styles.widget}>
-          <span className={styles.widgetTitleGreen}>FREE PICKS TODAY</span>
-          <div className={styles.hearts}>
-            <span>♥</span>
-            <span>♥</span>
-            <strong>{picks.length} / 2</strong>
-          </div>
-          <p>
-            Two public O/U 2.5 selections when the slate is available.
-          </p>
-        </article>
-
-        <article className={styles.widget}>
-          <span className={styles.widgetTitleGold}>NEXT MATCHES</span>
-          <div className={styles.matchList}>
-            {picks.length > 0 ? (
-              picks.slice(0, 3).map((pick) => {
-                const teams = pickTeams(pick);
-
-                return (
-                  <div
-                    key={
-                      stringValue(pick.id) ||
-                      `${teams.home}-${teams.away}`
-                    }
-                  >
-                    <span>●</span>
-                    <p>
-                      {teams.home} vs {teams.away}
-                    </p>
-                    <strong>
-                      {formatKickoff(pick.kickoffAt)}
-                    </strong>
-                  </div>
-                );
-              })
-            ) : (
-              <p className={styles.noMatches}>
-                WAITING FOR THE NEXT PUBLISHED SLATE.
-              </p>
-            )}
-          </div>
-        </article>
-
+      <section>
         <article className={styles.widget}>
           <span className={styles.widgetTitlePurple}>MEMBERSHIP</span>
           <div className={styles.crown}>♛</div>
