@@ -30,7 +30,7 @@ export default async function PaidPicksPage() {
         variant="gold"
       />
 
-      <PaidPicksBoard picks={board.picks as PaidPick[]} />
+      <PaidPicksBoard date={board.date} picks={board.picks as PaidPick[]} />
     </div>
   );
 }
