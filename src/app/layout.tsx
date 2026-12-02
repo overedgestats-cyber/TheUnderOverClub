@@ -18,6 +18,8 @@ export const metadata: Metadata = {
   description:
     "Data-led football predictions, free Over/Under 2.5 picks when value qualifies, members-only picks, and transparent win rate and ROI statistics.",
   category: "sports",
+  appleWebApp: { capable: true, title: "Under Over Club", statusBarStyle: "default" },
+  icons: { apple: [{ url: "/icon.png", sizes: "512x512", type: "image/png" }] },
   openGraph: {
     type: "website",
     locale: "en_GB",

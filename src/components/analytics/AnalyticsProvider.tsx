@@ -18,6 +18,7 @@ import {
 } from "@/lib/analytics/client";
 
 import styles from "./AnalyticsProvider.module.css";
+import InstallPrompt from "@/components/pwa/InstallPrompt";
 
 type Consent =
   | "unknown"
@@ -387,6 +388,7 @@ export default function AnalyticsProvider({
       ) : null}
 
       {children}
+      <InstallPrompt enabled={!configured || consent !== "unknown"} />
 
       {configured &&
       consent ===
