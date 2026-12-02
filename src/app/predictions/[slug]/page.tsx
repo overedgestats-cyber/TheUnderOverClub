@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AddToBetslip } from "@/components/betslip/Betslip";
 import { notFound, permanentRedirect } from "next/navigation";
 import { cache } from "react";
 
@@ -197,6 +198,7 @@ export default async function FreePredictionPage({ params }: Props) {
             <dd><strong>{pick.confidencePct}%</strong></dd>
           </div>
         </dl>
+        <AddToBetslip pick={pick} />
       </section>
 
       <PickExplanation pick={pick} />

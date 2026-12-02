@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 import AnalyticsProvider from "@/components/analytics/AnalyticsProvider";
+import { BetslipProvider } from "@/components/betslip/Betslip";
 import RetroShell from "@/components/retro/RetroShell";
 const siteName = "The Under Over Club";
 const siteUrl = "https://www.theunderoverclub.com";
@@ -50,7 +51,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <ClerkProvider afterSignOutUrl="/">
-          <AnalyticsProvider><RetroShell>{children}</RetroShell></AnalyticsProvider>
+          <AnalyticsProvider><BetslipProvider><RetroShell>{children}</RetroShell></BetslipProvider></AnalyticsProvider>
         </ClerkProvider>
           <Analytics />
       </body>

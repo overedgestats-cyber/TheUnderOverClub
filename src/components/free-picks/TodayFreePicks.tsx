@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AddToBetslip } from "@/components/betslip/Betslip";
 import { predictionArchivePath, predictionPath } from "@/lib/free-picks/prediction-url";
 
 import RetroHero from "@/components/retro/RetroHero";
@@ -322,6 +323,8 @@ export default function TodayFreePicks({
                     <Link href={predictionPath(pick)}>
                       View {pick.home} vs {pick.away} prediction
                     </Link>
+
+                    <AddToBetslip pick={pick} />
 
                     <div className={styles.cardFooter}>
                       <span>

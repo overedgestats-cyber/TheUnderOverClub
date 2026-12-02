@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { AddToBetslip } from "@/components/betslip/Betslip";
+import MatchComparison from "@/components/paid-picks/MatchComparison";
 import { notFound } from "next/navigation";
 
 import { requirePaidPageAccess } from "@/lib/auth/entitlement";
@@ -104,8 +106,8 @@ const teamMetrics = [
   ["pointsPerGame", "Points per match", formatNumber],
 ] as const;
 
-function TeamForm({ detail, venue }: { detail: Detail; venue: "overall" | "venue" }) {
-  const { pick, snapshot } = detail;
+function teamFormRows(detail: Detail, venue: "overall" | "venue") {
+  const { snapshot } = detail;
   const homeSample = numberAt(snapshot, "home", venue, "sampleSize");
   const awaySample = numberAt(snapshot, "away", venue, "sampleSize");
   const rows = teamMetrics.flatMap(([key, label, format]) => {
@@ -119,33 +121,7 @@ function TeamForm({ detail, venue }: { detail: Detail; venue: "overall" | "venue
       away: away === null ? "—" : format(away),
     }];
   });
-  if (!rows.length) return null;
-
-  return (
-    <section className={styles.panel}>
-      <h2>{venue === "overall" ? "Recent team form" : "Home and away form"}</h2>
-      <div className={styles.tableWrap}>
-        <table className={styles.table}>
-          <thead>
-            <tr>
-              <th scope="col">Metric</th>
-              <th scope="col">{pick.home}{venue === "venue" && " at home"}</th>
-              <th scope="col">{pick.away}{venue === "venue" && " away"}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.label}>
-                <th scope="row">{row.label}</th>
-                <td>{row.home}</td>
-                <td>{row.away}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-  );
+  return rows;
 }
 
 export default async function PaidPickPage({ params }: Props) {
@@ -191,6 +167,8 @@ export default async function PaidPickPage({ params }: Props) {
         <p>{pick.market} · {pick.selection} · Published odds {pick.odds.toFixed(2)}{pick.bookmakerName && ` · ${pick.bookmakerName}`}</p>
         {kickoff && <p>Kickoff <time dateTime={pick.kickoffAt ?? undefined}>{kickoff}</time> (Sofia time)</p>}
         {published && <p>Published <time dateTime={publishedAt ?? undefined}>{published}</time> (Sofia time)</p>}
+        <AddToBetslip pick={pick} paid />
+        <Link href="#match-comparison">Compare teams</Link>
       </header>
 
       <section className={styles.panel}>
@@ -222,8 +200,7 @@ export default async function PaidPickPage({ params }: Props) {
         </section>
       )}
 
-      <TeamForm detail={detail} venue="overall" />
-      <TeamForm detail={detail} venue="venue" />
+      <MatchComparison home={pick.home} away={pick.away} overall={teamFormRows(detail, "overall")} venue={teamFormRows(detail, "venue")} />
 
       {h2hSample !== null && h2hSample > 0 && (
         <section className={styles.panel}>

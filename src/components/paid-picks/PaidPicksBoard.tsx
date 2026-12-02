@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { AddToBetslip } from "@/components/betslip/Betslip";
 import {
   useMemo,
   useState,
@@ -10,6 +11,7 @@ import styles from "./PaidPicksBoard.module.css";
 
 type PaidPick = {
   id: string;
+  fixtureId: number | null;
   rank: number;
   competition: string;
   kickoffAt: string | null;
@@ -309,191 +311,193 @@ export default function PaidPicksBoard({
                   );
 
                 return (
-                  <Link
-                    href={`/paid-picks/${date}/${pick.id}`}
-                    prefetch={false}
-                    aria-label={`View analysis for ${pick.home} vs ${pick.away} · ${pick.selection}`}
-                    key={pick.id}
-                    className={`${styles.row} ${styles[key]}`}
-                  >
-                    <div className={styles.competition}>
-                      <strong>
-                        {pick.competition.toUpperCase()}
-                      </strong>
-                      <span>
-                        {kickoff(
-                          pick.kickoffAt,
-                        )}{" "}
-                        SOFIA
-                      </span>
-                    </div>
-
-                    <div className={styles.fixture}>
-                      <div>
-                        <TeamBadge
-                          name={pick.home}
-                          logo={pick.homeLogo}
-                        />
+                  <article key={pick.id}>
+                    <Link
+                      href={`/paid-picks/${date}/${pick.id}`}
+                      prefetch={false}
+                      aria-label={`View analysis for ${pick.home} vs ${pick.away} · ${pick.selection}`}
+                      className={`${styles.row} ${styles[key]}`}
+                    >
+                      <div className={styles.competition}>
                         <strong>
-                          {pick.home}
+                          {pick.competition.toUpperCase()}
                         </strong>
+                        <span>
+                          {kickoff(
+                            pick.kickoffAt,
+                          )}{" "}
+                          SOFIA
+                        </span>
                       </div>
-
-                      <span>VS</span>
-
-                      <div>
-                        <TeamBadge
-                          name={pick.away}
-                          logo={pick.awayLogo}
-                        />
-                        <strong>
-                          {pick.away}
-                        </strong>
-                      </div>
-                    </div>
-
-                    <div className={styles.market}>
-                      <span>
-                        {marketLabel(
-                          pick.market,
-                        )}
-                      </span>
-                      <small>
-                        MARKET
-                      </small>
-                    </div>
-
-                    <div className={styles.selection}>
-                      {pick.selection.toUpperCase()}
-                    </div>
-
-                    <div className={styles.odds}>
-                      <span>
-                        ODDS
-                      </span>
-                      <strong>
-                        {pick.odds.toFixed(
-                          2,
-                        )}
-                      </strong>
-                    </div>
-
-                    <div className={styles.confidence}>
-                      <span>
-                        CONFIDENCE
-                      </span>
-                      <strong>
-                        {pick.confidencePct}%
-                      </strong>
-
-                      <div className={styles.progress}>
-                        <i
-                          style={{
-                            width: `${Math.max(
-                              0,
-                              Math.min(
-                                100,
-                                pick.confidencePct,
-                              ),
-                            )}%`,
-                          }}
-                        />
-                      </div>
-                    </div>
-
-                    <div className={styles.quality}>
-                      <span>
-                        {quality(
-                          pick.confidencePct,
-                        )}
-                      </span>
-                      <small>
-                        EDGE{" "}
-                        {pick.fairValueEdgePct ===
-                        null
-                          ? "—"
-                          : `${pick.fairValueEdgePct >= 0 ? "+" : ""}${pick.fairValueEdgePct}%`}
-                      </small>
-                    </div>
-
-                    <div className={styles.analysisPanel}>
-                      <div className={styles.analysisMetrics}>
+  
+                      <div className={styles.fixture}>
                         <div>
-                          <span>
-                            MODEL PROB.
-                          </span>
+                          <TeamBadge
+                            name={pick.home}
+                            logo={pick.homeLogo}
+                          />
                           <strong>
-                            {pick.modelProbabilityPct}%
+                            {pick.home}
                           </strong>
                         </div>
-
+  
+                        <span>VS</span>
+  
                         <div>
-                          <span>
-                            FAIR MARKET
-                          </span>
+                          <TeamBadge
+                            name={pick.away}
+                            logo={pick.awayLogo}
+                          />
                           <strong>
-                            {pick.fairBookmakerProbabilityPct ===
-                            null
-                              ? "—"
-                              : `${pick.fairBookmakerProbabilityPct}%`}
-                          </strong>
-                        </div>
-
-                        <div>
-                          <span>
-                            VALUE EDGE
-                          </span>
-                          <strong>
-                            {pick.fairValueEdgePct ===
-                            null
-                              ? "—"
-                              : `${pick.fairValueEdgePct >= 0 ? "+" : ""}${pick.fairValueEdgePct}pp`}
-                          </strong>
-                        </div>
-
-                        <div>
-                          <span>
-                            DATA QUALITY
-                          </span>
-                          <strong>
-                            {pick.dataQualityPct ===
-                            null
-                              ? "—"
-                              : `${pick.dataQualityPct}%`}
+                            {pick.away}
                           </strong>
                         </div>
                       </div>
-
-                      <div className={styles.analysisCopy}>
-                        <div className={styles.analysisHeading}>
-                          <strong>
-                            WHY THIS PICK?
-                          </strong>
-                          <span>
-                            READ FULL ANALYSIS →
-                          </span>
-                        </div>
-
-                        <ul>
-                          {pick.analysisReasons.map(
-                            (
-                              reason,
-                            ) => (
-                              <li
-                                key={
-                                  reason
-                                }
-                              >
-                                {
-                                  reason
-                                }
-                              </li>
-                            ),
+  
+                      <div className={styles.market}>
+                        <span>
+                          {marketLabel(
+                            pick.market,
                           )}
-                        </ul>
+                        </span>
+                        <small>
+                          MARKET
+                        </small>
                       </div>
-                    </div>
-                  </Link>
+  
+                      <div className={styles.selection}>
+                        {pick.selection.toUpperCase()}
+                      </div>
+  
+                      <div className={styles.odds}>
+                        <span>
+                          ODDS
+                        </span>
+                        <strong>
+                          {pick.odds.toFixed(
+                            2,
+                          )}
+                        </strong>
+                      </div>
+  
+                      <div className={styles.confidence}>
+                        <span>
+                          CONFIDENCE
+                        </span>
+                        <strong>
+                          {pick.confidencePct}%
+                        </strong>
+  
+                        <div className={styles.progress}>
+                          <i
+                            style={{
+                              width: `${Math.max(
+                                0,
+                                Math.min(
+                                  100,
+                                  pick.confidencePct,
+                                ),
+                              )}%`,
+                            }}
+                          />
+                        </div>
+                      </div>
+  
+                      <div className={styles.quality}>
+                        <span>
+                          {quality(
+                            pick.confidencePct,
+                          )}
+                        </span>
+                        <small>
+                          EDGE{" "}
+                          {pick.fairValueEdgePct ===
+                          null
+                            ? "—"
+                            : `${pick.fairValueEdgePct >= 0 ? "+" : ""}${pick.fairValueEdgePct}%`}
+                        </small>
+                      </div>
+  
+                      <div className={styles.analysisPanel}>
+                        <div className={styles.analysisMetrics}>
+                          <div>
+                            <span>
+                              MODEL PROB.
+                            </span>
+                            <strong>
+                              {pick.modelProbabilityPct}%
+                            </strong>
+                          </div>
+  
+                          <div>
+                            <span>
+                              FAIR MARKET
+                            </span>
+                            <strong>
+                              {pick.fairBookmakerProbabilityPct ===
+                              null
+                                ? "—"
+                                : `${pick.fairBookmakerProbabilityPct}%`}
+                            </strong>
+                          </div>
+  
+                          <div>
+                            <span>
+                              VALUE EDGE
+                            </span>
+                            <strong>
+                              {pick.fairValueEdgePct ===
+                              null
+                                ? "—"
+                                : `${pick.fairValueEdgePct >= 0 ? "+" : ""}${pick.fairValueEdgePct}pp`}
+                            </strong>
+                          </div>
+  
+                          <div>
+                            <span>
+                              DATA QUALITY
+                            </span>
+                            <strong>
+                              {pick.dataQualityPct ===
+                              null
+                                ? "—"
+                                : `${pick.dataQualityPct}%`}
+                            </strong>
+                          </div>
+                        </div>
+  
+                        <div className={styles.analysisCopy}>
+                          <div className={styles.analysisHeading}>
+                            <strong>
+                              WHY THIS PICK?
+                            </strong>
+                            <span>
+                              READ FULL ANALYSIS →
+                            </span>
+                          </div>
+  
+                          <ul>
+                            {pick.analysisReasons.map(
+                              (
+                                reason,
+                              ) => (
+                                <li
+                                  key={
+                                    reason
+                                  }
+                                >
+                                  {
+                                    reason
+                                  }
+                                </li>
+                              ),
+                            )}
+                          </ul>
+                        </div>
+                      </div>
+                    </Link>
+                    <AddToBetslip pick={pick} paid />
+                  </article>
                 );
               },
             )}
