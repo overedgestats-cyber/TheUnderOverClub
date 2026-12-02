@@ -14,13 +14,21 @@ type FreePickSnapshot = {
   modelProbabilityPct?: number;
   confidencePct?: number;
   priorityBand?: string;
-  metrics?: Record<string, unknown>;
+  metrics?: {
+    home?: SnapshotTeamMetrics;
+    away?: SnapshotTeamMetrics;
+  };
   selectionPolicy?: {
     targetDailyPicks?: number;
     preferredConfidencePct?: number;
     oddsAffectSelection?: boolean;
   };
 };
+
+type SnapshotTeamMetrics = Partial<Pick<
+  import("./overedge-model").OverEdgeTeamMetrics,
+  "games" | "over25Rate" | "under25Rate" | "avgFor" | "avgAg"
+>>;
 
 type FreePickDbRow = {
   id: string;
@@ -196,31 +204,97 @@ function mapPick(
   };
 }
 
+const publicationColumns = [
+  "id",
+  "publication_date",
+  "rank_position",
+  "selection",
+  "model_probability",
+  "confidence",
+  "confidence_band",
+  "bookmaker_name",
+  "odds",
+  "odds_source",
+  "published_at",
+  "result_status",
+  "final_home_score",
+  "final_away_score",
+  "settled_at",
+  "analysis_snapshot",
+].join(",");
+
+export async function getFreePrediction(id: string) {
+  const { data, error } = await db()
+    .from("free_pick_publications")
+    .select(publicationColumns)
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) throw new Error(`Could not load Free Pick prediction: ${error.message}`);
+  if (!data) return null;
+
+  const row = data as FreePickDbRow;
+  return { ...mapPick(row, undefined), teamMetrics: row.analysis_snapshot?.metrics };
+}
+
+export const predictionsPerPage = 30;
+
+export async function getFreePredictionPage(page: number) {
+  const start = (page - 1) * predictionsPerPage;
+  const { data, error } = await db()
+    .from("free_pick_publications")
+    .select(publicationColumns)
+    .order("publication_date", { ascending: false })
+    .order("rank_position", { ascending: true })
+    .order("id", { ascending: true })
+    .range(start, start + predictionsPerPage);
+
+  if (error) throw new Error(`Could not load Free Pick archive: ${error.message}`);
+
+  const rows = (data ?? []) as FreePickDbRow[];
+  return {
+    picks: rows.slice(0, predictionsPerPage).map((row) => mapPick(row, undefined)),
+    hasNext: rows.length > predictionsPerPage,
+  };
+}
+
+export async function getFreePredictionSitemapEntries() {
+  type Row = Pick<FreePickDbRow, "id" | "publication_date" | "analysis_snapshot">;
+  const client = db();
+  const entries = [];
+  let afterId: string | undefined;
+  const batchSize = 250;
+
+  while (true) {
+    const query = client.from("free_pick_publications")
+      .select("id,publication_date,analysis_snapshot")
+      .order("id", { ascending: true })
+      .limit(batchSize);
+    const { data, error } = await (afterId ? query.gt("id", afterId) : query);
+
+    if (error) throw new Error(`Could not load Free Pick sitemap: ${error.message}`);
+
+    const rows = (data ?? []) as Row[];
+    for (const row of rows) {
+      entries.push({
+        id: row.id,
+        date: row.publication_date,
+        kickoffAt: row.analysis_snapshot?.kickoffAt ?? null,
+        home: row.analysis_snapshot?.homeTeam ?? "Home",
+        away: row.analysis_snapshot?.awayTeam ?? "Away",
+      });
+    }
+    if (rows.length < batchSize) return entries;
+    afterId = rows[rows.length - 1].id;
+  }
+}
+
 async function loadDate(date: string): Promise<PublicFreePick[]> {
   const client = db();
 
   const { data, error } = await client
     .from("free_pick_publications")
-    .select(
-      [
-        "id",
-        "publication_date",
-        "rank_position",
-        "selection",
-        "model_probability",
-        "confidence",
-        "confidence_band",
-        "bookmaker_name",
-        "odds",
-        "odds_source",
-        "published_at",
-        "result_status",
-        "final_home_score",
-        "final_away_score",
-        "settled_at",
-        "analysis_snapshot",
-      ].join(","),
-    )
+    .select(publicationColumns)
     .eq("publication_date", date)
     .order("rank_position", { ascending: true });
 

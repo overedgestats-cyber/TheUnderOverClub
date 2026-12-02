@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { predictionArchivePath, predictionPath } from "@/lib/free-picks/prediction-url";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 import { getPublicFreePicks } from "@/lib/free-picks/public-free-picks";
@@ -70,8 +71,7 @@ function formatKickoff(value: unknown) {
 export default async function Home() {
   const freeData = await getPublicFreePicks();
 
-  const free = freeData as AnyRecord;
-  const picks = Array.isArray(free.picks) ? free.picks : [];
+  const picks = freeData.picks;
 
   return (
     <div className={styles.dashboard}>
@@ -99,12 +99,10 @@ export default async function Home() {
         </div>
 
         <div className={styles.pickDeck}>
-          {picks.slice(0, 2).map((pick: AnyRecord, index: number) => {
+          {picks.slice(0, 2).map((pick, index) => {
             const teams = pickTeams(pick);
             const confidence = numberValue(
-              pick.confidencePct ??
-                pick.confidence_pct ??
-                numberValue(pick.confidence) * 100,
+              pick.confidencePct,
             );
             const isUnder = pickSelection(pick).includes("UNDER");
 
@@ -126,11 +124,11 @@ export default async function Home() {
                 <div className={styles.match}>
                   <small>
                     {stringValue(
-                      pick.competition ?? pick.league,
+                      pick.competition,
                       "FOOTBALL",
                     ).toUpperCase()}
                     {" · "}
-                    {formatKickoff(pick.kickoffAt ?? pick.kickoff_at)}
+                    {formatKickoff(pick.kickoffAt)}
                   </small>
 
                   <div className={styles.teamRow}>
@@ -197,7 +195,7 @@ export default async function Home() {
                   />
                 </div>
 
-                <Link className={styles.pickButton} href="/today">
+                <Link className={styles.pickButton} href={predictionPath(pick)} aria-label={`View ${teams.home} vs ${teams.away} prediction`}>
                   VIEW PICK
                 </Link>
               </article>
@@ -217,6 +215,7 @@ export default async function Home() {
             </article>
           ))}
         </div>
+        <p><Link href={predictionArchivePath}>Free Pick archive</Link></p>
       </section>
 
       <section className={styles.widgetGrid}>
@@ -236,7 +235,7 @@ export default async function Home() {
           <span className={styles.widgetTitleGold}>NEXT MATCHES</span>
           <div className={styles.matchList}>
             {picks.length > 0 ? (
-              picks.slice(0, 3).map((pick: AnyRecord) => {
+              picks.slice(0, 3).map((pick) => {
                 const teams = pickTeams(pick);
 
                 return (
@@ -251,7 +250,7 @@ export default async function Home() {
                       {teams.home} vs {teams.away}
                     </p>
                     <strong>
-                      {formatKickoff(pick.kickoffAt ?? pick.kickoff_at)}
+                      {formatKickoff(pick.kickoffAt)}
                     </strong>
                   </div>
                 );

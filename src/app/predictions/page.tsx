@@ -1,0 +1,111 @@
+import Link from "next/link";
+import { notFound, permanentRedirect } from "next/navigation";
+
+import {
+  getFreePredictionPage,
+  predictionsPerPage,
+} from "@/lib/free-picks/public-free-picks";
+import {
+  predictionArchivePage,
+  predictionDate,
+  predictionPath,
+  predictionResultLabels,
+  predictionScore,
+} from "@/lib/free-picks/prediction-url";
+import { pageMetadata } from "@/lib/seo/metadata";
+
+import styles from "../statistics/centre.module.css";
+
+export const dynamic = "force-dynamic";
+
+type Props = { searchParams: Promise<{ page?: string | string[] }> };
+
+async function readPage({ searchParams }: Props) {
+  const { page } = await searchParams;
+  if (page === undefined) return 1;
+  if (page === "1") permanentRedirect(predictionArchivePage(1));
+  if (typeof page !== "string" || !/^[1-9]\d*$/.test(page)) notFound();
+
+  const number = Number(page);
+  if (!Number.isSafeInteger(number * predictionsPerPage) ||
+      number * predictionsPerPage > 2_147_483_647) notFound();
+  return number;
+}
+
+export async function generateMetadata(props: Props) {
+  const page = await readPage(props);
+  const title = page === 1 ? "Free Football Predictions Archive" : `Free Football Predictions Archive – Page ${page}`;
+  return pageMetadata(
+    title,
+    "Browse published free Over/Under 2.5 football predictions, original odds, final scores and settled results.",
+    predictionArchivePage(page),
+  );
+}
+
+export default async function PredictionsArchive(props: Props) {
+  const page = await readPage(props);
+  const { picks, hasNext } = await getFreePredictionPage(page);
+  if (page > 1 && picks.length === 0) notFound();
+
+  return (
+    <div className={styles.page}>
+      <nav className={styles.crumbs} aria-label="Breadcrumb">
+        <Link href="/">Home</Link>
+        <span aria-current="page">Free Pick archive</span>
+      </nav>
+
+      <header className={styles.hero}>
+        <h1>Free Football Predictions Archive</h1>
+        <p>Browse published Over/Under 2.5 picks and see how each prediction settled.</p>
+      </header>
+
+      <section className={styles.panel} aria-labelledby="archive-heading">
+        <h2 id="archive-heading">Published free picks</h2>
+        {picks.length ? (
+          <div className={styles.tableWrap}>
+            <table className={styles.table}>
+              <thead>
+                <tr>
+                  <th scope="col">Match</th>
+                  <th scope="col">Match date</th>
+                  <th scope="col">Pick</th>
+                  <th scope="col">Odds</th>
+                  <th scope="col">Final score</th>
+                  <th scope="col">Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                {picks.map((pick) => (
+                  <tr key={pick.id}>
+                    <th scope="row">
+                      <Link href={predictionPath(pick)}>{pick.home} vs {pick.away}</Link>
+                      <br />
+                      <small>{pick.competition}</small>
+                    </th>
+                    <td><time dateTime={predictionDate(pick)}>{predictionDate(pick)}</time></td>
+                    <td>{pick.selection}</td>
+                    <td>{pick.odds?.toFixed(2) ?? "—"}</td>
+                    <td>{predictionScore(pick) ?? "—"}</td>
+                    <td>{predictionResultLabels[pick.resultStatus]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : <p>No free predictions have been published yet.</p>}
+      </section>
+
+      {(hasNext || page > 1) && (
+        <nav className={styles.nav} aria-label="Archive pages">
+          {page > 1 && <Link href={predictionArchivePage(page - 1)}>Newer picks</Link>}
+          {hasNext && <Link href={predictionArchivePage(page + 1)}>Older picks</Link>}
+        </nav>
+      )}
+
+      <nav className={styles.nav} aria-label="Free Picks">
+        <Link href="/today">Today’s Free Picks</Link>
+        <Link href="/statistics/free-picks">Free Picks performance</Link>
+      </nav>
+    </div>
+  );
+}

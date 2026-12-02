@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { predictionArchivePath, predictionPath } from "@/lib/free-picks/prediction-url";
 
 import RetroHero from "@/components/retro/RetroHero";
 import TrustStrip from "@/components/retro/TrustStrip";
@@ -321,6 +322,10 @@ export default function TodayFreePicks({
                       </ul>
                     </div>
 
+                    <Link href={predictionPath(pick)}>
+                      View {pick.home} vs {pick.away} prediction
+                    </Link>
+
                     <div className={styles.cardFooter}>
                       <span>
                         {pick.odds !== null
@@ -434,6 +439,7 @@ export default function TodayFreePicks({
         <span>
           Picks are published before kickoff and remain immutable.
         </span>
+        <Link href={predictionArchivePath}>Free Pick archive</Link>
         <Link href="/statistics">
           VIEW PERFORMANCE ▶
         </Link>
