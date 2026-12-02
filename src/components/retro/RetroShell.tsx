@@ -80,19 +80,21 @@ export default async function RetroShell({ children }: Props) {
     <div className={styles.app}>
       <div className={styles.pixelBackdrop} />
 
-      <aside className={styles.sidebar}>
+      <header className={styles.sidebar}>
         <Link href="/" className={styles.logoLink} aria-label="The Under Over Club home">
           <Image
             className={styles.logo}
             src="/brand/under-over-club-logo.png"
-            width={220}
-            height={220}
+            width={48}
+            height={48}
             alt="The Under Over Club"
             priority
           />
+          <span className={styles.brandText}><strong>The Under Over Club</strong><small>Stats. Goals. Profit. In that order.</small></span>
         </Link>
 
         <RetroNavigation signedIn={signedIn} />
+        <RetroNavigation signedIn={signedIn} mobile />
 
         <div className={hasPaidAccess ? styles.memberPanel : styles.upgradePanel}>
           <div className={styles.upgradeIcon} aria-hidden="true">
@@ -108,7 +110,7 @@ export default async function RetroShell({ children }: Props) {
             {hasPaidAccess ? "OPEN PAID PICKS" : "UPGRADE NOW"}
           </Link>
         </div>
-      </aside>
+      </header>
 
       <div className={styles.main}>
         <header className={styles.hud}>
@@ -116,7 +118,7 @@ export default async function RetroShell({ children }: Props) {
             <span className={styles.hudIconPurple} aria-hidden="true">▥</span>
             <div>
               <small>ROI</small>
-              <strong>{percent(homeRoiPct)}</strong>
+              <strong className={homeRoiPct < 0 ? styles.negative : styles.positive}>{percent(homeRoiPct)}</strong>
               <em>FREE + PAID AVG ROI</em>
             </div>
           </div>
@@ -125,7 +127,7 @@ export default async function RetroShell({ children }: Props) {
             <span className={styles.hudIconGold} aria-hidden="true">●</span>
             <div>
               <small>UNITS PROFIT</small>
-              <strong>{signedUnits(combined.unitsProfit)}</strong>
+              <strong className={numberValue(combined.unitsProfit) < 0 ? styles.negative : styles.positive}>{signedUnits(combined.unitsProfit)}</strong>
               <em>1 UNIT / PICK</em>
             </div>
           </div>
@@ -191,7 +193,6 @@ export default async function RetroShell({ children }: Props) {
           </nav>
         </footer>
       </div>
-      <RetroNavigation signedIn={signedIn} mobile />
     </div>
   );
 }

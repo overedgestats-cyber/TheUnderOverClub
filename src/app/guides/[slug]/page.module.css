@@ -7,16 +7,17 @@
 .breadcrumbs {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 12px;
   align-items: center;
   padding: 10px 14px;
-  border: 3px solid var(--retro-line);
-  background: #05080b;
-  box-shadow: inset 0 0 0 2px #020304, 3px 3px 0 #000;
-  color: #68717a;
-  font-size: 8px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
+  border: 1px solid var(--retro-line);
+  border-radius: 10px;
+  background: #101e28;
+  box-shadow: none;
+  color: #a4b4bf;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .breadcrumbs a {
@@ -36,9 +37,10 @@
 .article,
 .sideBox,
 .related {
-  border: 3px solid var(--retro-line);
-  background: #05080b;
-  box-shadow: inset 0 0 0 2px #020304, 4px 4px 0 #000;
+  border: 1px solid var(--retro-line);
+  border-radius: 10px;
+  background: #101e28;
+  box-shadow: none;
 }
 
 .titleBar,
@@ -49,8 +51,8 @@
   justify-content: space-between;
   gap: 16px;
   padding: 11px 16px;
-  border-bottom: 3px solid var(--retro-line);
-  background: #070a0d;
+  border-bottom: 1px solid var(--retro-line);
+  background: #101e28;
 }
 
 .titleBar > div,
@@ -76,17 +78,17 @@
 
 .titleBar small,
 .relatedTitle > strong {
-  color: #737b83;
-  font-size: 8px;
-  font-weight: 900;
-  letter-spacing: 0.11em;
+  color: #a4b4bf;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .titleContent {
   padding: 30px 32px;
   background:
     linear-gradient(90deg, rgba(126, 211, 33, 0.05), transparent 60%),
-    #080c10;
+    #101e28;
 }
 
 .titleContent h1 {
@@ -95,7 +97,7 @@
   color: var(--retro-cream);
   font-size: clamp(28px, 4.8vw, 54px);
   line-height: 1.04;
-  text-shadow: 4px 4px 0 #000;
+  text-shadow: none;
 }
 
 .titleContent p {
@@ -119,9 +121,10 @@
 
 .article > section {
   padding: 24px;
-  border: 3px solid #242b32;
-  background: #080c10;
-  box-shadow: inset 0 0 0 2px #030405, 3px 3px 0 #000;
+  border: 1px solid #242b32;
+  border-radius: 10px;
+  background: #101e28;
+  box-shadow: none;
 }
 
 .article > section + section {
@@ -134,7 +137,7 @@
   gap: 12px;
   margin-bottom: 16px;
   padding-bottom: 12px;
-  border-bottom: 2px solid #1b2127;
+  border-bottom: 1px solid #1b2127;
 }
 
 .sectionTitle span {
@@ -142,12 +145,13 @@
   place-items: center;
   min-width: 34px;
   height: 34px;
-  border: 2px solid #4f8125;
-  background: #0e1d0b;
+  border: 1px solid #4f8125;
+  border-radius: 10px;
+  background: #101e28;
   color: var(--retro-green-bright);
-  font-size: 10px;
-  font-weight: 900;
-  box-shadow: 2px 2px 0 #000;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: none;
 }
 
 .sectionTitle h2 {
@@ -166,7 +170,7 @@
 
 .article ul {
   display: grid;
-  gap: 8px;
+  gap: 12px;
   margin: 16px 0 0;
   padding: 0;
   list-style: none;
@@ -175,10 +179,11 @@
 .article li {
   position: relative;
   padding: 12px 14px 12px 36px;
-  border: 2px solid #20262c;
-  background: #0b1015;
+  border: 1px solid #20262c;
+  border-radius: 10px;
+  background: #101e28;
   color: #d1d6da;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.65;
 }
 
@@ -203,8 +208,8 @@
 .responsible a {
   color: var(--retro-green-bright);
   text-decoration: none;
-  font-size: 9px;
-  font-weight: 900;
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .sidebar {
@@ -223,7 +228,7 @@
   align-items: center;
   gap: 9px;
   padding-bottom: 11px;
-  border-bottom: 2px solid #1c2228;
+  border-bottom: 1px solid #1c2228;
 }
 
 .sideTitle span {
@@ -233,28 +238,29 @@
 
 .sideTitle strong {
   color: var(--retro-cream);
-  font-size: 10px;
-  letter-spacing: 0.09em;
+  font-size: 13px;
+  letter-spacing: 0.02em;
 }
 
 .sideBox p {
   margin: 14px 0;
-  color: #8f979f;
-  font-size: 9px;
+  color: #a4b4bf;
+  font-size: 13px;
   line-height: 1.7;
 }
 
 .sideBox a {
   display: block;
   padding: 10px;
-  border: 2px solid #4e8124;
-  background: #10200e;
+  border: 1px solid #4e8124;
+  border-radius: 10px;
+  background: #101e28;
   color: var(--retro-green-bright);
   text-align: center;
   text-decoration: none;
-  font-size: 8px;
-  font-weight: 900;
-  box-shadow: 2px 2px 0 #000;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: none;
 }
 
 .related {
@@ -273,17 +279,18 @@
   min-height: 145px;
   flex-direction: column;
   padding: 16px;
-  border: 3px solid #242b32;
-  background: #080c10;
+  border: 1px solid #242b32;
+  border-radius: 10px;
+  background: #101e28;
   color: var(--retro-cream);
   text-decoration: none;
-  box-shadow: inset 0 0 0 2px #030405, 2px 2px 0 #000;
+  box-shadow: none;
 }
 
 .relatedGrid small {
-  color: #6f7880;
-  font-size: 7px;
-  font-weight: 900;
+  color: #a4b4bf;
+  font-size: 12px;
+  font-weight: 700;
   letter-spacing: 0.1em;
 }
 
@@ -297,8 +304,8 @@
   margin-top: auto;
   padding-top: 16px;
   color: var(--retro-green-bright);
-  font-size: 8px;
-  font-weight: 900;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 @media (max-width: 900px) {
@@ -336,3 +343,6 @@
     flex-direction: column;
   }
 }
+
+/* Responsive sports analytics design */
+.page{gap:16px}.article,.sideBox,.titlePanel,.related{background:#101e28;border:1px solid #2a404b;border-radius:12px}.article p,.article li{font-size:15px;line-height:1.8}.article{padding:clamp(18px,4vw,44px)}.relatedGrid{gap:14px}

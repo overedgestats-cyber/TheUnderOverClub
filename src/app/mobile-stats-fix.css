@@ -1,10 +1,6 @@
 /* MOBILE STATS V2 — fixes clipping on narrow phones */
 
 @media (max-width: 700px) {
-  header[class*="RetroShell-module"][class*="hud"] {
-    display: none !important;
-  }
-
   [class*="StatisticsDashboard-module"][class*="page"],
   [class*="StatisticsDashboard-module"][class*="section"],
   [class*="StatisticsDashboard-module"][class*="tabs"],

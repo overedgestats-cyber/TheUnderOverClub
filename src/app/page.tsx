@@ -77,6 +77,7 @@ export default async function Home() {
   return (
     <div className={styles.dashboard}>
       <RetroHero
+        home
         eyebrow="THE UNDER OVER CLUB"
         title={
           <>

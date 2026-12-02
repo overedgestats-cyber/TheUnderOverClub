@@ -9,7 +9,7 @@
       rgba(67, 255, 145, 0.08),
       transparent 28rem
     ),
-    #050807;
+    #101e28;
 }
 
 .shell {
@@ -21,6 +21,9 @@
 .brand {
   color: #6af49c;
   font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.16em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
+
+/* Responsive sports analytics design */
+.page{background:#071218;color:#f4f7fa}.shell{min-width:0;width:min(100%,480px);margin:auto}.brand{color:#00e676}

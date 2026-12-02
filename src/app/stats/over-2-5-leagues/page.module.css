@@ -10,11 +10,10 @@
 .errorPanel,
 .infoCard,
 .cta {
-  border: 3px solid var(--retro-line);
-  background: #05080b;
-  box-shadow:
-    inset 0 0 0 2px #020304,
-    4px 4px 0 #000;
+  border: 1px solid var(--retro-line);
+  border-radius: 10px;
+  background: #101e28;
+  box-shadow: none;
 }
 
 .summaryStrip {
@@ -31,7 +30,7 @@
   gap: 11px;
   padding: 14px 16px;
   border-right:
-    2px solid var(--retro-line-soft);
+    1px solid var(--retro-line-soft);
 }
 
 .summaryStrip > div:last-child {
@@ -41,7 +40,7 @@
 .summaryStrip > div > span {
   color: var(--retro-green-bright);
   font-size: 25px;
-  text-shadow: 2px 2px 0 #000;
+  text-shadow: none;
 }
 
 .summaryStrip p,
@@ -56,16 +55,16 @@
 }
 
 .summaryStrip small {
-  color: #737c84;
-  font-size: 7px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
+  color: #a4b4bf;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .summaryStrip strong {
   margin-top: 5px;
   color: #f2f0e8;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.35;
 }
 
@@ -83,9 +82,9 @@
 }
 
 .marketSwitcher > div:first-child span {
-  color: #717a82;
-  font-size: 7px;
-  font-weight: 900;
+  color: #a4b4bf;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .marketSwitcher > div:first-child strong {
@@ -106,14 +105,15 @@
 .marketButtonActive {
   min-height: 44px;
   padding: 8px 12px;
-  border: 2px solid #3b434a;
-  background: #090d10;
+  border: 1px solid #3b434a;
+  border-radius: 10px;
+  background: #101e28;
   color: #929aa2;
   font: inherit;
-  font-size: 8px;
-  font-weight: 900;
+  font-size: 12px;
+  font-weight: 700;
   cursor: pointer;
-  box-shadow: 2px 2px 0 #000;
+  box-shadow: none;
 }
 
 .marketButtonActive {
@@ -129,8 +129,8 @@
   justify-content: space-between;
   gap: 16px;
   padding: 11px 16px;
-  border-bottom: 3px solid var(--retro-line);
-  background: #070a0d;
+  border-bottom: 1px solid var(--retro-line);
+  background: #101e28;
 }
 
 .panelTitle > div {
@@ -147,13 +147,13 @@
   margin: 0;
   color: var(--retro-yellow);
   font-size: 14px;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.02em;
 }
 
 .panelTitle > strong {
-  color: #737c84;
-  font-size: 8px;
-  letter-spacing: 0.08em;
+  color: #a4b4bf;
+  font-size: 12px;
+  letter-spacing: 0.02em;
 }
 
 .podium {
@@ -168,17 +168,16 @@
   position: relative;
   min-width: 0;
   padding: 20px;
-  border: 3px solid #39791a;
+  border: 1px solid #39791a;
+  border-radius: 10px;
   background:
     linear-gradient(
       180deg,
       rgba(126, 211, 33, 0.07),
       transparent 55%
     ),
-    #080c10;
-  box-shadow:
-    inset 0 0 0 2px #030405,
-    3px 3px 0 #000;
+    #101e28;
+  box-shadow: none;
 }
 
 .podiumCard:nth-child(2) {
@@ -195,13 +194,13 @@
   right: 12px;
   color: var(--retro-yellow);
   font-size: 19px;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 .podiumCard > small {
-  color: #747d85;
-  font-size: 7px;
-  font-weight: 900;
+  color: #a4b4bf;
+  font-size: 12px;
+  font-weight: 700;
   text-transform: uppercase;
 }
 
@@ -215,8 +214,9 @@
 
 .primaryMarket {
   padding: 13px;
-  border: 2px solid #293138;
-  background: #05080a;
+  border: 1px solid #293138;
+  border-radius: 10px;
+  background: #101e28;
 }
 
 .primaryMarket strong,
@@ -227,14 +227,14 @@
 .primaryMarket strong {
   font-size: clamp(32px, 4vw, 46px);
   line-height: 1;
-  text-shadow: 3px 3px 0 #000;
+  text-shadow: none;
 }
 
 .primaryMarket span {
   margin-top: 7px;
-  color: #78818a;
-  font-size: 7px;
-  font-weight: 900;
+  color: #a4b4bf;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .overBig {
@@ -261,6 +261,7 @@
   min-width: 0;
   padding: 8px 4px;
   border: 1px solid #252c32;
+  border-radius: 10px;
   text-align: center;
 }
 
@@ -270,22 +271,22 @@
 }
 
 .secondaryRates small {
-  color: #68717a;
+  color: #a4b4bf;
   font-size: 5.5px;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 .secondaryRates strong {
   margin-top: 4px;
   color: #ecebe5;
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .miniMetrics {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   margin-top: 10px;
-  border-top: 2px solid #263029;
+  border-top: 1px solid #263029;
 }
 
 .miniMetrics > div {
@@ -296,9 +297,9 @@
 
 .miniMetrics small {
   display: block;
-  color: #6e777f;
-  font-size: 6px;
-  font-weight: 900;
+  color: #a4b4bf;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .miniMetrics strong {
@@ -322,22 +323,22 @@
     45px minmax(180px, 1.7fr)
     85px 100px 105px 85px 100px;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   padding: 10px 12px;
 }
 
 .tableHeader {
-  border-bottom: 2px solid #2a3036;
-  color: #6f7880;
-  font-size: 7px;
-  font-weight: 900;
+  border-bottom: 1px solid #2a3036;
+  color: #a4b4bf;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .tableRow {
   min-height: 62px;
   border-bottom: 1px solid #1e2429;
   color: #aab1b7;
-  font-size: 9px;
+  font-size: 13px;
 }
 
 .tableRow:last-child {
@@ -356,40 +357,40 @@
 
 .leagueCell strong {
   color: #f2f0e8;
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .leagueCell small {
   margin-top: 4px;
-  color: #68717a;
-  font-size: 7px;
+  color: #a4b4bf;
+  font-size: 12px;
 }
 
 .overPct {
-  color: #8b969d;
+  color: #a4b4bf;
 }
 
 .underPct {
-  color: #8b969d;
+  color: #a4b4bf;
 }
 
 .bttsPct {
-  color: #8b969d;
+  color: #a4b4bf;
 }
 
 .selectedOver {
   color: var(--retro-green-bright);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .selectedUnder {
   color: var(--retro-blue);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .selectedBtts {
   color: var(--retro-purple);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .infoGrid {
@@ -406,7 +407,7 @@
 .infoCard > span {
   color: var(--retro-green-bright);
   font-size: 21px;
-  font-weight: 900;
+  font-weight: 700;
 }
 
 .infoCard h2 {
@@ -419,7 +420,7 @@
 .infoCard p {
   margin: 0;
   color: #929ba3;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.8;
 }
 
@@ -430,13 +431,13 @@
 
 .errorPanel strong {
   color: var(--retro-red);
-  font-size: 10px;
+  font-size: 13px;
 }
 
 .errorPanel p {
   margin: 8px 0 0;
   color: #a5adb4;
-  font-size: 9px;
+  font-size: 13px;
 }
 
 .cta {
@@ -453,13 +454,13 @@
       rgba(255, 201, 40, 0.06),
       transparent 60%
     ),
-    #05080b;
+    #101e28;
 }
 
 .cta > div:first-child > span {
   color: var(--retro-yellow);
-  font-size: 8px;
-  font-weight: 900;
+  font-size: 12px;
+  font-weight: 700;
   letter-spacing: 0.1em;
 }
 
@@ -471,8 +472,8 @@
 .cta p {
   max-width: 680px;
   margin: 0;
-  color: #8c959d;
-  font-size: 9px;
+  color: #a4b4bf;
+  font-size: 13px;
   line-height: 1.7;
 }
 
@@ -486,13 +487,14 @@
 
 .ctaLinks a {
   padding: 10px 11px;
-  border: 2px solid #4b7d23;
-  background: #0d1c0a;
+  border: 1px solid #4b7d23;
+  border-radius: 10px;
+  background: #101e28;
   color: var(--retro-green-bright);
   text-decoration: none;
-  font-size: 7px;
-  font-weight: 900;
-  box-shadow: 2px 2px 0 #000;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: none;
 }
 
 @media (max-width: 900px) {
@@ -507,7 +509,7 @@
 
   .summaryStrip > div:nth-child(-n + 2) {
     border-bottom:
-      2px solid var(--retro-line-soft);
+      1px solid var(--retro-line-soft);
   }
 
   .marketSwitcher {
@@ -599,3 +601,6 @@
     text-align: center;
   }
 }
+
+/* Responsive sports analytics design */
+.page{gap:16px}.panel,.summaryStrip,.podiumCard,.infoCard,.cta{border:1px solid #2a404b;border-radius:12px;background:#101e28}.marketButton,.marketButtonActive{min-height:44px;border-radius:8px}.tableWrap{overflow-x:auto;max-width:100%}.tableHeader,.tableRow{min-width:650px}.podium,.infoGrid{gap:14px}

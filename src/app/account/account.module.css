@@ -1,18 +1,19 @@
-.page { display: grid; gap: 8px; }
+.page { display: grid; gap: 12px; }
 .green { color: var(--retro-green-bright); }
 
 .accountGrid {
   display: grid;
   grid-template-columns: 280px minmax(0, 1fr);
-  gap: 8px;
+  gap: 12px;
 }
 
 .playerCard,
 .detailsCard,
 .systemCard {
-  border: 3px solid var(--retro-line);
-  background: #06090c;
-  box-shadow: inset 0 0 0 2px #020304, 4px 4px 0 #000;
+  border: 1px solid var(--retro-line);
+  border-radius: 10px;
+  background: #101e28;
+  box-shadow: none;
 }
 
 .playerCard {
@@ -31,8 +32,8 @@
 
 .playerCard > span {
   color: var(--retro-purple);
-  font-size: 9px;
-  font-weight: 900;
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .playerCard h1 {
@@ -44,8 +45,8 @@
 .playerCard p {
   max-width: 100%;
   overflow: hidden;
-  color: #848c93;
-  font-size: 8px;
+  color: #a4b4bf;
+  font-size: 12px;
   text-overflow: ellipsis;
 }
 
@@ -53,15 +54,16 @@
   width: 100%;
   margin-top: 18px;
   padding: 12px;
-  border: 2px solid #4c8b20;
-  background: #0d1a0c;
+  border: 1px solid #4c8b20;
+  border-radius: 10px;
+  background: #101e28;
 }
 
 .membership span {
   display: block;
-  color: #788079;
-  font-size: 7px;
-  font-weight: 900;
+  color: #a4b4bf;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .membership strong {
@@ -76,9 +78,9 @@
 .sectionTitle {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   padding: 11px 13px;
-  border-bottom: 2px solid var(--retro-line-soft);
+  border-bottom: 1px solid var(--retro-line-soft);
 }
 
 .sectionTitle span,
@@ -98,16 +100,16 @@
   min-height: 95px;
   display: grid;
   align-content: center;
-  gap: 8px;
+  gap: 12px;
   padding: 15px;
   border-right: 1px solid var(--retro-line-soft);
   border-bottom: 1px solid var(--retro-line-soft);
 }
 
 .detailGrid span {
-  color: #7c848b;
-  font-size: 8px;
-  font-weight: 900;
+  color: #a4b4bf;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .detailGrid strong {
@@ -125,16 +127,17 @@
 .actions button {
   min-height: 42px;
   padding: 0 16px;
-  border: 2px solid var(--retro-green);
+  border: 1px solid var(--retro-green);
+  border-radius: 10px;
   background: #10270d;
   color: var(--retro-green-bright);
   font: inherit;
-  font-size: 8px;
-  font-weight: 900;
+  font-size: 12px;
+  font-weight: 700;
   line-height: 38px;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 3px 3px 0 #000;
+  box-shadow: none;
 }
 
 .actions form { margin: 0; }
@@ -146,8 +149,8 @@
 
 .systemCard > span {
   color: var(--retro-blue);
-  font-size: 9px;
-  font-weight: 900;
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .systemRows {
@@ -159,20 +162,21 @@
 .systemRows div {
   padding: 12px;
   border: 1px solid var(--retro-line-soft);
+  border-radius: 10px;
 }
 
 .systemRows p {
   margin: 0;
-  color: #777f87;
-  font-size: 7px;
-  font-weight: 900;
+  color: #a4b4bf;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .systemRows strong {
   display: block;
   margin-top: 6px;
   color: #c2c6c9;
-  font-size: 9px;
+  font-size: 13px;
 }
 
 @media (max-width: 760px) {
@@ -188,3 +192,6 @@
   .actions button,
   .actions form { width: 100%; }
 }
+
+/* Responsive sports analytics design */
+.page{gap:16px}.playerCard,.detailsCard,.systemCard{background:#101e28;border:1px solid #2a404b;border-radius:12px}.actions a,.actions button{min-height:44px;border-radius:8px}.detailGrid{gap:8px}.avatar{border-radius:50%}

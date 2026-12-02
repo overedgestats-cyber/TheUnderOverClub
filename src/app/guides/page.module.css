@@ -7,9 +7,10 @@
 .statusStrip,
 .panel,
 .cta {
-  border: 3px solid var(--retro-line);
-  background: #05080b;
-  box-shadow: inset 0 0 0 2px #020304, 4px 4px 0 #000;
+  border: 1px solid var(--retro-line);
+  border-radius: 10px;
+  background: #101e28;
+  box-shadow: none;
 }
 
 .statusStrip {
@@ -23,7 +24,7 @@
   align-items: center;
   gap: 12px;
   padding: 16px 18px;
-  border-right: 2px solid var(--retro-line-soft);
+  border-right: 1px solid var(--retro-line-soft);
 }
 
 .statusStrip > div:last-child {
@@ -32,7 +33,7 @@
 
 .statusStrip span {
   font-size: 27px;
-  text-shadow: 2px 2px 0 #000;
+  text-shadow: none;
 }
 
 .statusStrip p {
@@ -45,10 +46,10 @@
 }
 
 .statusStrip small {
-  color: #747c83;
-  font-size: 8px;
-  font-weight: 900;
-  letter-spacing: 0.11em;
+  color: #a4b4bf;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .statusStrip strong {
@@ -68,8 +69,8 @@
   justify-content: space-between;
   gap: 18px;
   padding: 12px 18px;
-  border-bottom: 3px solid var(--retro-line);
-  background: #070a0d;
+  border-bottom: 1px solid var(--retro-line);
+  background: #101e28;
 }
 
 .panelTitle > div {
@@ -91,9 +92,9 @@
 }
 
 .panelTitle > strong {
-  color: #707981;
-  font-size: 8px;
-  letter-spacing: 0.12em;
+  color: #a4b4bf;
+  font-size: 12px;
+  letter-spacing: 0.02em;
 }
 
 .intro {
@@ -106,21 +107,21 @@
 
 .intro > strong {
   color: var(--retro-yellow);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.6;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
 }
 
 .intro p {
   margin: 0;
-  color: #8f979f;
-  font-size: 10px;
+  color: #a4b4bf;
+  font-size: 13px;
   line-height: 1.75;
 }
 
 .intro > div {
   display: flex;
-  gap: 8px;
+  gap: 12px;
   flex-wrap: wrap;
   justify-content: flex-end;
 }
@@ -128,14 +129,15 @@
 .intro a,
 .ctaLinks a {
   padding: 10px 12px;
-  border: 2px solid #4c7c24;
-  background: #0d1b0a;
+  border: 1px solid #4c7c24;
+  border-radius: 10px;
+  background: #101e28;
   color: var(--retro-green-bright);
   text-decoration: none;
-  font-size: 8px;
-  font-weight: 900;
-  letter-spacing: 0.07em;
-  box-shadow: 2px 2px 0 #000;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: none;
 }
 
 .grid {
@@ -150,11 +152,12 @@
   min-height: 260px;
   flex-direction: column;
   padding: 22px;
-  border: 3px solid #273039;
+  border: 1px solid #273039;
+  border-radius: 10px;
   background:
     linear-gradient(180deg, rgba(126, 211, 33, 0.025), transparent 45%),
-    #080c10;
-  box-shadow: inset 0 0 0 2px #030405, 3px 3px 0 #000;
+    #101e28;
+  box-shadow: none;
 }
 
 .card:hover {
@@ -171,14 +174,14 @@
 .cardTop > span {
   color: var(--retro-green-bright);
   font-size: 25px;
-  font-weight: 900;
-  text-shadow: 2px 2px 0 #000;
+  font-weight: 700;
+  text-shadow: none;
 }
 
 .cardTop small {
-  color: #68717a;
-  font-size: 8px;
-  font-weight: 900;
+  color: #a4b4bf;
+  font-size: 12px;
+  font-weight: 700;
   letter-spacing: 0.1em;
 }
 
@@ -192,7 +195,7 @@
 .card p {
   margin: 0;
   color: #939ca4;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.75;
 }
 
@@ -201,9 +204,9 @@
   padding-top: 22px;
   color: var(--retro-green-bright);
   text-decoration: none;
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .cta {
@@ -215,14 +218,14 @@
   border-color: #604b17;
   background:
     linear-gradient(90deg, rgba(255, 201, 40, 0.06), transparent 60%),
-    #05080b;
+    #101e28;
 }
 
 .cta > div:first-child > span {
   color: var(--retro-yellow);
-  font-size: 8px;
-  font-weight: 900;
-  letter-spacing: 0.12em;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .cta h2 {
@@ -233,8 +236,8 @@
 .cta p {
   max-width: 680px;
   margin: 0;
-  color: #8b949c;
-  font-size: 10px;
+  color: #a4b4bf;
+  font-size: 13px;
   line-height: 1.7;
 }
 
@@ -242,7 +245,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 12px;
 }
 
 @media (max-width: 900px) {
@@ -255,7 +258,7 @@
   }
 
   .statusStrip > div:nth-child(-n + 2) {
-    border-bottom: 2px solid var(--retro-line-soft);
+    border-bottom: 1px solid var(--retro-line-soft);
   }
 
   .intro,
@@ -283,3 +286,6 @@
     flex-direction: column;
   }
 }
+
+/* Responsive sports analytics design */
+.page{gap:16px}.panel,.cta,.card{border:1px solid #2a404b;border-radius:12px;background:#101e28}.grid{gap:16px}.card{padding:22px}.card p{font-size:14px;line-height:1.65}.card a,.ctaLinks a{min-height:44px;border-radius:8px}

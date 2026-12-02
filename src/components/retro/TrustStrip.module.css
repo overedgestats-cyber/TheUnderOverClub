@@ -1,11 +1,10 @@
 .strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border: 3px solid var(--retro-line);
-  background: #05080b;
-  box-shadow:
-    inset 0 0 0 2px #020304,
-    4px 4px 0 #000;
+  border: 1px solid var(--retro-line);
+  border-radius: 10px;
+  background: #101e28;
+  box-shadow: none;
 }
 
 .item {
@@ -14,9 +13,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 12px;
   padding: 9px 12px;
-  border-right: 2px solid var(--retro-line-soft);
+  border-right: 1px solid var(--retro-line-soft);
   text-align: center;
 }
 
@@ -28,7 +27,7 @@
   flex: 0 0 auto;
   color: var(--retro-green-bright);
   font-size: 12px;
-  text-shadow: 2px 2px 0 #000;
+  text-shadow: none;
 }
 
 .item:nth-child(2) span {
@@ -45,9 +44,9 @@
 
 .item strong {
   color: #c7ccd0;
-  font-size: 7px;
-  font-weight: 900;
-  letter-spacing: 0.05em;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   line-height: 1.35;
 }
 
@@ -61,7 +60,7 @@
   }
 
   .item:nth-child(-n + 2) {
-    border-bottom: 2px solid var(--retro-line-soft);
+    border-bottom: 1px solid var(--retro-line-soft);
   }
 }
 
@@ -72,6 +71,9 @@
   }
 
   .item strong {
-    font-size: 6px;
+    font-size: 12px;
   }
 }
+
+/* Responsive sports analytics design */
+.strip{background:#101e28;border:1px solid #2a404b;border-radius:12px}.item{min-height:64px;padding:12px}.item strong{font-size:12px}.item span{color:#00e676!important}

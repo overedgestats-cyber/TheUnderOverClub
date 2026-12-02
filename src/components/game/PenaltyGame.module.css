@@ -942,3 +942,6 @@
 .ball > span { display: none !important; }
 
 /* TUOC_SYNC_SHOT_V2: Reset sprites to start after the outcome has been confirmed. */
+
+/* Match the shared analytics frame without changing the pitch or sprites. */
+.page{background:transparent;gap:16px}.gameLayout,.mainColumn,.sideRail{gap:16px}.gamePanel,.card,.leaderboard,.disclaimer{border:1px solid #2a404b;border-radius:12px;background:#101e28;box-shadow:none}.topBar,.sectionTitle{background:#142630;border-bottom:1px solid #2a404b;border-radius:12px 12px 0 0}.topBar strong,.sectionTitle strong{color:#00e676;font-size:13px}.topBar>span,.sectionTitle>span{font-size:12px}.table{overflow-x:auto}.disclaimer{line-height:1.6}

@@ -1,2 +1,5 @@
-.page { display: grid; gap: 8px; }
+.page { display: grid; gap: 12px; }
 .gold { color: var(--retro-yellow); }
+
+/* Responsive sports analytics design */
+.page{gap:16px}
