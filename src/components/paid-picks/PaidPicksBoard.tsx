@@ -133,8 +133,10 @@ function TeamBadge({
 
 export default function PaidPicksBoard({
   picks: incomingPicks,
+  date,
 }: {
   picks: PaidPick[];
+  date: string;
 }) {
   const picks = incomingPicks.filter((pick) => !["one_x_two", "1x2", "match_winner"].includes(pick.market.toLowerCase()));
   const [
@@ -307,7 +309,10 @@ export default function PaidPicksBoard({
                   );
 
                 return (
-                  <article
+                  <Link
+                    href={`/paid-picks/${date}/${pick.id}`}
+                    prefetch={false}
+                    aria-label={`View analysis for ${pick.home} vs ${pick.away} · ${pick.selection}`}
                     key={pick.id}
                     className={`${styles.row} ${styles[key]}`}
                   >
@@ -465,7 +470,7 @@ export default function PaidPicksBoard({
                             WHY THIS PICK?
                           </strong>
                           <span>
-                            FROZEN PUBLICATION ANALYSIS
+                            READ FULL ANALYSIS →
                           </span>
                         </div>
 
@@ -488,7 +493,7 @@ export default function PaidPicksBoard({
                         </ul>
                       </div>
                     </div>
-                  </article>
+                  </Link>
                 );
               },
             )}

@@ -12,9 +12,9 @@ import styles from "./paid-picks.module.css";
 export const dynamic = "force-dynamic";
 
 export default async function PaidPicksPage() {
-  await requirePaidPageAccess();
+  const { entitlement } = await requirePaidPageAccess();
 
-  const board = await getPaidPicks();
+  const board = await getPaidPicks(entitlement.accessDate);
 
   return (
     <div className={styles.page}>
@@ -30,7 +30,7 @@ export default async function PaidPicksPage() {
         variant="gold"
       />
 
-      <PaidPicksBoard picks={board.picks as PaidPick[]} />
+      <PaidPicksBoard date={board.date} picks={board.picks as PaidPick[]} />
     </div>
   );
 }

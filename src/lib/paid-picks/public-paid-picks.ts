@@ -164,6 +164,8 @@ function nestedNumber(
     current = (current as Record<string, unknown>)[key];
   }
 
+  if (typeof current !== "number" && (typeof current !== "string" || !current.trim())) return null;
+
   const number = Number(current);
 
   return Number.isFinite(number)
@@ -255,26 +257,19 @@ async function findRun(
   ) as PublicationRunRow | null;
 }
 
-export async function getPaidPicks(
-  date = getSofiaDate(),
-): Promise<PaidPicksBoard> {
+async function loadPaidPicks(date: string, pickId?: string): Promise<{
+  board: PaidPicksBoard;
+  snapshot: RecommendationRow["analysis_snapshot"];
+}> {
   const run = await findRun(date);
 
-  if (!run) {
-    return {
-      date,
-      publishedAt: null,
-      picks: [],
-    };
+  if (!run || (pickId && !run.published_at)) {
+    return { board: { date, publishedAt: null, picks: [] }, snapshot: null };
   }
 
   const client = db();
 
-  const {
-    data: recommendationData,
-    error: recommendationError,
-  } = await client
-    .from("recommendations")
+  const query = client.from("recommendations")
     .select(
       [
         "id",
@@ -306,6 +301,10 @@ export async function getPaidPicks(
         ascending: true,
       },
     );
+
+  const { data: recommendationData, error: recommendationError } = await (
+    pickId ? query.eq("id", pickId) : query
+  );
 
   if (recommendationError) {
     throw new Error(
@@ -534,10 +533,18 @@ export async function getPaidPicks(
     );
 
   return {
-    date,
-    publishedAt:
-      run.published_at ??
-      null,
-    picks,
+    board: { date, publishedAt: run.published_at ?? null, picks },
+    snapshot: pickId ? visibleRows[0]?.analysis_snapshot ?? null : null,
   };
+}
+
+export async function getPaidPicks(date = getSofiaDate()): Promise<PaidPicksBoard> {
+  const { board } = await loadPaidPicks(date);
+  return board;
+}
+
+export async function getPaidPickDetail(date: string, id: string) {
+  const { board, snapshot } = await loadPaidPicks(date, id);
+  const [pick] = board.picks;
+  return pick ? { pick, snapshot, publishedAt: board.publishedAt } : null;
 }

@@ -464,3 +464,14 @@
 
 /* Responsive sports analytics design */
 .boardLayout{gap:16px;grid-template-columns:minmax(0,1fr)}.board,.sideCard{border:1px solid #2a404b;border-radius:12px;background:#101e28;min-width:0}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{flex-wrap:wrap;gap:8px;padding:14px}.filter,.filterActive{min-height:44px;border-radius:8px;font-size:13px}.filterActive{background:#11332a;border-color:#00e676}.boardTitle h2{color:#f4f7fa;font-size:20px}.row{grid-template-columns:minmax(100px,.85fr) minmax(190px,1.9fr) minmax(85px,.75fr) minmax(100px,1fr) minmax(60px,.5fr) minmax(92px,.75fr) minmax(80px,.7fr);border:1px solid #2a404b;border-left:3px solid var(--market);border-radius:10px;background:#0b1820;overflow:hidden}.row>div{padding:12px 8px}.fixture strong{font-size:13px;white-space:normal;overflow-wrap:anywhere}.competition strong,.competition span{font-size:11px}.analysisPanel{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);border-top:1px solid #2a404b;background:#142630}.analysisMetrics{grid-template-columns:repeat(4,minmax(0,1fr))}.analysisMetrics span,.analysisCopy li{font-size:12px}.analysisMetrics strong{font-size:15px}.analysisCopy ul{gap:7px}.progress{background:#23343f;border-radius:99px;overflow:hidden}.progress i{background:var(--market)}@media(max-width:1000px){.row{grid-template-columns:repeat(3,minmax(0,1fr))}.competition,.fixture,.market,.selection,.odds,.confidence,.quality{grid-column:auto}.analysisPanel{grid-template-columns:1fr}.quality{grid-column:1/-1}.fixture{grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr)}}@media(max-width:700px){.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}.competition,.fixture,.quality,.analysisPanel{grid-column:1/-1}.market,.selection,.odds,.confidence{grid-column:auto}.fixture{min-height:80px}.fixture>div{align-items:center!important}.side{grid-template-columns:1fr}.analysisMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}.analysisCopy ul{grid-template-columns:1fr}}
+
+.row {
+  color: inherit;
+  text-decoration: none;
+}
+
+.row:hover,
+.row:focus-visible {
+  outline: 2px solid var(--market);
+  outline-offset: -2px;
+}
