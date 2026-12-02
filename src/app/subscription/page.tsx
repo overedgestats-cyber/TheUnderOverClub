@@ -10,7 +10,7 @@ import styles from "./subscription.module.css";
 
 export const metadata = pageMetadata(
   "Football Picks Membership | Daily, Weekly & Monthly Plans",
-  "Unlock premium football predictions covering Over/Under 2.5, BTTS, 1X2 and Double Chance. Explore Daily Pass, Weekly, Monthly and Yearly plans.",
+  "Unlock premium football predictions covering Over/Under 2.5, BTTS and Double Chance. Explore Daily Pass, Weekly, Monthly and Yearly plans.",
   "/subscription",
 );
 
@@ -79,7 +79,7 @@ export default async function SubscriptionPage() {
 
               <ul>
                 <li>FULL PAID PICKS ACCESS</li>
-                <li>ALL FOUR PAID MARKETS</li>
+                <li>ALL THREE PAID MARKETS</li>
                 <li>OFFICIAL PUBLISHED PICKS ONLY</li>
                 <li>TRANSPARENT STATISTICS</li>
               </ul>
@@ -123,7 +123,7 @@ export default async function SubscriptionPage() {
             </div>
 
             <div>
-              <p>O/U 2.5, BTTS, 1X2 and Double Chance</p>
+              <p>O/U 2.5, BTTS and Double Chance</p>
               <span>×</span>
               <b>✓</b>
             </div>
@@ -136,6 +136,24 @@ export default async function SubscriptionPage() {
 
             <div>
               <p>Paid performance statistics</p>
+              <span>×</span>
+              <b>✓</b>
+            </div>
+
+            <div>
+              <p>Betslip Calculator</p>
+              <b>✓</b>
+              <b>✓</b>
+            </div>
+
+            <div>
+              <p>Add Paid Picks to the betslip</p>
+              <span>×</span>
+              <b>✓</b>
+            </div>
+
+            <div>
+              <p>Match Comparison on paid pick pages</p>
               <span>×</span>
               <b>✓</b>
             </div>
