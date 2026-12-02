@@ -157,17 +157,6 @@ function PerformanceSection({
           tone="blue"
         />
 
-        {title !== "FREE PICKS" && (
-        <MetricCard
-          icon="▲"
-          label="SETTLED PICKS"
-          value={String(summary.settledPicks)}
-          sub={`${summary.won}W · ${summary.lost}L${
-            summary.void > 0 ? ` · ${summary.void}V` : ""
-          }`}
-          tone="green"
-        />
-        )}
         <MetricCard
           icon="◇"
           label="VOID PICKS"
@@ -189,13 +178,15 @@ function PerformanceSection({
           tone="orange"
         />
 
-        <MetricCard
-          icon="■"
-          label="CURRENT STREAK"
-          value={streakLabel(summary.currentStreak)}
-          sub="Resolved picks only"
-          tone="neutral"
-        />
+        {title === "FREE PICKS" && (
+          <MetricCard
+            icon="■"
+            label="CURRENT STREAK"
+            value={streakLabel(summary.currentStreak)}
+            sub="Resolved picks only"
+            tone="neutral"
+          />
+        )}
       </div>
 
       {hasSettledPicks ? null : (
@@ -293,7 +284,7 @@ export default function StatisticsDashboard({data, view}: Props) {
         </nav>
         <Link className={styles.leagueStatsLink} href="/statistics">STATISTICS CENTRE</Link>
       </div>
-      <PerformanceSection eyebrow={free ? "FREE RECORD" : "MEMBER RECORD"} title={free ? "FREE PICKS" : "PAID PICKS"} summary={data.overall} markets={data.byMarket} months={data.byMonth} voids={data.voidPicks} />
+      <PerformanceSection eyebrow={free ? "FREE RECORD" : "MEMBER RECORD"} title={free ? "FREE PICKS" : "PAID PICKS"} summary={data.overall} markets={free ? data.byMarket?.filter((row) => row.market === "ou25") : data.byMarket} months={data.byMonth} voids={data.voidPicks} />
       <div className={styles.disclaimer}>{!free && "Paid statistics cover Over/Under 2.5, BTTS and Double Chance. "}Statistics use settled picks stored in the live database. ROI uses a fixed 1-unit stake per priced won/lost pick; VOID stakes are refunded and excluded from ROI. Units use published odds. Data timezone: Europe/Sofia.</div>
     </main>
   );
