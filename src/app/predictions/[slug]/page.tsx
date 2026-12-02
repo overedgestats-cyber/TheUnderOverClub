@@ -150,9 +150,6 @@ export default async function FreePredictionPage({ params }: Props) {
             <dd><strong>{pick.confidencePct}%</strong></dd>
           </div>
         </dl>
-        <ul>
-          {pick.analysisReasons.map((reason) => <li key={reason}>{reason}</li>)}
-        </ul>
       </section>
 
       <TeamStatistics pick={pick} />
