@@ -17,9 +17,9 @@ type Detail = NonNullable<Awaited<ReturnType<typeof getPaidPickDetail>>>;
 type Pick = Detail["pick"];
 
 const kickoffFormat = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Europe/Sofia",
-  dateStyle: "long",
-  timeStyle: "short",
+  timeZone: "Europe/Berlin",
+  year: "numeric", month: "long", day: "numeric",
+  hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZoneName: "short",
 });
 
 function numberAt(value: unknown, ...keys: string[]): number | null {
@@ -42,7 +42,7 @@ function signed(value: number) {
   return `${value > 0 ? "+" : ""}${value.toFixed(1)}`;
 }
 
-function sofiaTime(value: string | null) {
+function centralTime(value: string | null) {
   const millis = Date.parse(value ?? "");
   return Number.isFinite(millis) ? kickoffFormat.format(millis) : null;
 }
@@ -137,8 +137,8 @@ export default async function PaidPickPage({ params }: Props) {
   if (!detail) notFound();
 
   const { pick, snapshot, publishedAt } = detail;
-  const kickoff = sofiaTime(pick.kickoffAt);
-  const published = sofiaTime(publishedAt);
+  const kickoff = centralTime(pick.kickoffAt);
+  const published = centralTime(publishedAt);
   const outcome = describeSelection(pick);
   const evidence = marketEvidence(detail);
   const homeProjection = numberAt(snapshot, "expectedGoals", "home");
@@ -167,8 +167,8 @@ export default async function PaidPickPage({ params }: Props) {
         <p>{pick.competition}{pick.country && ` · ${pick.country}`}</p>
         <h1>{pick.home} vs {pick.away}</h1>
         <p>{pick.market} · {pick.selection} · Published odds {pick.odds.toFixed(2)}{pick.bookmakerName && ` · ${pick.bookmakerName}`}</p>
-        {kickoff && <p>Kickoff <time dateTime={pick.kickoffAt ?? undefined}>{kickoff}</time> (Sofia time)</p>}
-        {published && <p>Published <time dateTime={publishedAt ?? undefined}>{published}</time> (Sofia time)</p>}
+        {kickoff && <p>Kickoff <time dateTime={pick.kickoffAt ?? undefined}>{kickoff}</time></p>}
+        {published && <p>Published <time dateTime={publishedAt ?? undefined}>{published}</time></p>}
         <AddToBetslip pick={pick} paid />
         <Link href="#match-comparison">Compare teams</Link>
       </header>
