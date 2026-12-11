@@ -569,3 +569,8 @@ export async function getFixtureById(id: number): Promise<ApiFootballFixture | n
 export function getLeagueSeasonFixtures(leagueId: number, season: number) {
   return apiFootballRequest<ApiFootballFixture[]>("/fixtures", { league: leagueId, season, timezone: "UTC" });
 }
+
+export type ApiPlayerLeader = {player:{id:number;name:string;photo?:string};statistics?:Array<{team?:{id:number;name:string;logo?:string};league?:{id:number;season?:number};games?:{appearences?:number|null};goals?:{total?:number|null;assists?:number|null}}>};
+export function getPlayerLeaders(league:number,season:number,metric:"topscorers"|"topassists"){
+  return apiFootballRequest<ApiPlayerLeader[]>("/players/"+metric,{league,season});
+}
