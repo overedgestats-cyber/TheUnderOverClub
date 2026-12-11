@@ -5,8 +5,8 @@ import { getCompletedLeagueFixtures, getCurrentEuropeanSeasonStartYear } from ".
 import { teamLeagues, summarize, type TeamLeague, type TeamMatch } from "./team-stats";
 
 export { teamLeagues, summarize, getCurrentEuropeanSeasonStartYear };
-type Club = { id: number; name: string };
-export type PublicMatch = { id: number; date: string; status: string; home: Club; away: Club; homeScore: number | null; awayScore: number | null };
+type Club = { id: number; name: string; logo?: string | null };
+export type PublicMatch = { id: number; date: string; status: string; home: Club; away: Club; homeScore: number | null; awayScore: number | null; firstHalfGoals?: number | null; round?: string | null; venue?: string | null };
 const excluded = new Set(["TBD","PST","CANC","ABD","AWD","WO"]);
 function slugify(name: string) {
   return name.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,70) || "team";
@@ -26,11 +26,11 @@ const loadSchedule = unstable_cache(async (id: number, season: number) => {
     const f=item.fixture, h=item.teams?.home, a=item.teams?.away;
     if(item.league?.id!==id || !Number.isSafeInteger(f?.id) || !Number.isFinite(Date.parse(f?.date??"")) || !Number.isSafeInteger(h?.id)||!Number.isSafeInteger(a?.id)||!h?.name||!a?.name||!f.status?.short) continue;
     const valid=(n:number|null|undefined)=>typeof n==="number"&&Number.isInteger(n)&&n>=0?n:null;
-    matches.set(f.id,{id:f.id,date:f.date,status:f.status.short,home:{id:h.id,name:h.name},away:{id:a.id,name:a.name},homeScore:valid(item.goals?.home),awayScore:valid(item.goals?.away)});
+    matches.set(f.id,{id:f.id,date:f.date,status:f.status.short,home:{id:h.id,name:h.name,logo:h.logo},away:{id:a.id,name:a.name,logo:a.logo},homeScore:valid(item.goals?.home),awayScore:valid(item.goals?.away),firstHalfGoals:valid(item.score?.halftime?.home)!==null&&valid(item.score?.halftime?.away)!==null?valid(item.score?.halftime?.home)!+valid(item.score?.halftime?.away)!:null,round:item.league.round,venue:f.venue?.name});
   }
   if(!matches.size)throw new Error("League schedule temporarily unavailable");
   return { league, season, updatedAt:new Date().toISOString(),matches:[...matches.values()].sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)||a.id-b.id) };
-},["public-football-season-schedule-v1"],{revalidate:10800});
+},["public-football-season-schedule-v2"],{revalidate:10800});
 
 export function getMatchLeague(league: TeamLeague, season=getCurrentEuropeanSeasonStartYear()) {
   return loadSchedule(league.id,season);
@@ -48,7 +48,7 @@ export function isCompleted(m:PublicMatch) {
 export function preMatchHistory(matches:PublicMatch[], match:PublicMatch, teamId:number):TeamMatch[] {
   return matches.filter(m=>m.id!==match.id&&isCompleted(m)&&Date.parse(m.date)<Date.parse(match.date)&&(m.home.id===teamId||m.away.id===teamId))
     .sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))
-    .map(m=>{const home=m.home.id===teamId;const other=home?m.away:m.home;return {id:m.id,date:m.date,opponent:other.name,opponentId:other.id,home,scored:(home?m.homeScore:m.awayScore)!,conceded:(home?m.awayScore:m.homeScore)!}});
+    .map(m=>{const home=m.home.id===teamId;const other=home?m.away:m.home;return {id:m.id,date:m.date,opponent:other.name,opponentId:other.id,home,scored:(home?m.homeScore:m.awayScore)!,conceded:(home?m.awayScore:m.homeScore)!,firstHalfGoals:m.firstHalfGoals}});
 }
 export function canIndexMatch(matches:PublicMatch[], match:PublicMatch, now=Date.now()) {
   return !excluded.has(match.status) && Date.parse(match.date)<=now+14*86400000 &&
