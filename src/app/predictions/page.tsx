@@ -60,6 +60,7 @@ export default async function PredictionsArchive(props: Props) {
       </header>
 
       <nav className={styles.nav}><Link href="/analysis">Explore all top-five league fixtures and match analysis</Link><Link href="/statistics/teams">Football team statistics</Link></nav>
+      <nav className={styles.nav} aria-label="Football prediction markets"><Link href="/predictions/over-2-5">Over 2.5 goals predictions</Link><Link href="/predictions/under-2-5">Under 2.5 goals predictions</Link><Link href="/predictions/btts">BTTS analysis</Link></nav>
       <section className={styles.panel} aria-labelledby="archive-heading">
         <h2 id="archive-heading">Free football predictions and match results</h2>
         {picks.length ? (
