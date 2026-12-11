@@ -23,7 +23,7 @@ export async function generateMetadata({params}:Props){
 }
 const pct=(n:number,d:number)=>d?(n*100/d).toFixed(1)+"%":"—";
 const avg=(n:number,d:number)=>d?(n/d).toFixed(2):"—";
-function metrics(matches:TeamMatch[]){const s=summarize(matches);return [["Matches in sample",String(s.n)],["Wins / draws / losses",s.wins+" / "+s.draws+" / "+s.losses],["Goals scored per match",avg(s.gf,s.n)],["Goals conceded per match",avg(s.ga,s.n)],["Average total goals",avg(s.gf+s.ga,s.n)],["Over 2.5 goals",pct(s.over,s.n)],["Under 2.5 goals",pct(s.under,s.n)],["Both teams to score",pct(s.btts,s.n)],["Clean sheets",pct(s.clean,s.n)]];}
+function metrics(matches:TeamMatch[]){const s=summarize(matches);return [["Matches in sample",String(s.n)],["Wins / draws / losses",s.wins+" / "+s.draws+" / "+s.losses],["Goals scored per match",avg(s.gf,s.n)],["Goals conceded per match",avg(s.ga,s.n)],["Average total goals",avg(s.gf+s.ga,s.n)],["Over 2.5 goals",pct(s.over,s.n)],["Under 2.5 goals",pct(s.under,s.n)],["Over 1.5 goals",pct(s.over15,s.n)],["Under 1.5 goals",pct(s.n-s.over15,s.n)],["Over 3.5 goals",pct(s.over35,s.n)],["Under 3.5 goals",pct(s.n-s.over35,s.n)],["First-half goal",pct(s.halfGoal,s.halfSample)+" ("+s.halfSample+" sampled)"],["Points per match",avg(s.wins*3+s.draws,s.n)],["Both teams to score",pct(s.btts,s.n)],["Clean sheets",pct(s.clean,s.n)]];}
 export default async function MatchPage({params}:Props){
   const p=await params,{league,season,data,match,path}=await readMatch(p.league,p.season,p.slug);
   const home=preMatchHistory(data.matches,match,match.home.id),away=preMatchHistory(data.matches,match,match.away.id);
