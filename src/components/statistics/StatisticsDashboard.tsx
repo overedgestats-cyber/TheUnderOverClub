@@ -10,11 +10,6 @@ import RetroHero from "@/components/retro/RetroHero";
 
 import styles from "./StatisticsDashboard.module.css";
 
-type Streak = {
-  result: "won" | "lost" | null;
-  count: number;
-};
-
 type PerformanceSummary = {
   totalPicks: number;
   settledPicks: number;
@@ -26,7 +21,6 @@ type PerformanceSummary = {
   unitsProfit: number;
   roiPct: number;
   averageOdds: number | null;
-  currentStreak: Streak;
 };
 
 type MarketSummary = PerformanceSummary & {
@@ -67,14 +61,6 @@ const MARKET_LABELS: Record<string, string> = {
 function signed(value: number, suffix = "") {
   const prefix = value > 0 ? "+" : "";
   return `${prefix}${value.toFixed(2)}${suffix}`;
-}
-
-function streakLabel(streak: Streak) {
-  if (!streak.result || streak.count === 0) {
-    return "—";
-  }
-
-  return `${streak.result === "won" ? "W" : "L"}${streak.count}`;
 }
 
 function MetricCard({
@@ -178,15 +164,7 @@ function PerformanceSection({
           tone="orange"
         />
 
-        {title === "FREE PICKS" && (
-          <MetricCard
-            icon="■"
-            label="CURRENT STREAK"
-            value={streakLabel(summary.currentStreak)}
-            sub="Resolved picks only"
-            tone="neutral"
-          />
-        )}
+
       </div>
 
       {hasSettledPicks ? null : (
@@ -249,7 +227,7 @@ function PerformanceSection({
               <div className={styles.tableHeader}>
                 <span>MONTH</span>
                 <span>PICKS</span>
-                <span>SETTLED</span>
+                <span>AVG ODDS</span>
                 <span>UNITS</span>
                 <span>ROI</span>
               </div>
@@ -258,7 +236,7 @@ function PerformanceSection({
                 <div className={styles.tableRow} key={row.month}>
                   <strong>{row.month}</strong>
                   <span>{row.totalPicks}</span>
-                  <span>{row.settledPicks}</span>
+                  <span>{row.averageOdds === null ? "—" : row.averageOdds.toFixed(2)}</span>
                   <span>{signed(row.unitsProfit)}</span>
                   <span>{signed(row.roiPct, "%")}</span>
                 </div>
@@ -285,7 +263,7 @@ export default function StatisticsDashboard({data, view}: Props) {
         <Link className={styles.leagueStatsLink} href="/statistics">STATISTICS CENTRE</Link>
       </div>
       <PerformanceSection eyebrow={free ? "FREE RECORD" : "MEMBER RECORD"} title={free ? "FREE PICKS" : "PAID PICKS"} summary={data.overall} markets={free ? data.byMarket?.filter((row) => row.market === "ou25") : data.byMarket} months={data.byMonth} voids={data.voidPicks} />
-      <div className={styles.disclaimer}>{!free && "Paid statistics cover Over/Under 2.5, BTTS and Double Chance. "}Statistics use settled picks stored in the live database. ROI uses a fixed 1-unit stake per priced won/lost pick; VOID stakes are refunded and excluded from ROI. Units use published odds. Displayed match times: CET/CEST. Daily results follow their original publication dates.</div>
+      <div className={styles.disclaimer}>{!free && "Paid statistics cover Over/Under 2.5, BTTS and Double Chance. "}Statistics use settled picks stored in the live database. ROI uses a fixed 1-unit stake per priced won/lost pick; VOID stakes are refunded and excluded from ROI. Units use published odds. Monthly average odds include all picks with valid published odds, including pending and VOID picks; missing odds are excluded. Displayed match times: CET/CEST. Daily results follow their original publication dates.</div>
     </main>
   );
 }
