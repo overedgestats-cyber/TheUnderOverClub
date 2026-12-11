@@ -13,11 +13,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: siteName,
   title: {
-    default: "The Under Over Club | Football Picks & Statistics",
+    default: "The Under Over Club | Football Predictions & Statistics",
     template: "%s | The Under Over Club",
   },
   description:
-    "Data-led football predictions, free Over/Under 2.5 picks when value qualifies, members-only picks, and transparent win rate and ROI statistics.",
+    "Daily football predictions, free tips, statistical match analysis, live scores, league statistics and transparent ROI results.",
   category: "sports",
   appleWebApp: { capable: true, title: "Under Over Club", statusBarStyle: "default" },
   icons: { apple: [{ url: "/icon.png", sizes: "512x512", type: "image/png" }] },
