@@ -137,13 +137,13 @@ export default function TodayFreePicks({
             <span className={styles.green}>
               {isFuture ? "NEXT" : "TODAY'S"}
             </span>{" "}
-            FREE{" "}
+            FREE FOOTBALL{" "}
             <span className={styles.red}>
-              PICKS
+              PREDICTIONS
             </span>
           </>
         }
-        subtitle="2 FREE O/U 2.5 PICKS. PUBLISHED FROM THE LIVE MODEL."
+        subtitle="Free football tips for Over/Under 2.5 goals, with statistical match analysis, published odds and live match scores."
         badge={formatDate(
           data.displayDate,
         )}
@@ -357,7 +357,7 @@ export default function TodayFreePicks({
               <strong>WANT THE FULL BOARD?</strong>
               <p>
                 See every official paid selection across O/U 2.5, BTTS,
-                Double Chance and 1X2 — or check the transparent ROI record
+                Double Chance — or check the transparent ROI record
                 first.
               </p>
             </div>
@@ -398,7 +398,6 @@ export default function TodayFreePicks({
                 "O/U 2.5",
                 "BTTS",
                 "DOUBLE CHANCE",
-                "1X2",
               ].map((market) => (
                 <div key={market}>
                   <span>■</span>
@@ -443,7 +442,8 @@ export default function TodayFreePicks({
         <span>
           Picks are published before kickoff and remain immutable.
         </span>
-        <Link href={predictionArchivePath}>Free Pick archive</Link>
+        <Link href={predictionArchivePath}>Football match predictions and analysis</Link>
+        <Link href="/statistics/leagues">Football league statistics</Link>
         <Link href="/statistics">
           VIEW PERFORMANCE ▶
         </Link>
