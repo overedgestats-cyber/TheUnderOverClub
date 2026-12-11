@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import PreMatchProfile, { ProfileLoading } from "./PreMatchProfile";
 import LiveMatchScore from "@/components/live-scores/LiveMatchScore";
 
 import { AddToBetslip } from "@/components/betslip/Betslip";
@@ -323,6 +325,10 @@ export default function TodayFreePicks({
                         )}
                       </ul>
                     </div>
+
+                    <Suspense fallback={<ProfileLoading />}>
+                      <PreMatchProfile pick={pick} />
+                    </Suspense>
 
                     <Link href={predictionPath(pick)}>
                       View {pick.home} vs {pick.away} prediction
