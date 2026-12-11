@@ -61,7 +61,8 @@ function formatKickoff(value: unknown) {
   }
 
   return new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Europe/Sofia",
+    timeZone: "Europe/Berlin",
+    timeZoneName: "short",
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
