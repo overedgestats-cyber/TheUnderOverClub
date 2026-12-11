@@ -204,6 +204,7 @@ export default async function GuideArticlePage({
           <section>
             <div className={styles.sectionTitle}><span>DATA</span><h2>Football predictions and match statistics</h2></div>
             <p>Explore the published match analysis and recorded results behind our football predictions. Season statistics show observed goal trends rather than guarantees of future results.</p>
+            {article.slug.includes("btts") ? <p><Link href="/predictions/btts">BTTS match analysis and team statistics</Link></p> : article.slug.includes("under-2-5") ? <p><Link href="/predictions/under-2-5">Under 2.5 goals predictions and statistics</Link></p> : article.slug.includes("over-2-5") ? <p><Link href="/predictions/over-2-5">Over 2.5 goals predictions and statistics</Link></p> : null}
             <p><Link href="/today">Today’s free football predictions</Link> · <Link href="/predictions">Football match analysis and results</Link> · <Link href="/statistics/leagues">Football league statistics</Link></p>
           </section>
 
