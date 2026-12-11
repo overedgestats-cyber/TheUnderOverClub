@@ -3,6 +3,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 
 export type ApiFixture = {
+  score?: { halftime?: { home?: number | null; away?: number | null } };
   teams?: { home?: { id?: number; name?: string; logo?: string }; away?: { id?: number; name?: string; logo?: string } };
   fixture?: {
     id?: number;
@@ -189,7 +190,7 @@ async function fetchLeagueSeason(
 // Share the completed-fixture cache between league and team statistics.
 const cachedLeagueFixtures = unstable_cache(
   async (id: number, season: number) => {
-    const league = LEAGUES.find((item) => item.id === id);
+    const league = [...LEAGUES, ...[{"key":"championship","id":40,"displayName":"Championship","country":"England"},{"key":"segunda-division","id":141,"displayName":"Segunda División","country":"Spain"},{"key":"serie-b","id":136,"displayName":"Serie B","country":"Italy"},{"key":"2-bundesliga","id":79,"displayName":"2. Bundesliga","country":"Germany"},{"key":"ligue-2","id":62,"displayName":"Ligue 2","country":"France"}]].find((item) => item.id === id);
     if (!league) throw new Error("Unsupported league");
     return fetchLeagueSeason(league, season);
   },
