@@ -563,3 +563,8 @@ export async function getFixtureById(id: number): Promise<ApiFootballFixture | n
   const fixtures = await apiFootballRequest<ApiFootballFixture[]>("/fixtures", { id });
   return fixtures[0] ?? null;
 }
+
+// Entire league schedule, including scheduled and completed fixtures.
+export function getLeagueSeasonFixtures(leagueId: number, season: number) {
+  return apiFootballRequest<ApiFootballFixture[]>("/fixtures", { league: leagueId, season, timezone: "UTC" });
+}
