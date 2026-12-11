@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import LiveMatchScore from "@/components/live-scores/LiveMatchScore";
+
 import { AddToBetslip } from "@/components/betslip/Betslip";
 import {
   useMemo,
@@ -30,6 +32,8 @@ type PaidPick = {
   expectedGoalsTotal: number | null;
   analysisReasons: string[];
   resultStatus: string;
+  finalHomeScore: number | null;
+  finalAwayScore: number | null;
 };
 
 type Filter =
@@ -352,6 +356,7 @@ export default function PaidPicksBoard({
                             {pick.away}
                           </strong>
                         </div>
+                        <LiveMatchScore fixtureId={pick.fixtureId} kickoffAt={pick.kickoffAt} resultStatus={pick.resultStatus} finalHomeScore={pick.finalHomeScore} finalAwayScore={pick.finalAwayScore} fullWidth />
                       </div>
   
                       <div className={styles.market}>
