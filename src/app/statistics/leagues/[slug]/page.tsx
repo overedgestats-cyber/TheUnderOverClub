@@ -9,7 +9,7 @@ import LeagueMarketRanking from "@/app/stats/over-2-5-leagues/LeagueMarketRankin
 import styles from "../../centre.module.css";
 export const dynamic = "force-dynamic";
 type Props={params:Promise<{slug:string}>};
-export async function generateMetadata({params}:Props){const {slug}=await params;const item=marketLinks.find(m=>m.slug===slug)??leagueLinks.find(l=>l.slug===slug);if(!item)return {title:"Statistics not found",robots:{index:false,follow:true}};const season=getCurrentEuropeanSeasonStartYear();return pageMetadata(item.name+" Football Statistics "+season+"/"+String(season+1).slice(-2),"Current-season completed match statistics for "+item.name+", including Over 2.5, Under 2.5, BTTS and goals per match.","/statistics/leagues/"+slug);}
+export async function generateMetadata({params}:Props){const {slug}=await params;const item=marketLinks.find(m=>m.slug===slug)??leagueLinks.find(l=>l.slug===slug);if(!item)return {title:"Statistics not found",robots:{index:false,follow:true}};const season=getCurrentEuropeanSeasonStartYear();if(teamLeagues.some(l=>l.slug===slug))return pageMetadata(item.name+" Statistics & Standings "+season+"/"+String(season+1).slice(-2),"Explore "+item.name+" standings, recent form, goal trends, team statistics and season fixtures.","/statistics/leagues/"+slug);return pageMetadata(item.name+" Football Statistics "+season+"/"+String(season+1).slice(-2),"Current-season completed match statistics for "+item.name+", including Over 2.5, Under 2.5, BTTS and goals per match.","/statistics/leagues/"+slug);}
 export default async function LeaguePage({params}:Props){
   const {slug}=await params;const market=marketLinks.find(m=>m.slug===slug);const league=leagueLinks.find(l=>l.slug===slug);
   if(!market&&!league)notFound();
