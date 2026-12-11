@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { predictionArchivePath, predictionPath } from "@/lib/free-picks/prediction-url";
-import { pageMetadata } from "@/lib/seo/metadata";
+import { pageMetadata, SITE_URL } from "@/lib/seo/metadata";
 
 import { getPublicFreePicks } from "@/lib/free-picks/public-free-picks";
 
@@ -73,9 +73,14 @@ export default async function Home() {
   const freeData = await getPublicFreePicks();
 
   const picks = freeData.picks;
+  const structuredData = { "@context": "https://schema.org", "@graph": [
+    { "@type": "Organization", "@id": SITE_URL + "/#organization", name: "The Under Over Club", url: SITE_URL + "/", logo: SITE_URL + "/brand/under-over-club-logo.png", email: "theunderoverclub@gmail.com", sameAs: ["https://www.facebook.com/profile.php?id=61591927651376", "https://www.youtube.com/@theunderoverclub"] },
+    { "@type": "WebSite", "@id": SITE_URL + "/#website", name: "The Under Over Club", url: SITE_URL + "/", inLanguage: "en", publisher: { "@id": SITE_URL + "/#organization" } },
+  ] };
 
   return (
     <div className={styles.dashboard}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <RetroHero
         home
         eyebrow="THE UNDER OVER CLUB"
