@@ -14,7 +14,7 @@ import {
   predictionResultLabels,
   predictionScore,
 } from "@/lib/free-picks/prediction-url";
-import { pageMetadata } from "@/lib/seo/metadata";
+import { pageMetadata, SITE_URL } from "@/lib/seo/metadata";
 import { leagueLinks } from "@/lib/seo-stats/navigation";
 
 import styles from "../../statistics/centre.module.css";
@@ -159,7 +159,9 @@ function TeamStatistics({ pick }: { pick: Prediction }) {
 }
 
 export default async function FreePredictionPage({ params }: Props) {
-  const { pick } = await readPrediction((await params).slug);
+  const { pick, path } = await readPrediction((await params).slug);
+  const name = `${pick.home} vs ${pick.away} Prediction`;
+  const breadcrumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{name:"Home",item:SITE_URL+"/"},{name:"Football predictions",item:SITE_URL+predictionArchivePath},{name,item:SITE_URL+path}].map((item,i)=>({"@type":"ListItem",position:i+1,...item})) };
   const kickoff = Date.parse(pick.kickoffAt ?? "");
   const score = predictionScore(pick);
   const league = leagueLinks.find(({ country, name }) =>
@@ -169,9 +171,10 @@ export default async function FreePredictionPage({ params }: Props) {
 
   return (
     <article className={styles.page}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c") }} />
       <nav className={styles.crumbs} aria-label="Breadcrumb">
         <Link href="/">Home</Link>
-        <Link href={predictionArchivePath}>Free Pick archive</Link>
+        <Link href={predictionArchivePath}>Football predictions</Link><span aria-current="page">{name}</span>
       </nav>
 
       <header className={styles.hero}>
