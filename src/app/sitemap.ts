@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { predictionArchivePath, predictionPath } from "@/lib/free-picks/prediction-url";
 import { getFreePredictionSitemapEntries } from "@/lib/free-picks/public-free-picks";
 import { getTeamDirectory, teamPath } from "@/lib/seo-stats/team-stats";
+import { getMatchDirectory, matchPath, canIndexMatch } from "@/lib/seo-stats/match-analysis";
 import { SITE_URL } from "@/lib/seo/metadata";
 
 import { guideArticles } from "@/lib/guides/articles";
@@ -14,6 +15,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const predictions = await getFreePredictionSitemapEntries();
   const directory = await getTeamDirectory().catch(() => null);
   const teams = directory?.groups.flatMap(group => group.teams) ?? [];
+
+  const matchDirectory = await getMatchDirectory().catch(() => null);
+  const matchGroups = matchDirectory?.groups ?? [];
+  const matchEntries = matchGroups.flatMap(group => group.matches.filter(match => canIndexMatch(group.matches, match)).map(match => ({ url: base + matchPath(group.league, group.season, match) })));
 
   const guidePages: MetadataRoute.Sitemap = [
     {
@@ -33,6 +38,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/today`, changeFrequency: "daily", priority: 0.9 },
     { url: `${base}${predictionArchivePath}` },
     ...predictions.map((pick) => ({ url: `${base}${predictionPath(pick)}` })),
+    { url: `${base}/analysis`, changeFrequency: "daily" },
+    ...matchGroups.map(group => ({ url: `${base}/analysis/${group.league.slug}`, changeFrequency: "daily" as const })),
+    ...matchEntries,
     { url: `${base}/statistics/teams`, changeFrequency: "daily" },
     ...teams.map(team => ({ url: base + teamPath(team) })),
     { url: `${base}/statistics`, changeFrequency: "daily", priority: 0.8 },
