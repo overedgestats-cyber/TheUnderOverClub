@@ -1,0 +1,9 @@
+"use client";
+import {useState} from "react";
+import styles from "@/app/statistics/centre.module.css";
+type Result={requested:number;received:number;metrics:{label:string;average:number|null;sample:number}[];updatedAt:string|null};
+export default function AdvancedLeagueStats({league}:{league:string}){
+ const [data,setData]=useState<Result|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState("");
+ async function load(){setBusy(true);setError("");try{const r=await fetch("/api/league-event-stats?league="+encodeURIComponent(league));if(!r.ok)throw Error();setData(await r.json())}catch{setError("Detailed statistics are temporarily unavailable. Please try again later.")}finally{setBusy(false)}}
+ return <section className={styles.panel}><h2>Corners &amp; cards — recent fixtures</h2><p>Explore a sample of up to 20 recent completed domestic league fixtures. Averages only include matches where both teams have reported values; missing values are excluded.</p>{!data&&!error&&<button type="button" disabled={busy} onClick={load} style={{padding:"10px 16px",border:"1px solid #2a404b",borderRadius:8,background:"#142630",color:"#00e676",font:"inherit",cursor:"pointer"}}>{busy?"Loading…":"Load corners & cards"}</button>}{error&&<p role="status">{error} <button type="button" disabled={busy} onClick={load}>Retry</button></p>}{data&&<div aria-live="polite"><p>{data.received} of {data.requested} requested fixtures returned by the provider.</p><div className={styles.metrics}>{data.metrics.map(m=><div className={styles.metric} key={m.label}><small>{m.label} / match</small><strong>{m.average===null?"Unavailable":m.average.toFixed(2)}</strong><small>{m.sample} valid matches</small></div>)}</div><p>These are recent sample statistics, not full-season averages. Yellow and red cards are reported separately; combined cards are calculated only when both values are present.</p></div>}</section>
+}
