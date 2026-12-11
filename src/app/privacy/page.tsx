@@ -8,7 +8,7 @@ export default function PrivacyPage() {
     <LegalShell
       eyebrow="PRIVACY"
       title="Privacy Policy"
-      updated="20 August 2026"
+      updated="11 December 2026"
     >
       <h2>1. Scope</h2>
       <p>
@@ -98,10 +98,12 @@ export default function PrivacyPage() {
       <h2>10. Cookies and analytics</h2>
       <p>
         The service may use strictly necessary technologies for sign-in,
-        security and session management. If optional analytics or advertising
-        technologies are introduced, they should be disclosed and, where
-        required, presented through an appropriate consent mechanism before
-        activation.
+        security and session management. Optional analytics help us understand
+        website usage and performance. If you accept optional analytics,
+        Vercel Speed Insights may collect page performance measurements,
+        device and browser information, and related technical information to
+        help us improve loading speed, responsiveness and layout stability.
+        This does not affect login, payments or membership access if you decline.
       </p>
 
       <h2>11. Contact</h2>

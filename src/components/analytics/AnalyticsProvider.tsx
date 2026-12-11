@@ -1,5 +1,7 @@
 "use client";
 
+import { SpeedInsights } from "@vercel/speed-insights/next";
+
 import Link from "next/link";
 import Script from "next/script";
 import {
@@ -388,6 +390,7 @@ export default function AnalyticsProvider({
       ) : null}
 
       {children}
+      {consent === "accepted" && <SpeedInsights />}
       <InstallPrompt enabled={!configured || consent !== "unknown"} />
 
       {configured &&
