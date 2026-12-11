@@ -33,7 +33,7 @@ function stats(matches: TeamMatch[]) {
     ["Goals scored",String(s.gf)],["Goals conceded",String(s.ga)],
     ["Goals scored per match",avg(s.gf,s.n)],["Goals conceded per match",avg(s.ga,s.n)],
     ["Total goals per match",avg(s.gf+s.ga,s.n)],["Over 2.5 goals",pct(s.over,s.n)],["Under 2.5 goals",pct(s.under,s.n)],
-    ["Both teams to score",pct(s.btts,s.n)],["Clean sheets",pct(s.clean,s.n)],["Failed to score",pct(s.blank,s.n)],
+    ["Over 1.5 goals",pct(s.over15,s.n)],["Under 1.5 goals",pct(s.n-s.over15,s.n)],["Over 3.5 goals",pct(s.over35,s.n)],["Under 3.5 goals",pct(s.n-s.over35,s.n)],["First-half goal",pct(s.halfGoal,s.halfSample)+" ("+s.halfSample+" sampled)"],["Points per match",avg(s.wins*3+s.draws,s.n)],["Both teams to score",pct(s.btts,s.n)],["Clean sheets",pct(s.clean,s.n)],["Failed to score",pct(s.blank,s.n)],
   ];
 }
 export default async function TeamPage({params}:Props) {
