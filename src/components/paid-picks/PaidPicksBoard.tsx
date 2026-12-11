@@ -1,5 +1,6 @@
 "use client";
 
+import { CompetitionBadges } from "@/components/football/FootballBadges";
 import Link from "next/link";
 import LiveMatchScore from "@/components/live-scores/LiveMatchScore";
 
@@ -14,6 +15,8 @@ import styles from "./PaidPicksBoard.module.css";
 type PaidPick = {
   id: string;
   fixtureId: number | null;
+  leagueId?: number | null;
+  country?: string | null;
   rank: number;
   competition: string;
   kickoffAt: string | null;
@@ -325,7 +328,7 @@ export default function PaidPicksBoard({
                     >
                       <div className={styles.competition}>
                         <strong>
-                          {pick.competition.toUpperCase()}
+                          <CompetitionBadges id={pick.leagueId} country={pick.country} size={24}/>{pick.competition.toUpperCase()}
                         </strong>
                         <span>
                           {kickoff(

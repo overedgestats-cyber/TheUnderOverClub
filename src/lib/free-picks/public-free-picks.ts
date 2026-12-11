@@ -51,6 +51,9 @@ type FreePickDbRow = {
 
 type FixtureLogoRow = {
   provider_fixture_id: number;
+  provider_league_id: number | null;
+  home_team_id: number | null;
+  away_team_id: number | null;
   home_team_logo_url: string | null;
   away_team_logo_url: string | null;
 };
@@ -60,6 +63,7 @@ export type PublicFreePick = {
   date: string;
   rank: number;
   fixtureId: number | null;
+  leagueId: number | null;
   competition: string;
   country: string | null;
   kickoffAt: string | null;
@@ -172,13 +176,14 @@ function mapPick(
     date: row.publication_date,
     rank: row.rank_position,
     fixtureId: snapshot.fixtureId ?? null,
+    leagueId: fixture?.provider_league_id ?? null,
     competition: snapshot.competition ?? "Competition",
     country: snapshot.country ?? null,
     kickoffAt: snapshot.kickoffAt ?? null,
     home: snapshot.homeTeam ?? "Home",
     away: snapshot.awayTeam ?? "Away",
-    homeLogo: fixture?.home_team_logo_url ?? null,
-    awayLogo: fixture?.away_team_logo_url ?? null,
+    homeLogo: fixture?.home_team_logo_url ?? (fixture?.home_team_id ? `https://media.api-sports.io/football/teams/${fixture.home_team_id}.png` : null),
+    awayLogo: fixture?.away_team_logo_url ?? (fixture?.away_team_id ? `https://media.api-sports.io/football/teams/${fixture.away_team_id}.png` : null),
     selection,
     modelProbabilityPct,
     confidencePct,
@@ -234,7 +239,8 @@ export async function getFreePrediction(id: string) {
   if (!data) return null;
 
   const row = data as FreePickDbRow;
-  return { ...mapPick(row, undefined), teamMetrics: row.analysis_snapshot?.metrics };
+  const [pick]=await attachArtwork([row]);
+  return { ...pick, teamMetrics: row.analysis_snapshot?.metrics };
 }
 
 export const predictionsPerPage = 30;
@@ -253,7 +259,7 @@ export async function getFreePredictionPage(page: number) {
 
   const rows = (data ?? []) as FreePickDbRow[];
   return {
-    picks: rows.slice(0, predictionsPerPage).map((row) => mapPick(row, undefined)),
+    picks: await attachArtwork(rows.slice(0, predictionsPerPage)),
     hasNext: rows.length > predictionsPerPage,
   };
 }
@@ -306,6 +312,11 @@ async function loadDate(date: string): Promise<PublicFreePick[]> {
 
   const rows = (data ?? []) as FreePickDbRow[];
 
+  return attachArtwork(rows);
+}
+
+async function attachArtwork(rows:FreePickDbRow[]):Promise<PublicFreePick[]> {
+  const client=db();
   const providerIds = Array.from(
     new Set(
       rows
@@ -323,14 +334,12 @@ async function loadDate(date: string): Promise<PublicFreePick[]> {
     } = await client
       .from("fixtures")
       .select(
-        "provider_fixture_id,home_team_logo_url,away_team_logo_url",
+        "provider_fixture_id,provider_league_id,home_team_id,away_team_id,home_team_logo_url,away_team_logo_url",
       )
       .in("provider_fixture_id", providerIds);
 
     if (fixtureError) {
-      throw new Error(
-        `Could not load Free Pick team badges: ${fixtureError.message}`,
-      );
+      console.warn("Could not load optional free pick artwork:", fixtureError.message);
     }
 
     for (const fixture of (fixtureData ?? []) as FixtureLogoRow[]) {
@@ -433,5 +442,5 @@ export async function getRecentPublicMarketPicks(selection: "over_2_5" | "under_
     .eq("selection", selection).lte("publication_date", throughDate)
     .order("publication_date", { ascending: false }).order("rank_position", { ascending: true }).limit(12);
   if (error) throw new Error("Could not load published market history");
-  return ((data ?? []) as FreePickDbRow[]).map(row => mapPick(row, undefined));
+  return attachArtwork((data ?? []) as FreePickDbRow[]);
 }

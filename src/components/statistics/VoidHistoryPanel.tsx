@@ -1,4 +1,5 @@
 "use client";
+import { ClubBadge, CompetitionBadges } from "@/components/football/FootballBadges";
 
 import type { VoidPickHistoryRow } from "@/lib/statistics/void-history";
 import styles from "./VoidHistoryPanel.module.css";
@@ -49,8 +50,8 @@ export default function VoidHistoryPanel({ picks }: { picks: VoidPickHistoryRow[
                 <tr key={pick.id}>
                   <td>{dateCentral(pick.kickoffAt ?? pick.publishedAt)}</td>
                   <td>
-                    <strong>{pick.match}</strong>
-                    <small>{pick.competition}</small>
+                    <strong><ClubBadge logo={pick.homeLogo}/><ClubBadge logo={pick.awayLogo}/>{pick.match}</strong>
+                    <small><CompetitionBadges id={pick.leagueId} country={pick.country} size={20}/>{pick.competition}</small>
                   </td>
                   <td>
                     {MARKET_NAMES[pick.market] ?? pick.market.toUpperCase()}

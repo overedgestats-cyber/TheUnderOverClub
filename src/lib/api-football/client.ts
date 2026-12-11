@@ -580,3 +580,8 @@ export function getFixtureDetailsByIds(ids:number[]){
   if(!ids.length||ids.length>20||ids.some(id=>!Number.isSafeInteger(id)||id<=0))throw new Error("Invalid fixture batch");
   return apiFootballRequest<ApiDetailedFixture[]>("/fixtures",{ids:ids.join("-")});
 }
+
+export async function getCompetitionSeasons(id:number){
+ const rows=await apiFootballRequest<Array<{league:{id:number};seasons:Array<{year:number}>}>>("/leagues",{id});
+ return [...new Set((rows.find(r=>r.league.id===id)?.seasons??[]).map(s=>s.year).filter(y=>Number.isSafeInteger(y)&&y>=1900))];
+}

@@ -1,3 +1,4 @@
+import { CompetitionBadges, MatchNames } from "@/components/football/FootballBadges";
 import Link from "next/link";
 import LiveMatchScore from "@/components/live-scores/LiveMatchScore";
 
@@ -164,8 +165,8 @@ export default async function PaidPickPage({ params }: Props) {
     <article className={styles.page}>
       <nav className={styles.crumbs} aria-label="Breadcrumb"><Link href="/paid-picks">Premium Picks board</Link></nav>
       <header className={styles.hero}>
-        <p>{pick.competition}{pick.country && ` · ${pick.country}`}</p>
-        <h1>{pick.home} vs {pick.away}</h1>
+        <p><CompetitionBadges id={pick.leagueId} country={pick.country} size={30}/>{pick.competition}{pick.country && ` · ${pick.country}`}</p>
+        <h1><MatchNames home={pick.home} away={pick.away} homeLogo={pick.homeLogo} awayLogo={pick.awayLogo} size={42}/></h1>
         <p>{pick.market} · {pick.selection} · Published odds {pick.odds.toFixed(2)}{pick.bookmakerName && ` · ${pick.bookmakerName}`}</p>
         {kickoff && <p>Kickoff <time dateTime={pick.kickoffAt ?? undefined}>{kickoff}</time></p>}
         {published && <p>Published <time dateTime={publishedAt ?? undefined}>{published}</time></p>}

@@ -1,3 +1,4 @@
+import { CompetitionBadges } from "@/components/football/FootballBadges";
 import Link from "next/link";
 import { predictionArchivePath, predictionPath } from "@/lib/free-picks/prediction-url";
 import { pageMetadata, SITE_URL } from "@/lib/seo/metadata";
@@ -128,6 +129,7 @@ export default async function Home() {
 
                 <div className={styles.match}>
                   <small>
+                    <CompetitionBadges id={pick.leagueId} country={pick.country} size={24}/>
                     {stringValue(
                       pick.competition,
                       "FOOTBALL",

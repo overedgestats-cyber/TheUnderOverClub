@@ -1,3 +1,4 @@
+import { CompetitionBadges, MatchNames } from "@/components/football/FootballBadges";
 import Link from "next/link";
 import LiveMatchScore from "@/components/live-scores/LiveMatchScore";
 
@@ -178,8 +179,8 @@ export default async function FreePredictionPage({ params }: Props) {
       </nav>
 
       <header className={styles.hero}>
-        <p>{pick.competition}{pick.country && ` · ${pick.country}`}</p>
-        <h1>{pick.home} vs {pick.away} Prediction</h1>
+        <p><CompetitionBadges id={pick.leagueId} country={pick.country} size={30}/>{pick.competition}{pick.country && ` · ${pick.country}`}</p>
+        <h1><MatchNames home={pick.home} away={pick.away} homeLogo={pick.homeLogo} awayLogo={pick.awayLogo} size={42}/> Prediction</h1>
         {pick.kickoffAt && Number.isFinite(kickoff) && (
           <p>Kickoff <time dateTime={pick.kickoffAt}>{kickoffFormat.format(kickoff)}</time></p>
         )}

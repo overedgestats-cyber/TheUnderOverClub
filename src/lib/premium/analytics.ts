@@ -15,7 +15,7 @@ export function upcomingRows(groups:SeasonData[],now=Date.now()) {
   const h=preMatchHistory(g.matches,m,m.home.id),a=preMatchHistory(g.matches,m,m.away.id);
   const hs=summarize(h),as=summarize(a),hv=summarize(h.filter(x=>x.home)),av=summarize(a.filter(x=>!x.home));
   const mean=(x:number|null,y:number|null)=>x===null||y===null?null:(x+y)/2;
-  return {id:m.id,home:m.home.name,away:m.away.name,homeId:m.home.id,awayId:m.away.id,league:g.league.name,slug:g.league.slug,date:m.date,path:matchPath(g.league,g.season,m),sample:Math.min(hs.n,as.n),homeSample:hs.n,awaySample:as.n,goals:mean(avg(hs.gf+hs.ga,hs.n),avg(as.gf+as.ga,as.n)),over:mean(rate(hs.over,hs.n),rate(as.over,as.n)),btts:mean(rate(hs.btts,hs.n),rate(as.btts,as.n)),homePPG:avg(hv.wins*3+hv.draws,hv.n),awayPPG:avg(av.wins*3+av.draws,av.n),homeVenueSample:hv.n,awayVenueSample:av.n};
+  return {id:m.id,home:m.home.name,away:m.away.name,homeId:m.home.id,awayId:m.away.id,homeLogo:m.home.logo,awayLogo:m.away.logo,leagueId:g.league.id,country:g.league.country,league:g.league.name,slug:g.league.slug,date:m.date,path:matchPath(g.league,g.season,m),sample:Math.min(hs.n,as.n),homeSample:hs.n,awaySample:as.n,goals:mean(avg(hs.gf+hs.ga,hs.n),avg(as.gf+as.ga,as.n)),over:mean(rate(hs.over,hs.n),rate(as.over,as.n)),btts:mean(rate(hs.btts,hs.n),rate(as.btts,as.n)),homePPG:avg(hv.wins*3+hv.draws,hv.n),awayPPG:avg(av.wins*3+av.draws,av.n),homeVenueSample:hv.n,awayVenueSample:av.n};
  }));
 }
 export function leagueSummary(g:SeasonData,teamId:number|null=null) {
@@ -86,7 +86,7 @@ export function breakdown(rows:ModelRow[],group:(r:ModelRow)=>string){
 }
 
 type XgMatch={id:number;date:string;homeId:number;awayId:number;home:string;away:string;homeXg:number;awayXg:number;homeGoals:number;awayGoals:number};
-type XgTeamMatch={id:number;date:string;opponent:string;home:boolean;xg:number;xga:number;gf:number;ga:number};
+type XgTeamMatch={id:number;date:string;opponent:string;opponentId:number;home:boolean;xg:number;xga:number;gf:number;ga:number};
 export function summarizeXg(rows:XgTeamMatch[]){
  const n=rows.length;
  const sum=(key:"xg"|"xga"|"gf"|"ga")=>rows.reduce((s,r)=>s+r[key],0);
@@ -96,7 +96,7 @@ export function summarizeXg(rows:XgTeamMatch[]){
 export function xgTeamRows(matches:XgMatch[],id:number):XgTeamMatch[]{
  return matches.filter(m=>m.homeId===id||m.awayId===id).map(m=>{
   const home=m.homeId===id;
-  return {id:m.id,date:m.date,opponent:home?m.away:m.home,home,xg:home?m.homeXg:m.awayXg,xga:home?m.awayXg:m.homeXg,gf:home?m.homeGoals:m.awayGoals,ga:home?m.awayGoals:m.homeGoals};
+  return {id:m.id,date:m.date,opponent:home?m.away:m.home,opponentId:home?m.awayId:m.homeId,home,xg:home?m.homeXg:m.awayXg,xga:home?m.awayXg:m.homeXg,gf:home?m.homeGoals:m.awayGoals,ga:home?m.awayGoals:m.homeGoals};
  }).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
 }
 export async function xgReport(g:SeasonData){

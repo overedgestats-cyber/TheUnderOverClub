@@ -1,5 +1,6 @@
 "use client";
 
+import { CompetitionBadges } from "@/components/football/FootballBadges";
 import Link from "next/link";
 import { leagueLinks, marketLinks } from "@/lib/seo-stats/navigation";
 
@@ -112,7 +113,7 @@ export default function LeagueMarketRanking({
                   </span>
 
                   <small>{league.country}</small>
-                  <h3><Link href={'/statistics/leagues/'+(leagueLinks.find(item=>item.key===league.key)?.slug ?? '')}>{league.league}</Link></h3>
+                  <h3><Link href={'/statistics/leagues/'+(leagueLinks.find(item=>item.key===league.key)?.slug ?? '')}><CompetitionBadges slug={leagueLinks.find(item=>item.key===league.key)?.slug} country={league.country} size={28}/>{league.league}</Link></h3>
 
                   <div className={styles.primaryMarket}>
                     <strong
@@ -207,7 +208,7 @@ export default function LeagueMarketRanking({
               </strong>
 
               <div className={styles.leagueCell}>
-                <strong><Link href={'/statistics/leagues/'+(leagueLinks.find(item=>item.key===league.key)?.slug ?? '')}>{league.league}</Link></strong>
+                <strong><Link href={'/statistics/leagues/'+(leagueLinks.find(item=>item.key===league.key)?.slug ?? '')}><CompetitionBadges slug={leagueLinks.find(item=>item.key===league.key)?.slug} country={league.country} size={28}/>{league.league}</Link></strong>
                 <small>{league.country}</small>
               </div>
 

@@ -1,4 +1,5 @@
 import "server-only";
+import {premiumCompetitions,isPublicCompetition,defaultCompetitionSeason,type Competition} from "@/lib/premium/competitions";
 import { unstable_cache } from "next/cache";
 import { getLeagueSeasonFixtures } from "@/lib/api-football/client";
 import { getCompletedLeagueFixtures, getCurrentEuropeanSeasonStartYear } from "./over25-leagues";
@@ -11,20 +12,21 @@ const excluded = new Set(["TBD","PST","CANC","ABD","AWD","WO"]);
 function slugify(name: string) {
   return name.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,70) || "team";
 }
-export function matchPath(league: TeamLeague, season: number, match: PublicMatch) {
+export function matchPath(league: Competition, season: number, match: PublicMatch) {
+  if(!isPublicCompetition(league))return "/premium?view=fixture&league="+league.slug+"&season="+season+"&fixture="+match.id;
   return "/analysis/"+league.slug+"/"+season+"/"+slugify(match.home.name)+"-vs-"+slugify(match.away.name)+"-"+match.id;
 }
 export function teamLink(league: TeamLeague, club: Club) {
   return "/statistics/teams/"+league.slug+"/"+club.name.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")+"-"+club.id;
 }
 const loadSchedule = unstable_cache(async (id: number, season: number) => {
-  const league=teamLeagues.find(l=>l.id===id);
+  const league=premiumCompetitions.find(l=>l.id===id);
   if(!league) throw new Error("Unsupported league");
   const source=await getLeagueSeasonFixtures(id,season);
   const matches=new Map<number,PublicMatch>();
   for(const item of source) {
     const f=item.fixture, h=item.teams?.home, a=item.teams?.away;
-    if(item.league?.id!==id || !Number.isSafeInteger(f?.id) || !Number.isFinite(Date.parse(f?.date??"")) || !Number.isSafeInteger(h?.id)||!Number.isSafeInteger(a?.id)||!h?.name||!a?.name||!f.status?.short) continue;
+    if(item.league?.id!==id || (item.league?.season!==undefined&&item.league.season!==season) || !Number.isSafeInteger(f?.id) || !Number.isFinite(Date.parse(f?.date??"")) || !Number.isSafeInteger(h?.id)||!Number.isSafeInteger(a?.id)||!h?.name||!a?.name||!f.status?.short) continue;
     const valid=(n:number|null|undefined)=>typeof n==="number"&&Number.isInteger(n)&&n>=0?n:null;
     matches.set(f.id,{id:f.id,date:f.date,status:f.status.short,home:{id:h.id,name:h.name,logo:h.logo},away:{id:a.id,name:a.name,logo:a.logo},homeScore:valid(item.goals?.home),awayScore:valid(item.goals?.away),firstHalfGoals:valid(item.score?.halftime?.home)!==null&&valid(item.score?.halftime?.away)!==null?valid(item.score?.halftime?.home)!+valid(item.score?.halftime?.away)!:null,round:item.league.round,venue:f.venue?.name});
   }
@@ -32,8 +34,8 @@ const loadSchedule = unstable_cache(async (id: number, season: number) => {
   return { league, season, updatedAt:new Date().toISOString(),matches:[...matches.values()].sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)||a.id-b.id) };
 },["public-football-season-schedule-v2"],{revalidate:10800});
 
-export function getMatchLeague(league: TeamLeague, season=getCurrentEuropeanSeasonStartYear()) {
-  return loadSchedule(league.id,season);
+export function getMatchLeague<T extends Competition>(league:T, season=defaultCompetitionSeason(league)) {
+  return loadSchedule(league.id,season).then(data=>({...data,league}));
 }
 
 export async function getMatchDirectory() {
@@ -41,6 +43,16 @@ export async function getMatchDirectory() {
   const groups=settled.flatMap(r=>r.status==="fulfilled"?[r.value]:[]);
   if(!groups.length)throw new Error("Match schedules temporarily unavailable");
   return {groups,partial:groups.length!==teamLeagues.length};
+}
+export async function getPremiumMatchDirectory(selected?:string){
+ const requested=premiumCompetitions.filter(l=>!selected||l.slug===selected);
+ if(!requested.length)return {groups:[],partial:false};
+ const groups:Awaited<ReturnType<typeof getMatchLeague<Competition>>>[]=[];
+ for(let i=0;i<requested.length;i+=5){
+  const batch=await Promise.allSettled(requested.slice(i,i+5).map(l=>getMatchLeague(l)));
+  groups.push(...batch.flatMap(r=>r.status==="fulfilled"?[r.value]:[]));
+ }
+ return {groups,partial:groups.length!==requested.length};
 }
 export function isCompleted(m:PublicMatch) {
   return m.status==="FT" && m.homeScore!==null && m.awayScore!==null;

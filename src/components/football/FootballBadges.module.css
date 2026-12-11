@@ -1,0 +1,4 @@
+.badge,.flag{display:inline-block;vertical-align:middle;object-fit:contain;flex-shrink:0;margin-inline-end:6px;max-width:100%;border-radius:4px}
+.badge{background:#f3f5f7;padding:2px}
+.flag{object-fit:contain}
+.vs{color:#a4b4bf;font-size:.85em}

@@ -6,6 +6,10 @@ import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 export type VoidPickHistoryRow = {
   id: string;
   match: string;
+  leagueId?: number | null;
+  country?: string | null;
+  homeLogo?: string | null;
+  awayLogo?: string | null;
   competition: string;
   kickoffAt: string | null;
   publishedAt: string;
@@ -34,6 +38,10 @@ type FixtureRow = {
   home_team_name: string;
   away_team_name: string;
   competition_name: string;
+  competition_country: string | null;
+  provider_league_id: number | null;
+  home_team_logo_url: string | null;
+  away_team_logo_url: string | null;
   kickoff_at: string;
 };
 
@@ -71,7 +79,7 @@ export async function getVoidPickHistory(
   for (let offset = 0; offset < fixtureIds.length; offset += 150) {
     const { data, error } = await db
       .from("fixtures")
-      .select("id,home_team_name,away_team_name,competition_name,kickoff_at")
+      .select("id,home_team_name,away_team_name,competition_name,competition_country,provider_league_id,home_team_logo_url,away_team_logo_url,kickoff_at")
       .in("id", fixtureIds.slice(offset, offset + 150));
 
     if (error) throw new Error(`Could not load VOID match details: ${error.message}`);
@@ -88,6 +96,10 @@ export async function getVoidPickHistory(
       match: fixture
         ? `${fixture.home_team_name} vs ${fixture.away_team_name}`
         : "Match information unavailable",
+      leagueId: fixture?.provider_league_id ?? null,
+      country: fixture?.competition_country ?? null,
+      homeLogo: fixture?.home_team_logo_url ?? null,
+      awayLogo: fixture?.away_team_logo_url ?? null,
       competition: fixture?.competition_name ?? "—",
       kickoffAt: fixture?.kickoff_at ?? null,
       publishedAt: row.published_at,

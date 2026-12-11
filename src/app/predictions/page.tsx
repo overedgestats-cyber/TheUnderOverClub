@@ -1,3 +1,4 @@
+import { MatchNames, CompetitionBadges } from "@/components/football/FootballBadges";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 
@@ -80,9 +81,9 @@ export default async function PredictionsArchive(props: Props) {
                 {picks.map((pick) => (
                   <tr key={pick.id}>
                     <th scope="row">
-                      <Link href={predictionPath(pick)}>{pick.home} vs {pick.away} prediction</Link>
+                      <Link href={predictionPath(pick)}><MatchNames home={pick.home} away={pick.away} homeLogo={pick.homeLogo} awayLogo={pick.awayLogo} size={24}/> prediction</Link>
                       <br />
-                      <small>{pick.competition}</small>
+                      <small><CompetitionBadges id={pick.leagueId} country={pick.country} size={20}/>{pick.competition}</small>
                     </th>
                     <td><time dateTime={predictionDate(pick)}>{predictionDate(pick)}</time></td>
                     <td>{pick.selection}</td>

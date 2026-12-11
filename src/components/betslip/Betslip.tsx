@@ -1,4 +1,5 @@
 "use client";
+import { ClubBadge, CompetitionBadges } from "@/components/football/FootballBadges";
 
 import { useAuth } from "@clerk/nextjs";
 import LiveMatchScore from "@/components/live-scores/LiveMatchScore";
@@ -12,6 +13,10 @@ type SlipPick = {
   kickoffAt?: string | null;
   home: string;
   away: string;
+  homeLogo?: string | null;
+  awayLogo?: string | null;
+  leagueId?: number | null;
+  country?: string | null;
   selection: string;
   odds: number | null;
   resultStatus: string;
@@ -22,6 +27,10 @@ type Leg = {
   fixtureId: number | null;
   kickoffAt?: string | null;
   match: string;
+  homeLogo?: string | null;
+  awayLogo?: string | null;
+  leagueId?: number | null;
+  country?: string | null;
   selection: string;
   odds: string;
 };
@@ -67,6 +76,7 @@ function SessionBetslip({ children }: { children: ReactNode }) {
       fixtureId: pick.fixtureId,
       kickoffAt: pick.kickoffAt,
       match,
+      homeLogo:pick.homeLogo,awayLogo:pick.awayLogo,leagueId:pick.leagueId,country:pick.country,
       selection: pick.selection,
       odds: pick.odds?.toFixed(2) ?? "",
     }]);
@@ -91,7 +101,7 @@ function SessionBetslip({ children }: { children: ReactNode }) {
                 <ul className={styles.legs}>
                   {legs.map((leg) => (
                     <li key={leg.key}>
-                      <div><strong>{leg.match}</strong><br />{leg.selection}<LiveMatchScore fixtureId={leg.fixtureId} kickoffAt={leg.kickoffAt} /></div>
+                      <div><strong><ClubBadge logo={leg.homeLogo}/><ClubBadge logo={leg.awayLogo}/>{leg.match}</strong><CompetitionBadges id={leg.leagueId} country={leg.country} size={20}/><br />{leg.selection}<LiveMatchScore fixtureId={leg.fixtureId} kickoffAt={leg.kickoffAt} /></div>
                       <label>Odds<input inputMode="decimal" value={leg.odds} onChange={(event) => {
                         const value = event.target.value;
                         setLegs((current) => current.map((item) => item.key === leg.key ? { ...item, odds: value } : item));

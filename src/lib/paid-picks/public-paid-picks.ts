@@ -14,6 +14,7 @@ export type PaidPick = {
   id: string;
   rank: number;
   fixtureId: number | null;
+  leagueId: number | null;
   competition: string;
   country: string | null;
   kickoffAt: string | null;
@@ -70,6 +71,9 @@ type RecommendationRow = {
 type FixtureRow = {
   id: string;
   provider_fixture_id: number;
+  provider_league_id: number | null;
+  home_team_id: number | null;
+  away_team_id: number | null;
   competition_name: string;
   competition_country: string | null;
   kickoff_at: string;
@@ -368,6 +372,9 @@ async function loadPaidPicks(date: string, pickId?: string): Promise<{
         [
           "id",
           "provider_fixture_id",
+          "provider_league_id",
+          "home_team_id",
+          "away_team_id",
           "competition_name",
           "competition_country",
           "kickoff_at",
@@ -468,6 +475,7 @@ async function loadPaidPicks(date: string, pickId?: string): Promise<{
           fixtureId:
             fixture?.provider_fixture_id ??
             null,
+          leagueId: fixture?.provider_league_id ?? null,
           competition:
             fixture?.competition_name ??
             "Competition",
@@ -484,11 +492,9 @@ async function loadPaidPicks(date: string, pickId?: string): Promise<{
             fixture?.away_team_name ??
             "Away",
           homeLogo:
-            fixture?.home_team_logo_url ??
-            null,
+            fixture?.home_team_logo_url ?? (fixture?.home_team_id ? `https://media.api-sports.io/football/teams/${fixture.home_team_id}.png` : null),
           awayLogo:
-            fixture?.away_team_logo_url ??
-            null,
+            fixture?.away_team_logo_url ?? (fixture?.away_team_id ? `https://media.api-sports.io/football/teams/${fixture.away_team_id}.png` : null),
           market,
           selection,
           odds:

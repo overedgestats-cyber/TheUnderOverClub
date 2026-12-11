@@ -1,3 +1,4 @@
+import { CompetitionBadges } from "@/components/football/FootballBadges";
 import Link from "next/link";
 import { Suspense } from "react";
 import PreMatchProfile, { ProfileLoading } from "./PreMatchProfile";
@@ -15,6 +16,7 @@ type Pick = {
   date: string;
   rank: number;
   fixtureId: number | null;
+  leagueId?: number | null;
   competition: string;
   country: string | null;
   kickoffAt: string | null;
@@ -202,7 +204,7 @@ export default function TodayFreePicks({
                   >
                     <div className={styles.pickTop}>
                       <span>
-                        {pick.competition.toUpperCase()}
+                        <CompetitionBadges id={pick.leagueId} country={pick.country} size={24}/>{pick.competition.toUpperCase()}
                       </span>
 
                       <span
