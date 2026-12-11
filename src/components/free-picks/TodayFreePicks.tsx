@@ -45,14 +45,14 @@ type Data = {
 
 function formatDate(date: string) {
   return new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Europe/Sofia",
+    timeZone: "UTC",
     weekday: "short",
     day: "2-digit",
     month: "short",
     year: "numeric",
   }).format(
     new Date(
-      `${date}T12:00:00+03:00`,
+      `${date}T12:00:00Z`,
     ),
   );
 }
@@ -65,7 +65,8 @@ function formatKickoff(
   return new Intl.DateTimeFormat(
     "en-GB",
     {
-      timeZone: "Europe/Sofia",
+      timeZone: "Europe/Berlin",
+      timeZoneName: "short",
       hour: "2-digit",
       minute: "2-digit",
       hour12: false,
@@ -217,8 +218,7 @@ export default function TodayFreePicks({
                       PICK #{pick.rank} ·{" "}
                       {formatKickoff(
                         pick.kickoffAt,
-                      )}{" "}
-                      SOFIA
+                      )}
                     </div>
 
                     <div className={styles.teams}>
