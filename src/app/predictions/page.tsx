@@ -34,10 +34,10 @@ async function readPage({ searchParams }: Props) {
 
 export async function generateMetadata(props: Props) {
   const page = await readPage(props);
-  const title = page === 1 ? "Free Football Predictions Archive" : `Free Football Predictions Archive – Page ${page}`;
+  const title = page === 1 ? "Football Match Predictions & Analysis" : `Football Match Predictions & Analysis – Page ${page}`;
   return pageMetadata(
     title,
-    "Browse published free Over/Under 2.5 football predictions, original odds, final scores and settled results.",
+    "Browse football match predictions and statistical pre-match analysis, including Over/Under 2.5 selections, original odds, final scores and results.",
     predictionArchivePage(page),
   );
 }
@@ -55,12 +55,12 @@ export default async function PredictionsArchive(props: Props) {
       </nav>
 
       <header className={styles.hero}>
-        <h1>Free Football Predictions Archive</h1>
-        <p>Browse published Over/Under 2.5 picks and see how each prediction settled.</p>
+        <h1>Football Match Predictions & Analysis</h1>
+        <p>Explore our published free football predictions, with pre-match team statistics, model probabilities and original odds. Select a match to read its analysis and follow its live score or final result.</p>
       </header>
 
       <section className={styles.panel} aria-labelledby="archive-heading">
-        <h2 id="archive-heading">Published free picks</h2>
+        <h2 id="archive-heading">Free football predictions and match results</h2>
         {picks.length ? (
           <div className={styles.tableWrap}>
             <table className={styles.table}>
@@ -78,7 +78,7 @@ export default async function PredictionsArchive(props: Props) {
                 {picks.map((pick) => (
                   <tr key={pick.id}>
                     <th scope="row">
-                      <Link href={predictionPath(pick)}>{pick.home} vs {pick.away}</Link>
+                      <Link href={predictionPath(pick)}>{pick.home} vs {pick.away} prediction</Link>
                       <br />
                       <small>{pick.competition}</small>
                     </th>
@@ -103,7 +103,8 @@ export default async function PredictionsArchive(props: Props) {
       )}
 
       <nav className={styles.nav} aria-label="Free Picks">
-        <Link href="/today">Today’s Free Picks</Link>
+        <Link href="/today">Today’s free football predictions &amp; tips</Link>
+        <Link href="/statistics/leagues">Football league statistics</Link>
         <Link href="/statistics/free-picks">Free Picks performance</Link>
       </nav>
     </div>
