@@ -574,3 +574,9 @@ export type ApiPlayerLeader = {player:{id:number;name:string;photo?:string};stat
 export function getPlayerLeaders(league:number,season:number,metric:"topscorers"|"topassists"){
   return apiFootballRequest<ApiPlayerLeader[]>("/players/"+metric,{league,season});
 }
+
+export type ApiDetailedFixture = ApiFootballFixture & {statistics?: Array<{team?:{id?:number};statistics?:Array<{type?:string;value?:number|string|null}>}>};
+export function getFixtureDetailsByIds(ids:number[]){
+  if(!ids.length||ids.length>20||ids.some(id=>!Number.isSafeInteger(id)||id<=0))throw new Error("Invalid fixture batch");
+  return apiFootballRequest<ApiDetailedFixture[]>("/fixtures",{ids:ids.join("-")});
+}
