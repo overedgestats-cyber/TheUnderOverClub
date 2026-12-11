@@ -9,6 +9,11 @@ export const leagueLinks = [
   { key: "belgium-pro-league", slug: "belgian-pro-league", name: "Belgian Pro League", country: "Belgium" },
   { key: "switzerland-super-league", slug: "swiss-super-league", name: "Swiss Super League", country: "Switzerland" },
   { key: "turkey-super-lig", slug: "super-lig", name: "Süper Lig", country: "Turkey" },
+  { key: "championship", slug: "championship", name: "Championship", country: "England" },
+  { key: "segunda-division", slug: "segunda-division", name: "Segunda División", country: "Spain" },
+  { key: "serie-b", slug: "serie-b", name: "Serie B", country: "Italy" },
+  { key: "2-bundesliga", slug: "2-bundesliga", name: "2. Bundesliga", country: "Germany" },
+  { key: "ligue-2", slug: "ligue-2", name: "Ligue 2", country: "France" },
 ] as const;
 export const marketLinks = [
   {slug: "over-2-5", key: "over25", name: "Over 2.5 Goals", description: "Rank leagues by the share of matches with three or more goals."},
@@ -19,5 +24,5 @@ export const statisticsLinks = [
   {href:"/statistics/free-picks",name:"Free Picks Performance",description:"Published free selections, ROI, profit, average odds and monthly results."},
   {href:"/statistics/paid-picks",name:"Paid Picks Performance",description:"Published premium model results, ROI and performance by market."},
   ...marketLinks.map(m=>({href:"/statistics/leagues/"+m.slug,name:m.name,description:m.description})),
-  {href:"/statistics/leagues",name:"Explore All Leagues",description:"Season statistics for each of the ten covered competitions."},
+  {href:"/statistics/leagues",name:"Explore All Leagues",description:"Season statistics for each of the fifteen covered competitions."},
 ];
