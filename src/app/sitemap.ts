@@ -37,6 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/`, changeFrequency: "daily", priority: 1 },
     { url: `${base}/today`, changeFrequency: "daily", priority: 0.9 },
     { url: `${base}${predictionArchivePath}` },
+    ...["over-2-5","under-2-5","btts"].map(market=>({url:base+"/predictions/"+market,changeFrequency:"daily" as const})),
     ...predictions.map((pick) => ({ url: `${base}${predictionPath(pick)}` })),
     { url: `${base}/analysis`, changeFrequency: "daily" },
     ...matchGroups.map(group => ({ url: `${base}/analysis/${group.league.slug}`, changeFrequency: "daily" as const })),
