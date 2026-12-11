@@ -426,3 +426,12 @@ export async function getPublicFreePicks(
     picks: await loadDate(nextDate),
   };
 }
+
+// Read only the published public records for this goals market, never the paid board.
+export async function getRecentPublicMarketPicks(selection: "over_2_5" | "under_2_5", throughDate: string) {
+  const { data, error } = await db().from("free_pick_publications").select(publicationColumns)
+    .eq("selection", selection).lte("publication_date", throughDate)
+    .order("publication_date", { ascending: false }).order("rank_position", { ascending: true }).limit(12);
+  if (error) throw new Error("Could not load published market history");
+  return ((data ?? []) as FreePickDbRow[]).map(row => mapPick(row, undefined));
+}
