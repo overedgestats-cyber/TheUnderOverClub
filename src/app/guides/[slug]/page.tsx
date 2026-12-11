@@ -201,6 +201,12 @@ export default async function GuideArticlePage({
             </section>
           ))}
 
+          <section>
+            <div className={styles.sectionTitle}><span>DATA</span><h2>Football predictions and match statistics</h2></div>
+            <p>Explore the published match analysis and recorded results behind our football predictions. Season statistics show observed goal trends rather than guarantees of future results.</p>
+            <p><Link href="/today">Today’s free football predictions</Link> · <Link href="/predictions">Football match analysis and results</Link> · <Link href="/statistics/leagues">Football league statistics</Link></p>
+          </section>
+
           <section className={styles.responsible}>
             <div className={styles.sectionTitle}>
               <span>!</span>
@@ -244,7 +250,7 @@ export default async function GuideArticlePage({
               View the public O/U 2.5 selections currently published by The
               Under Over Club.
             </p>
-            <Link href="/today">OPEN FREE PICKS</Link>
+            <Link href="/today">TODAY’S FREE FOOTBALL PREDICTIONS</Link>
           </div>
 
           <div className={styles.sideBox}>
