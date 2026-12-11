@@ -140,8 +140,8 @@ export default async function AccountPage() {
 
           <div className={styles.systemRows}>
             <div>
-              <p>TIMEZONE</p>
-              <strong>EUROPE / SOFIA</strong>
+              <p>DISPLAY TIMEZONE</p>
+              <strong>CET / CEST</strong>
             </div>
 
             <div>
