@@ -1,4 +1,6 @@
 import Link from "next/link";
+import LiveMatchScore from "@/components/live-scores/LiveMatchScore";
+
 import { AddToBetslip } from "@/components/betslip/Betslip";
 import { notFound, permanentRedirect } from "next/navigation";
 import { cache } from "react";
@@ -207,6 +209,7 @@ export default async function FreePredictionPage({ params }: Props) {
 
       <section className={styles.panel} aria-labelledby="match-result">
         <h2 id="match-result">Match result and settlement</h2>
+        {!score && <LiveMatchScore fixtureId={pick.fixtureId} kickoffAt={pick.kickoffAt} resultStatus={pick.resultStatus} />}
         {score && <p>Final score <strong>{pick.home} {score} {pick.away}</strong></p>}
         <p>Pick result <strong>{predictionResultLabels[pick.resultStatus]}</strong></p>
       </section>
