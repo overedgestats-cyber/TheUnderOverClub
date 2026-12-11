@@ -8,8 +8,8 @@ import RetroHero from "@/components/retro/RetroHero";
 import styles from "./home.module.css";
 
 export const metadata = pageMetadata(
-  "Football Predictions, Free Picks & ROI Statistics",
-  "Explore free Over/Under 2.5 football picks, premium match analysis and transparent Free and Paid Picks ROI statistics at The Under Over Club.",
+  "Football Predictions, Tips, Analysis & Statistics",
+  "Explore daily football predictions, free tips, pre-match analysis, live scores, football league statistics and transparent prediction results.",
   "/",
 );
 
@@ -81,21 +81,21 @@ export default async function Home() {
         eyebrow="THE UNDER OVER CLUB"
         title={
           <>
-            STATS. GOALS.{" "}
-            <span className={styles.heroAccent}>PROFIT.</span>
+            Football Predictions,{" "}
+            <span className={styles.heroAccent}>Tips &amp; Statistics</span>
           </>
         }
-        subtitle="IN THAT ORDER."
+        subtitle="Daily football tips, data-driven match analysis and transparent results. Stats. Goals. Profit. In that order."
       />
 
       <section className={styles.panel}>
         <div className={styles.panelTitle}>
           <div>
             <span>★</span>
-            <h2>TODAY&apos;S TOP PICKS</h2>
+            <h2>TODAY&apos;S FREE FOOTBALL PREDICTIONS</h2>
           </div>
 
-          <Link href="/today">VIEW FREE PICKS</Link>
+          <Link href="/today">TODAY&apos;S TIPS</Link>
         </div>
 
         <div className={styles.pickDeck}>
@@ -208,14 +208,14 @@ export default async function Home() {
               <span>PREMIUM BOARD</span>
               <strong>MEMBER ONLY</strong>
               <p>
-                Unlock official value picks across O/U, BTTS, 1X2 and
-                Double Chance.
+                Access the members-only Over/Under 2.5, BTTS and
+                Double Chance prediction board.
               </p>
               <Link href="/subscription">UNLOCK</Link>
             </article>
           ))}
         </div>
-        <p><Link href={predictionArchivePath}>Free Pick archive</Link></p>
+        <nav aria-label="Football predictions and statistics" style={{display:"flex",flexWrap:"wrap",gap:"10px 20px",padding:"12px 16px"}}><Link href={predictionArchivePath}>Football match predictions &amp; analysis</Link><Link href="/statistics/leagues">Football league statistics</Link><Link href="/statistics">Prediction results &amp; ROI</Link><Link href="/guides">Football betting guides</Link></nav>
       </section>
 
       <section>
