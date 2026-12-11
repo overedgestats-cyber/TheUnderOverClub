@@ -129,7 +129,7 @@ export default function PenaltyGame() {
   }, []);
   const [error, setError] = useState<string | null>(null);
   const [lastResult, setLastResult] = useState<ShotResult | null>(null);
-  const [sofiaTime, setSofiaTime] = useState("");
+  const [centralTime, setCentralTime] = useState("");
 
   const loadState = useCallback(async () => {
     setLoading(true);
@@ -163,9 +163,10 @@ export default function PenaltyGame() {
 
   useEffect(() => {
     const tick = () => {
-      setSofiaTime(
+      setCentralTime(
         new Intl.DateTimeFormat("en-GB", {
-          timeZone: "Europe/Sofia",
+          timeZone: "Europe/Berlin",
+          timeZoneName: "short",
           hour: "2-digit",
           minute: "2-digit",
           second: "2-digit",
@@ -425,7 +426,7 @@ export default function PenaltyGame() {
               </div>
 
               <span className={styles.clock}>
-                ◷ {sofiaTime} SOFIA TIME
+                ◷ {centralTime}
               </span>
             </div>
 
