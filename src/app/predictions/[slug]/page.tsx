@@ -47,9 +47,9 @@ export async function generateMetadata({ params }: Props) {
 }
 
 const kickoffFormat = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Europe/Sofia",
-  dateStyle: "long",
-  timeStyle: "short",
+  timeZone: "Europe/Berlin",
+  year: "numeric", month: "long", day: "numeric",
+  hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZoneName: "short",
 });
 
 const metrics = [
@@ -178,9 +178,9 @@ export default async function FreePredictionPage({ params }: Props) {
         <p>{pick.competition}{pick.country && ` · ${pick.country}`}</p>
         <h1>{pick.home} vs {pick.away} Prediction</h1>
         {pick.kickoffAt && Number.isFinite(kickoff) && (
-          <p>Kickoff <time dateTime={pick.kickoffAt}>{kickoffFormat.format(kickoff)}</time> (Sofia time)</p>
+          <p>Kickoff <time dateTime={pick.kickoffAt}>{kickoffFormat.format(kickoff)}</time></p>
         )}
-        <p>Published <time dateTime={pick.publishedAt}>{kickoffFormat.format(new Date(pick.publishedAt))}</time> (Sofia time)</p>
+        <p>Published <time dateTime={pick.publishedAt}>{kickoffFormat.format(new Date(pick.publishedAt))}</time></p>
       </header>
 
       <section className={styles.panel} aria-labelledby="published-pick">
