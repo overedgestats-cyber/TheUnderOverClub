@@ -51,7 +51,8 @@ function kickoff(
   return new Intl.DateTimeFormat(
     "en-GB",
     {
-      timeZone: "Europe/Sofia",
+      timeZone: "Europe/Berlin",
+      timeZoneName: "short",
       hour: "2-digit",
       minute: "2-digit",
       hour12: false,
@@ -329,8 +330,7 @@ export default function PaidPicksBoard({
                         <span>
                           {kickoff(
                             pick.kickoffAt,
-                          )}{" "}
-                          SOFIA
+                          )}
                         </span>
                       </div>
   
