@@ -1,12 +1,15 @@
 "use client";
 
 import { useAuth } from "@clerk/nextjs";
+import LiveMatchScore from "@/components/live-scores/LiveMatchScore";
+
 import { createContext, useContext, useState, type ReactNode } from "react";
 import styles from "./Betslip.module.css";
 
 type SlipPick = {
   id: string;
   fixtureId: number | null;
+  kickoffAt?: string | null;
   home: string;
   away: string;
   selection: string;
@@ -17,6 +20,7 @@ type SlipPick = {
 type Leg = {
   key: string;
   fixtureId: number | null;
+  kickoffAt?: string | null;
   match: string;
   selection: string;
   odds: string;
@@ -61,6 +65,7 @@ function SessionBetslip({ children }: { children: ReactNode }) {
     setLegs([...legs, {
       key,
       fixtureId: pick.fixtureId,
+      kickoffAt: pick.kickoffAt,
       match,
       selection: pick.selection,
       odds: pick.odds?.toFixed(2) ?? "",
@@ -86,7 +91,7 @@ function SessionBetslip({ children }: { children: ReactNode }) {
                 <ul className={styles.legs}>
                   {legs.map((leg) => (
                     <li key={leg.key}>
-                      <div><strong>{leg.match}</strong><br />{leg.selection}</div>
+                      <div><strong>{leg.match}</strong><br />{leg.selection}<LiveMatchScore fixtureId={leg.fixtureId} kickoffAt={leg.kickoffAt} /></div>
                       <label>Odds<input inputMode="decimal" value={leg.odds} onChange={(event) => {
                         const value = event.target.value;
                         setLegs((current) => current.map((item) => item.key === leg.key ? { ...item, odds: value } : item));
