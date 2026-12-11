@@ -215,7 +215,7 @@ export default async function Home() {
             </article>
           ))}
         </div>
-        <nav aria-label="Football predictions and statistics" style={{display:"flex",flexWrap:"wrap",gap:"10px 20px",padding:"12px 16px"}}><Link href="/analysis">Football match analysis &amp; live scores</Link><Link href={predictionArchivePath}>Football predictions archive</Link><Link href="/statistics/leagues">Football league statistics</Link><Link href="/statistics/teams">Football team statistics</Link><Link href="/statistics">Prediction results &amp; ROI</Link><Link href="/guides">Football betting guides</Link></nav>
+        <nav aria-label="Football predictions and statistics" style={{display:"flex",flexWrap:"wrap",gap:"10px 20px",padding:"12px 16px"}}><Link href="/analysis">Football match analysis &amp; live scores</Link><Link href={predictionArchivePath}>Football predictions archive</Link><Link href="/predictions/over-2-5">Over 2.5 predictions</Link><Link href="/predictions/under-2-5">Under 2.5 predictions</Link><Link href="/predictions/btts">BTTS analysis</Link><Link href="/statistics/leagues">Football league statistics</Link><Link href="/statistics/teams">Football team statistics</Link><Link href="/statistics">Prediction results &amp; ROI</Link><Link href="/guides">Football betting guides</Link></nav>
       </section>
 
       <section>
