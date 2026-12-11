@@ -162,7 +162,7 @@ export default async function PaidPickPage({ params }: Props) {
 
   return (
     <article className={styles.page}>
-      <nav className={styles.crumbs} aria-label="Breadcrumb"><Link href="/paid-picks">Paid Picks board</Link></nav>
+      <nav className={styles.crumbs} aria-label="Breadcrumb"><Link href="/paid-picks">Premium Picks board</Link></nav>
       <header className={styles.hero}>
         <p>{pick.competition}{pick.country && ` · ${pick.country}`}</p>
         <h1>{pick.home} vs {pick.away}</h1>

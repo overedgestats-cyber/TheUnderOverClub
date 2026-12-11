@@ -86,7 +86,7 @@ function SessionBetslip({ children }: { children: ReactNode }) {
           <section className={styles.panel} id="betslip-calculator" aria-label="Betslip calculator">
             <header><h2>Betslip calculator</h2><button type="button" onClick={() => setOpen(false)}>Close</button></header>
             {message && <p role="status">{message}</p>}
-            {legs.length === 0 ? <p>Add a selection from Free Picks or Paid Picks.</p> : (
+            {legs.length === 0 ? <p>Add a selection from Free Picks or Premium Picks.</p> : (
               <>
                 <ul className={styles.legs}>
                   {legs.map((leg) => (

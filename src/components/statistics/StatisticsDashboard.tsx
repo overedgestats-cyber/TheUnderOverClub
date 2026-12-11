@@ -254,16 +254,16 @@ export default function StatisticsDashboard({data, view}: Props) {
   const free = view === "free";
   return (
     <main className={styles.page}>
-      <RetroHero eyebrow="PICKS PERFORMANCE" title={free ? "Free Picks Statistics" : "Paid Picks Statistics"} subtitle="Real published odds and recorded results." badge="1 UNIT PER OFFICIAL PICK" />
+      <RetroHero eyebrow="PICKS PERFORMANCE" title={free ? "Free Picks Statistics" : "Premium Picks Statistics"} subtitle="Real published odds and recorded results." badge="1 UNIT PER OFFICIAL PICK" />
       <div className={styles.statsActions}>
         <nav className={styles.tabs} aria-label="Picks performance">
           <Link className={free ? styles.tabActive : styles.tab} href="/statistics/free-picks" aria-current={free ? "page" : undefined}>FREE PICKS</Link>
-          <Link className={!free ? styles.tabActive : styles.tab} href="/statistics/paid-picks" aria-current={!free ? "page" : undefined}>PAID PICKS</Link>
+          <Link className={!free ? styles.tabActive : styles.tab} href="/statistics/paid-picks" aria-current={!free ? "page" : undefined}>PREMIUM PICKS</Link>
         </nav>
         <Link className={styles.leagueStatsLink} href="/statistics">STATISTICS CENTRE</Link>
       </div>
-      <PerformanceSection eyebrow={free ? "FREE RECORD" : "MEMBER RECORD"} title={free ? "FREE PICKS" : "PAID PICKS"} summary={data.overall} markets={free ? data.byMarket?.filter((row) => row.market === "ou25") : data.byMarket} months={data.byMonth} voids={data.voidPicks} />
-      <div className={styles.disclaimer}>{!free && "Paid statistics cover Over/Under 2.5, BTTS and Double Chance. "}Statistics use settled picks stored in the live database. ROI uses a fixed 1-unit stake per priced won/lost pick; VOID stakes are refunded and excluded from ROI. Units use published odds. Monthly average odds include all picks with valid published odds, including pending and VOID picks; missing odds are excluded. Displayed match times: CET/CEST. Daily results follow their original publication dates.</div>
+      <PerformanceSection eyebrow={free ? "FREE RECORD" : "MEMBER RECORD"} title={free ? "FREE PICKS" : "PREMIUM PICKS"} summary={data.overall} markets={free ? data.byMarket?.filter((row) => row.market === "ou25") : data.byMarket} months={data.byMonth} voids={data.voidPicks} />
+      <div className={styles.disclaimer}>{!free && "Premium statistics cover Over/Under 2.5, BTTS and Double Chance. "}Statistics use settled picks stored in the live database. ROI uses a fixed 1-unit stake per priced won/lost pick; VOID stakes are refunded and excluded from ROI. Units use published odds. Monthly average odds include all picks with valid published odds, including pending and VOID picks; missing odds are excluded. Displayed match times: CET/CEST. Daily results follow their original publication dates.</div>
     </main>
   );
 }

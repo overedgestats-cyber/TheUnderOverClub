@@ -79,7 +79,7 @@ export default async function AccountPage() {
 
           <div className={styles.detailGrid}>
             <div>
-              <span>PAID PICKS</span>
+              <span>PREMIUM PICKS</span>
               <strong>
                 {entitlement.hasPaidAccess ? "UNLOCKED" : "LOCKED"}
               </strong>
@@ -122,7 +122,7 @@ export default async function AccountPage() {
 
           <div className={styles.actions}>
             {entitlement.hasPaidAccess ? (
-              <><Link href="/premium">OPEN PREMIUM ANALYTICS</Link><Link href="/paid-picks">OPEN PAID PICKS</Link></>
+              <><Link href="/premium">OPEN PREMIUM ANALYTICS</Link><Link href="/paid-picks">OPEN PREMIUM PICKS</Link></>
             ) : (
               <Link href="/subscription">VIEW PLANS</Link>
             )}

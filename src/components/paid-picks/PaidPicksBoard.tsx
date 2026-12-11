@@ -293,7 +293,7 @@ export default function PaidPicksBoard({
           <div>
             <span>◆</span>
             <h2>
-              TODAY&apos;S PAID PICKS
+              TODAY&apos;S PREMIUM PICKS
             </h2>
           </div>
 

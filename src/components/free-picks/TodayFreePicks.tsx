@@ -362,7 +362,7 @@ export default function TodayFreePicks({
               <span>READY FOR MORE?</span>
               <strong>WANT THE FULL BOARD?</strong>
               <p>
-                See every official paid selection across O/U 2.5, BTTS,
+                See every official premium selection across O/U 2.5, BTTS,
                 Double Chance — or check the transparent ROI record
                 first.
               </p>
@@ -373,7 +373,7 @@ export default function TodayFreePicks({
                 className={styles.primaryCta}
                 href="/paid-picks"
               >
-                VIEW PAID PICKS ▶
+                VIEW PREMIUM PICKS ▶
               </Link>
 
               <Link
@@ -390,7 +390,7 @@ export default function TodayFreePicks({
               <div>
                 <span>◆</span>
                 <strong>
-                  UNLOCK THE FULL PAID BOARD
+                  UNLOCK THE FULL PREMIUM BOARD
                 </strong>
               </div>
 

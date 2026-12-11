@@ -28,13 +28,13 @@ export const metadata: Metadata = {
     siteName,
     title: "The Under Over Club",
     description:
-      "Stats. Goals. Profit. Free O/U 2.5 picks when value qualifies plus a members-only published value board.",
+      "Stats. Goals. Profit. Free O/U 2.5 picks when value qualifies plus a members-only Premium Picks board.",
   },
   twitter: {
     card: "summary_large_image",
     title: "The Under Over Club",
     description:
-      "Stats. Goals. Profit. Free daily football picks and a members-only value board.",
+      "Stats. Goals. Profit. Free daily football picks and a members-only Premium Picks board.",
   },
   robots: {
     index: true,

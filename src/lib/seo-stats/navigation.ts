@@ -22,7 +22,7 @@ export const marketLinks = [
 ] as const;
 export const statisticsLinks = [
   {href:"/statistics/free-picks",name:"Free Picks Performance",description:"Published free selections, ROI, profit, average odds and monthly results."},
-  {href:"/statistics/paid-picks",name:"Paid Picks Performance",description:"Published premium model results, ROI and performance by market."},
+  {href:"/statistics/paid-picks",name:"Premium Picks Performance",description:"Published premium model results, ROI and performance by market."},
   ...marketLinks.map(m=>({href:"/statistics/leagues/"+m.slug,name:m.name,description:m.description})),
   {href:"/statistics/leagues",name:"Explore All Leagues",description:"Season statistics for each of the fifteen covered competitions."},
 ];

@@ -229,7 +229,7 @@ export default async function Home() {
           <div className={styles.crown}>♛</div>
           <strong className={styles.membershipPrice}>FROM €2.49</strong>
           <p>
-            Daily, Weekly, Monthly and Yearly access to the same Paid Picks.
+            Daily, Weekly, Monthly and Yearly access to the same Premium Picks.
           </p>
           <Link href="/subscription" className={styles.widgetButton}>
             SEE PLANS

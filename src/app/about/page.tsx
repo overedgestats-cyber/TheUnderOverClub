@@ -173,7 +173,7 @@ export default function AboutPage() {
             <div className={styles.cardHeader}><span>◆</span><small>MEMBERSHIP</small></div>
             <h3>More markets. A wider match board.</h3>
             <p>
-              Paid Picks cover Over/Under 2.5, Both Teams to Score (BTTS),
+              Premium Picks cover Over/Under 2.5, Both Teams to Score (BTTS),
               1X2 and Double Chance. Qualified selections show their supporting
               odds and model estimates. A listed fixture does not automatically
               mean there is a recommended bet.
@@ -199,14 +199,14 @@ export default function AboutPage() {
               the units staked on priced, settled selections.
             </p>
             <p>
-              Our Statistics page reports Free Picks and Paid Picks separately.
+              Our Statistics page reports Free Picks and Premium Picks separately.
               Pending picks do not count toward ROI. We display wins and
               losses alike, so visitors can assess the track record rather
               than relying on a highlight reel.
             </p>
             <p>
               The site-wide header displays an equal-weighted average of
-              Free Picks ROI and Paid Picks ROI. This is different from
+              Free Picks ROI and Premium Picks ROI. This is different from
               the pooled ROI across all picks.
             </p>
           </div>

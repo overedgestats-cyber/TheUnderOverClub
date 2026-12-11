@@ -260,7 +260,7 @@ export default async function GuideArticlePage({
               <strong>ROI TRACKER</strong>
             </div>
             <p>
-              Review settled free and paid selections, profit/loss and ROI.
+              Review settled free and premium selections, profit/loss and ROI.
             </p>
             <Link href="/statistics">VIEW STATISTICS</Link>
           </div>

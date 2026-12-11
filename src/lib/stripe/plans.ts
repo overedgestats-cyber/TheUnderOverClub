@@ -59,7 +59,7 @@ export const PLAN_DEFINITIONS:
       badge:
         null,
       description:
-        "Full Paid Picks access for the purchase date.",
+        "Full Premium Picks and Premium Analytics access for the purchase date.",
     },
 
     weekly: {
@@ -84,7 +84,7 @@ export const PLAN_DEFINITIONS:
       badge:
         null,
       description:
-        "Full Paid Picks access. Renews weekly until cancelled.",
+        "Full Premium Picks and Premium Analytics access. Renews weekly until cancelled.",
     },
 
     monthly: {
@@ -109,7 +109,7 @@ export const PLAN_DEFINITIONS:
       badge:
         "MOST POPULAR",
       description:
-        "Full Paid Picks access. Renews monthly until cancelled.",
+        "Full Premium Picks and Premium Analytics access. Renews monthly until cancelled.",
     },
 
     yearly: {
@@ -134,7 +134,7 @@ export const PLAN_DEFINITIONS:
       badge:
         "BEST VALUE",
       description:
-        "Full Paid Picks access. Renews yearly until cancelled.",
+        "Full Premium Picks and Premium Analytics access. Renews yearly until cancelled.",
     },
   };
 

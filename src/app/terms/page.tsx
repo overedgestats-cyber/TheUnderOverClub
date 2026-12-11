@@ -13,7 +13,7 @@ export default function TermsPage() {
       <h2>1. About the service</h2>
       <p>
         The Under Over Club provides football match analysis, statistical
-        information and prediction content. Free Picks and Paid Picks are
+        information and prediction content. Free Picks and Premium Picks are
         informational products. We do not operate a bookmaker, accept wagers,
         hold betting funds or place bets on behalf of users.
       </p>
@@ -38,12 +38,12 @@ export default function TermsPage() {
       <p>
         Some areas require an account. You are responsible for maintaining
         control of your account and for activity carried out through it. You
-        must not attempt to bypass access controls, share paid-only content at
+        must not attempt to bypass access controls, share premium-only content at
         scale, scrape protected areas, interfere with the service or misuse
         another person's account.
       </p>
 
-      <h2>5. Paid access</h2>
+      <h2>5. Premium access</h2>
       <p>
         The service may offer a Daily Pass and recurring Weekly, Monthly and
         Yearly plans. The checkout page shows the applicable price and billing

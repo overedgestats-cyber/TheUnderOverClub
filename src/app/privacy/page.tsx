@@ -56,7 +56,7 @@ export default function PrivacyPage() {
       <h2>5. How data is used</h2>
       <ul>
         <li>Provide and secure your account.</li>
-        <li>Grant or revoke access to paid features.</li>
+        <li>Grant or revoke access to premium features.</li>
         <li>Process and reconcile subscription events.</li>
         <li>Operate, troubleshoot and improve the service.</li>
         <li>Prevent abuse, fraud and unauthorized access.</li>

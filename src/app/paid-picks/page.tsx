@@ -22,7 +22,7 @@ export default async function PaidPicksPage() {
         eyebrow="MEMBERS ONLY"
         title={
           <>
-            PAID PICKS <span className={styles.gold}>BOARD</span>
+            PREMIUM PICKS <span className={styles.gold}>BOARD</span>
           </>
         }
         subtitle="OFFICIAL PUBLISHED RECOMMENDATIONS ONLY. OPENING THIS PAGE NEVER RECALCULATES THE MODEL."

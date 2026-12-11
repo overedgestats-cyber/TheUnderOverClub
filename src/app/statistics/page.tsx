@@ -2,7 +2,7 @@ import Link from "next/link";
 import {pageMetadata} from "@/lib/seo/metadata";
 import {statisticsLinks} from "@/lib/seo-stats/navigation";
 import styles from "./centre.module.css";
-export const metadata = pageMetadata("Football Statistics & Prediction Results | ROI and League Stats","Explore free and paid picks performance, football league Over 2.5, Under 2.5 and BTTS statistics.","/statistics");
+export const metadata = pageMetadata("Football Statistics & Prediction Results | ROI and League Stats","Explore free and premium picks performance, football league Over 2.5, Under 2.5 and BTTS statistics.","/statistics");
 export default function StatisticsCentre(){
   return <main className={styles.page}>
     <header className={styles.hero}><span className={styles.eyebrow}>FOOTBALL DATA & ANALYTICS</span><h1>Football Statistics &amp; Prediction Results</h1><p>Explore current-season football league statistics, goal trends, BTTS rates and historical prediction results with transparent ROI.</p></header>

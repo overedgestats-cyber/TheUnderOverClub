@@ -68,7 +68,7 @@ export default async function RetroShell({ children }: Props) {
   const stats = (statistics as AnyRecord | null) ?? {};
   const combined = (stats.combined ?? stats.overall ?? stats) as AnyRecord;
 
-  // Equal-weight average of the independently calculated free and paid ROI.
+  // Equal-weight average of the independently calculated free and premium ROI.
   // Do not merge their picks into a single pooled ROI denominator.
   const homeRoiPct = (
     numberValue((stats.free as AnyRecord | undefined)?.roiPct) +
@@ -102,7 +102,7 @@ export default async function RetroShell({ children }: Props) {
           <strong>{hasPaidAccess ? "MEMBER ACCESS" : "GO PREMIUM"}</strong>
           <p>
             {hasPaidAccess
-              ? "Premium analytics and Paid Picks are unlocked."
+              ? "Premium analytics and Premium Picks are unlocked."
               : "Unlock advanced football analytics and the full picks board."}
           </p>
           <Link href={hasPaidAccess ? "/premium" : "/subscription"}>
@@ -118,7 +118,7 @@ export default async function RetroShell({ children }: Props) {
             <div>
               <small>ROI</small>
               <strong className={homeRoiPct < 0 ? styles.negative : styles.positive}>{percent(homeRoiPct)}</strong>
-              <em>FREE + PAID AVG ROI</em>
+              <em>FREE + PREMIUM AVG ROI</em>
             </div>
           </div>
 

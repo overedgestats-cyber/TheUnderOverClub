@@ -42,7 +42,7 @@ export default async function SubscriptionPage() {
             UNLOCK <span className={styles.gold}>PREMIUM</span>
           </>
         }
-        subtitle="EVERY PLAN UNLOCKS THE SAME PREMIUM ANALYTICS AND OFFICIAL PAID PICKS."
+        subtitle="EVERY PLAN UNLOCKS THE SAME PREMIUM ANALYTICS AND OFFICIAL PREMIUM PICKS."
         badge="SECURE CHECKOUT"
         variant="gold"
       />
@@ -78,8 +78,8 @@ export default async function SubscriptionPage() {
               <p>{plan.description}</p>
 
               <ul>
-                <li>FULL PAID PICKS ACCESS</li>
-                <li>ALL THREE PAID MARKETS</li>
+                <li>FULL PREMIUM PICKS ACCESS</li>
+                <li>ALL THREE PREMIUM MARKETS</li>
                 <li>OFFICIAL PUBLISHED PICKS ONLY</li>
                 <li>ADVANCED MATCH FINDER</li><li>MULTI-SEASON ANALYTICS</li><li>MODEL PERFORMANCE EXPLORER</li><li>PERSONAL DASHBOARD &amp; CSV REPORTS</li>
               </ul>
@@ -135,7 +135,7 @@ export default async function SubscriptionPage() {
           </strong>
 
           <p>
-            Daily, Weekly, Monthly and Yearly plans unlock the same premium analytics tools and Paid Picks for their respective access periods.
+            Daily, Weekly, Monthly and Yearly plans unlock the same premium analytics tools and Premium Picks for their respective access periods.
           </p>
 
           <div className={styles.secure}>■ PAYMENTS PROCESSED BY STRIPE</div>
