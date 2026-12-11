@@ -1,0 +1,2 @@
+"use client";
+export default function PremiumError({reset}:{error:Error;reset:()=>void}){return <section style={{padding:24,border:"1px solid #2a404b",borderRadius:12}}><h2>Premium analytics temporarily unavailable</h2><p>Data or membership verification could not be completed. Please try again.</p><button onClick={()=>reset()}>Retry</button></section>}

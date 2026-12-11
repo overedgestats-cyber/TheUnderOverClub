@@ -10,7 +10,7 @@ import styles from "./subscription.module.css";
 
 export const metadata = pageMetadata(
   "Football Picks Membership | Daily, Weekly & Monthly Plans",
-  "Unlock premium football predictions covering Over/Under 2.5, BTTS and Double Chance. Explore Daily Pass, Weekly, Monthly and Yearly plans.",
+  "Access premium football analytics, historical comparisons, model performance reports and published predictions. Daily, Weekly, Monthly and Yearly plans.",
   "/subscription",
 );
 
@@ -42,7 +42,7 @@ export default async function SubscriptionPage() {
             UNLOCK <span className={styles.gold}>PREMIUM</span>
           </>
         }
-        subtitle="UPGRADE YOUR GAME. EVERY PLAN UNLOCKS THE SAME OFFICIAL PAID PICKS."
+        subtitle="EVERY PLAN UNLOCKS THE SAME PREMIUM ANALYTICS AND OFFICIAL PAID PICKS."
         badge="SECURE CHECKOUT"
         variant="gold"
       />
@@ -81,7 +81,7 @@ export default async function SubscriptionPage() {
                 <li>FULL PAID PICKS ACCESS</li>
                 <li>ALL THREE PAID MARKETS</li>
                 <li>OFFICIAL PUBLISHED PICKS ONLY</li>
-                <li>TRANSPARENT STATISTICS</li>
+                <li>ADVANCED MATCH FINDER</li><li>MULTI-SEASON ANALYTICS</li><li>MODEL PERFORMANCE EXPLORER</li><li>PERSONAL DASHBOARD &amp; CSV REPORTS</li>
               </ul>
 
               {isAuthenticated ? (
@@ -116,62 +116,26 @@ export default async function SubscriptionPage() {
           </div>
 
           <div className={styles.featureRows}>
-            <div>
-              <strong>FULL PAID BOARD</strong>
-              <span>FREE</span>
-              <b>PREMIUM</b>
-            </div>
-
-            <div>
-              <p>O/U 2.5, BTTS and Double Chance</p>
-              <span>×</span>
-              <b>✓</b>
-            </div>
-
-            <div>
-              <p>Full member access for the selected period</p>
-              <span>×</span>
-              <b>✓</b>
-            </div>
-
-            <div>
-              <p>Paid performance statistics</p>
-              <span>×</span>
-              <b>✓</b>
-            </div>
-
-            <div>
-              <p>Betslip Calculator</p>
-              <b>✓</b>
-              <b>✓</b>
-            </div>
-
-            <div>
-              <p>Add Paid Picks to the betslip</p>
-              <span>×</span>
-              <b>✓</b>
-            </div>
-
-            <div>
-              <p>Match Comparison on paid pick pages</p>
-              <span>×</span>
-              <b>✓</b>
-            </div>
+            <div><strong>FEATURE</strong><span>FREE</span><b>PREMIUM</b></div>
+            {[
+              ["Basic team statistics","✓","✓"],["Current-season statistics","✓","✓"],["Historical multi-season comparisons","—","✓"],["Advanced statistical filters","—","✓"],["Detailed corners and cards analysis","Limited","✓"],["Provider-reported xG (where available)","—","✓"],["Advanced head-to-head analysis","Limited","✓"],["Custom match watchlist","—","✓"],["Personalised football dashboard","—","✓"],["Historical report export (CSV / Excel compatible)","—","✓"],["Advanced model performance breakdown","—","✓"],["Full daily prediction board","—","✓"],["Public historical ROI","✓","✓"],["Betslip calculator","✓","✓"],
+            ].map(([label,free,paid])=><div key={label}><p>{label}</p><span>{free}</span><b>{paid}</b></div>)}
           </div>
+          <p>Historical data and xG availability depend on provider coverage. Premium event reports use up to 60 completed matches per selection.</p>
+          <Link className={styles.button} href="/premium">OPEN PREMIUM ANALYTICS</Link>
         </article>
 
         <article className={styles.checkoutPanel}>
           <div className={styles.trophy}>♛</div>
 
           <strong>
-            SAME PICKS.
+            SAME PREMIUM ACCESS.
             <br />
             CHOOSE YOUR ACCESS PERIOD.
           </strong>
 
           <p>
-            Daily, Weekly, Monthly and Yearly plans all unlock the same Paid
-            Picks.
+            Daily, Weekly, Monthly and Yearly plans unlock the same premium analytics tools and Paid Picks for their respective access periods.
           </p>
 
           <div className={styles.secure}>■ PAYMENTS PROCESSED BY STRIPE</div>

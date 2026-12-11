@@ -122,7 +122,7 @@ export default async function AccountPage() {
 
           <div className={styles.actions}>
             {entitlement.hasPaidAccess ? (
-              <Link href="/paid-picks">OPEN PAID PICKS</Link>
+              <><Link href="/premium">OPEN PREMIUM ANALYTICS</Link><Link href="/paid-picks">OPEN PAID PICKS</Link></>
             ) : (
               <Link href="/subscription">VIEW PLANS</Link>
             )}

@@ -7,6 +7,7 @@ const groups=[
  {name:"MAIN",items:[{href:"/",label:"Home",icon:"⌂"},{href:"/analysis",label:"Match Centre",icon:"▦"},{href:"/search",label:"Search",icon:"⌕"}]},
  {name:"PREDICTIONS",items:[{href:"/today",label:"Free Picks",icon:"◎"},{href:"/paid-picks",label:"Paid Picks",icon:"◆"},{href:"/predictions",label:"Prediction Archive",icon:"▤"},{href:"/statistics/free-picks",label:"Free Results",icon:"▥"},{href:"/statistics/paid-picks",label:"Paid Results",icon:"▥"}]},
  {name:"FOOTBALL STATISTICS",items:[{href:"/statistics",label:"Statistics Centre",icon:"▥"},{href:"/statistics/leagues",label:"League Season Hubs",icon:"★"},{href:"/statistics/teams",label:"Team Statistics",icon:"◇"},{href:"/statistics/compare",label:"Team Comparison",icon:"⇄"}]},
+ {name:"PREMIUM",items:[{href:"/premium",label:"Premium Analytics",icon:"◆"}]},
  {name:"CLUB",items:[{href:"/guides",label:"Guides",icon:"▤"},{href:"/game",label:"Penalty Shootout",icon:"◉"},{href:"/subscription",label:"Subscription",icon:"◆"},{href:"/about",label:"About",icon:"○"}]}
 ];
 export default function RetroNavigation({signedIn,mobile=false}:{signedIn:boolean;mobile?:boolean}){

@@ -102,11 +102,11 @@ export default async function RetroShell({ children }: Props) {
           <strong>{hasPaidAccess ? "MEMBER ACCESS" : "GO PREMIUM"}</strong>
           <p>
             {hasPaidAccess
-              ? "Paid Picks are unlocked for this account."
-              : "Unlock the complete official picks board."}
+              ? "Premium analytics and Paid Picks are unlocked."
+              : "Unlock advanced football analytics and the full picks board."}
           </p>
-          <Link href={hasPaidAccess ? "/paid-picks" : "/subscription"}>
-            {hasPaidAccess ? "OPEN PAID PICKS" : "UPGRADE NOW"}
+          <Link href={hasPaidAccess ? "/premium" : "/subscription"}>
+            {hasPaidAccess ? "OPEN PREMIUM" : "UPGRADE NOW"}
           </Link>
         </div>
       </header>
