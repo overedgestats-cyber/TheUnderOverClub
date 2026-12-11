@@ -2,7 +2,8 @@ import "server-only";
 
 import { unstable_cache } from "next/cache";
 
-type ApiFixture = {
+export type ApiFixture = {
+  teams?: { home?: { id?: number; name?: string; logo?: string }; away?: { id?: number; name?: string; logo?: string } };
   fixture?: {
     id?: number;
     date?: string;
@@ -185,6 +186,21 @@ async function fetchLeagueSeason(
   return payload.response ?? [];
 }
 
+// Share the completed-fixture cache between league and team statistics.
+const cachedLeagueFixtures = unstable_cache(
+  async (id: number, season: number) => {
+    const league = LEAGUES.find((item) => item.id === id);
+    if (!league) throw new Error("Unsupported league");
+    return fetchLeagueSeason(league, season);
+  },
+  ["seo-completed-league-fixtures-v1"],
+  { revalidate: CACHE_SECONDS },
+);
+
+export function getCompletedLeagueFixtures(id: number, season: number) {
+  return cachedLeagueFixtures(id, season);
+}
+
 export function getCurrentEuropeanSeasonStartYear(now = new Date()) {
   const year = now.getUTCFullYear();
   const month = now.getUTCMonth() + 1;
@@ -269,8 +285,8 @@ async function calculateRankings(
     const league = LEAGUES[index];
 
     try {
-      const fixtures = await fetchLeagueSeason(
-        league,
+      const fixtures = await getCompletedLeagueFixtures(
+        league.id,
         seasonStartYear,
       );
 
