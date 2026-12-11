@@ -25,6 +25,7 @@ export type ApiFootballFixture = {
     date: string;
     timestamp?: number;
     timezone?: string;
+    venue?: { name?: string | null };
     status?: {
       long?: string;
       short?: string;
@@ -58,7 +59,7 @@ export type ApiFootballFixture = {
     home: number | null;
     away: number | null;
   };
-  score?: unknown;
+  score?: { halftime?: { home?: number | null; away?: number | null } };
 };
 
 export type ApiFootballOddsResponse = {
