@@ -3,8 +3,8 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { getPublicFreePicks } from "@/lib/free-picks/public-free-picks";
 
 export const metadata = pageMetadata(
-  "Today’s Free Football Picks | Over/Under 2.5 Goals",
-  "View today's free Over/Under 2.5 football predictions, published odds and model confidence. Explore transparent historical ROI and settled results.",
+  "Today's Free Football Predictions & Tips",
+  "See today's published free football tips for Over/Under 2.5 goals, with match analysis, model probabilities, original odds, live scores and results.",
   "/today",
 );
 
