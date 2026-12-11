@@ -186,7 +186,7 @@ export function summarizePerformance(
   const oddsRows =
     rows.filter(
       (row) =>
-        row.odds !== null,
+        row.odds !== null && Number.isFinite(Number(row.odds)) && Number(row.odds) > 1,
     );
 
   const averageOdds =
