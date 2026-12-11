@@ -1,4 +1,6 @@
 import Link from "next/link";
+import LiveMatchScore from "@/components/live-scores/LiveMatchScore";
+
 import { AddToBetslip } from "@/components/betslip/Betslip";
 import { predictionArchivePath, predictionPath } from "@/lib/free-picks/prediction-url";
 
@@ -249,7 +251,9 @@ export default function TodayFreePicks({
                       <div className={styles.finalScore}>
                         FT {score}
                       </div>
-                    ) : null}
+                    ) : (
+                      <LiveMatchScore fixtureId={pick.fixtureId} kickoffAt={pick.kickoffAt} resultStatus={pick.resultStatus} />
+                    )}
 
                     <div className={styles.selection}>
                       <span>PICK:</span>
