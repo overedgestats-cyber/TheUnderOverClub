@@ -10,12 +10,13 @@ const MARKET_NAMES: Record<string, string> = {
   double_chance: "DOUBLE CHANCE",
 };
 
-function dateSofia(value: string | null): string {
+function dateCentral(value: string | null): string {
   if (!value) return "—";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "—";
   return new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Europe/Sofia",
+    timeZone: "Europe/Berlin",
+    timeZoneName: "short",
     year: "numeric",
     month: "short",
     day: "2-digit",
@@ -36,7 +37,7 @@ export default function VoidHistoryPanel({ picks }: { picks: VoidPickHistoryRow[
           <table className={styles.table}>
             <thead>
               <tr>
-                <th scope="col">KICKOFF (SOFIA)</th>
+                <th scope="col">KICKOFF (CET / CEST)</th>
                 <th scope="col">MATCH / LEAGUE</th>
                 <th scope="col">PICK</th>
                 <th scope="col">ODDS</th>
@@ -46,7 +47,7 @@ export default function VoidHistoryPanel({ picks }: { picks: VoidPickHistoryRow[
             <tbody>
               {picks.map((pick) => (
                 <tr key={pick.id}>
-                  <td>{dateSofia(pick.kickoffAt ?? pick.publishedAt)}</td>
+                  <td>{dateCentral(pick.kickoffAt ?? pick.publishedAt)}</td>
                   <td>
                     <strong>{pick.match}</strong>
                     <small>{pick.competition}</small>
