@@ -89,6 +89,9 @@ function watch(id: number, kickoff: number) {
   };
 }
 
+export function useLiveScoreSnapshot() { return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot); }
+export function watchLiveScore(id:number, kickoff:number) { return watch(id,kickoff); }
+
 function statusText(status: string, elapsed: number | null) {
   if (active.has(status)) {
     if (status === "P") return "PENALTIES";
