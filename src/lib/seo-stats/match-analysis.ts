@@ -70,3 +70,19 @@ export function statusLabel(status:string) {
   return ({NS:"Scheduled",TBD:"Kickoff to be confirmed",FT:"Full-time",HT:"Half-time","1H":"First half","2H":"Second half",LIVE:"In progress",PST:"Postponed",CANC:"Cancelled",ABD:"Abandoned",SUSP:"Suspended",INT:"Interrupted",AWD:"Awarded",WO:"Walkover"} as Record<string,string>)[status]??status;
 }
 export const kickoffFormat=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Berlin",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZoneName:"short"});
+
+// Select the current/next scheduled round, not every future season fixture.
+// Round identifiers include the competition phase (e.g. Regular Season - 15).
+export function getUpcomingRound(matches: PublicMatch[], now=Date.now()) {
+  const live = new Set(["1H","HT","2H","ET","BT","P","LIVE"]);
+  const scheduled = (m:PublicMatch) => m.status==="NS" && Date.parse(m.date)>=now-8*3600000;
+  const inPlay = (m:PublicMatch) => live.has(m.status) && Date.parse(m.date)>=now-8*3600000;
+  const candidates = matches.filter(m=>scheduled(m)||inPlay(m)).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)||a.id-b.id);
+  const anchor = candidates[0];
+  if (!anchor) return {round:null, matches:[] as PublicMatch[]};
+  const round = anchor.round?.trim() || null;
+  const start = Date.parse(anchor.date);
+  // Missing round metadata: use a bounded three-day window rather than all fixtures.
+  const selected = matches.filter(m=>round ? m.round?.trim()===round && !["CANC","ABD","PST","TBD","SUSP","INT"].includes(m.status) : (scheduled(m)||inPlay(m)) && Date.parse(m.date)<=start+72*3600000);
+  return {round, matches:selected.sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)||a.id-b.id)};
+}
