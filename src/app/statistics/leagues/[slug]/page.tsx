@@ -1,4 +1,6 @@
 import Link from "next/link";
+import LeagueSeasonHub from "@/components/seo/LeagueSeasonHub";
+import {teamLeagues} from "@/lib/seo-stats/team-stats";
 import {notFound} from "next/navigation";
 import {pageMetadata} from "@/lib/seo/metadata";
 import {leagueLinks,marketLinks} from "@/lib/seo-stats/navigation";
@@ -11,6 +13,8 @@ export async function generateMetadata({params}:Props){const {slug}=await params
 export default async function LeaguePage({params}:Props){
   const {slug}=await params;const market=marketLinks.find(m=>m.slug===slug);const league=leagueLinks.find(l=>l.slug===slug);
   if(!market&&!league)notFound();
+  const hubLeague=teamLeagues.find(l=>l.slug===slug);
+  if(hubLeague)return <LeagueSeasonHub league={hubLeague}/>;
   const season=getCurrentEuropeanSeasonStartYear();
   const data=await getOver25LeagueRankings(season);
   const row=league?data.rankings.find(r=>r.key===league.key):undefined;
