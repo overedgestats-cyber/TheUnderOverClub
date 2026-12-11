@@ -1,0 +1,72 @@
+import "server-only";
+import { unstable_cache } from "next/cache";
+import { getLeagueSeasonFixtures } from "@/lib/api-football/client";
+import { getCompletedLeagueFixtures, getCurrentEuropeanSeasonStartYear } from "./over25-leagues";
+import { teamLeagues, summarize, type TeamLeague, type TeamMatch } from "./team-stats";
+
+export { teamLeagues, summarize, getCurrentEuropeanSeasonStartYear };
+type Club = { id: number; name: string };
+export type PublicMatch = { id: number; date: string; status: string; home: Club; away: Club; homeScore: number | null; awayScore: number | null };
+const excluded = new Set(["TBD","PST","CANC","ABD","AWD","WO"]);
+function slugify(name: string) {
+  return name.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,70) || "team";
+}
+export function matchPath(league: TeamLeague, season: number, match: PublicMatch) {
+  return "/analysis/"+league.slug+"/"+season+"/"+slugify(match.home.name)+"-vs-"+slugify(match.away.name)+"-"+match.id;
+}
+export function teamLink(league: TeamLeague, club: Club) {
+  return "/statistics/teams/"+league.slug+"/"+club.name.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")+"-"+club.id;
+}
+const loadSchedule = unstable_cache(async (id: number, season: number) => {
+  const league=teamLeagues.find(l=>l.id===id);
+  if(!league) throw new Error("Unsupported league");
+  const source=await getLeagueSeasonFixtures(id,season);
+  const matches=new Map<number,PublicMatch>();
+  for(const item of source) {
+    const f=item.fixture, h=item.teams?.home, a=item.teams?.away;
+    if(item.league?.id!==id || !Number.isSafeInteger(f?.id) || !Number.isFinite(Date.parse(f?.date??"")) || !Number.isSafeInteger(h?.id)||!Number.isSafeInteger(a?.id)||!h?.name||!a?.name||!f.status?.short) continue;
+    const valid=(n:number|null|undefined)=>typeof n==="number"&&Number.isInteger(n)&&n>=0?n:null;
+    matches.set(f.id,{id:f.id,date:f.date,status:f.status.short,home:{id:h.id,name:h.name},away:{id:a.id,name:a.name},homeScore:valid(item.goals?.home),awayScore:valid(item.goals?.away)});
+  }
+  if(!matches.size)throw new Error("League schedule temporarily unavailable");
+  return { league, season, updatedAt:new Date().toISOString(),matches:[...matches.values()].sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)||a.id-b.id) };
+},["public-football-season-schedule-v1"],{revalidate:10800});
+
+export function getMatchLeague(league: TeamLeague, season=getCurrentEuropeanSeasonStartYear()) {
+  return loadSchedule(league.id,season);
+}
+
+export async function getMatchDirectory() {
+  const settled=await Promise.allSettled(teamLeagues.map(l=>getMatchLeague(l)));
+  const groups=settled.flatMap(r=>r.status==="fulfilled"?[r.value]:[]);
+  if(!groups.length)throw new Error("Match schedules temporarily unavailable");
+  return {groups,partial:groups.length!==teamLeagues.length};
+}
+export function isCompleted(m:PublicMatch) {
+  return m.status==="FT" && m.homeScore!==null && m.awayScore!==null;
+}
+export function preMatchHistory(matches:PublicMatch[], match:PublicMatch, teamId:number):TeamMatch[] {
+  return matches.filter(m=>m.id!==match.id&&isCompleted(m)&&Date.parse(m.date)<Date.parse(match.date)&&(m.home.id===teamId||m.away.id===teamId))
+    .sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))
+    .map(m=>{const home=m.home.id===teamId;const other=home?m.away:m.home;return {id:m.id,date:m.date,opponent:other.name,opponentId:other.id,home,scored:(home?m.homeScore:m.awayScore)!,conceded:(home?m.awayScore:m.homeScore)!}});
+}
+export function canIndexMatch(matches:PublicMatch[], match:PublicMatch, now=Date.now()) {
+  return !excluded.has(match.status) && Date.parse(match.date)<=now+14*86400000 &&
+    preMatchHistory(matches,match,match.home.id).length>=3 &&
+    preMatchHistory(matches,match,match.away.id).length>=3;
+}
+export async function previousMeetings(league:TeamLeague,season:number,matches:PublicMatch[],match:PublicMatch) {
+  const samePair=(m:PublicMatch)=>(m.home.id===match.home.id&&m.away.id===match.away.id)||(m.home.id===match.away.id&&m.away.id===match.home.id);
+  const previous=await getCompletedLeagueFixtures(league.id,season-1).catch(()=>null);
+  const prior:PublicMatch[]=[];
+  for(const m of previous??[]) {
+    const h=m.teams?.home,a=m.teams?.away,f=m.fixture,hs=m.goals?.home,as=m.goals?.away;
+    if(typeof f?.id!=="number"||!f.date||!Number.isFinite(Date.parse(f.date))||f.status?.short!=="FT"||typeof h?.id!=="number"||typeof a?.id!=="number"||!h.name||!a.name||typeof hs!=="number"||typeof as!=="number")continue;
+    prior.push({id:f.id,date:f.date,status:"FT",home:{id:h.id,name:h.name},away:{id:a.id,name:a.name},homeScore:hs,awayScore:as});
+  }
+  return { previousSeasonAvailable:previous!==null, meetings:[...matches,...prior].filter(m=>m.id!==match.id&&isCompleted(m)&&samePair(m)&&Date.parse(m.date)<Date.parse(match.date)).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,6) };
+}
+export function statusLabel(status:string) {
+  return ({NS:"Scheduled",TBD:"Kickoff to be confirmed",FT:"Full-time",HT:"Half-time","1H":"First half","2H":"Second half",LIVE:"In progress",PST:"Postponed",CANC:"Cancelled",ABD:"Abandoned",SUSP:"Suspended",INT:"Interrupted",AWD:"Awarded",WO:"Walkover"} as Record<string,string>)[status]??status;
+}
+export const kickoffFormat=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Berlin",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZoneName:"short"});
