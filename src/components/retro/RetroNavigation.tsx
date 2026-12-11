@@ -8,6 +8,7 @@ const items = [
   { href: "/", label: "Home" },
   { href: "/today", label: "Free Picks" },
   { href: "/paid-picks", label: "Paid Picks" },
+  { href: "/analysis", label: "Match Analysis" },
   { href: "/statistics", label: "Statistics" },
   { href: "/guides", label: "Guides" },
   { href: "/game", label: "Game" },
