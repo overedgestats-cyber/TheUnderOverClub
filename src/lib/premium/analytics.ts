@@ -84,3 +84,47 @@ export function breakdown(rows:ModelRow[],group:(r:ModelRow)=>string){
   return {label,total:summary.totalPicks,settled:summary.settledPicks,void:summary.void,pending:summary.pendingPicks,priced,avgOdds:summary.averageOdds,units:summary.unitsProfit,roi:priced?summary.roiPct:null};
  }).sort((a,b)=>b.total-a.total||a.label.localeCompare(b.label));
 }
+
+type XgMatch={id:number;date:string;homeId:number;awayId:number;home:string;away:string;homeXg:number;awayXg:number;homeGoals:number;awayGoals:number};
+type XgTeamMatch={id:number;date:string;opponent:string;home:boolean;xg:number;xga:number;gf:number;ga:number};
+export function summarizeXg(rows:XgTeamMatch[]){
+ const n=rows.length;
+ const sum=(key:"xg"|"xga"|"gf"|"ga")=>rows.reduce((s,r)=>s+r[key],0);
+ const xg=sum("xg"),xga=sum("xga"),gf=sum("gf"),ga=sum("ga");
+ return {n,xg:avg(xg,n),xga:avg(xga,n),xgd:avg(xg-xga,n),gf:avg(gf,n),ga:avg(ga,n),finishing:avg(gf-xg,n),conceding:avg(ga-xga,n),totalXg:xg,totalXga:xga};
+}
+export function xgTeamRows(matches:XgMatch[],id:number):XgTeamMatch[]{
+ return matches.filter(m=>m.homeId===id||m.awayId===id).map(m=>{
+  const home=m.homeId===id;
+  return {id:m.id,date:m.date,opponent:home?m.away:m.home,home,xg:home?m.homeXg:m.awayXg,xga:home?m.awayXg:m.homeXg,gf:home?m.homeGoals:m.awayGoals,ga:home?m.awayGoals:m.homeGoals};
+ }).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+}
+export async function xgReport(g:SeasonData){
+ const completed=g.matches.filter(isCompleted).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date)||a.id-b.id);
+ const map=new Map(completed.map(m=>[m.id,m]));
+ const ids=completed.map(m=>m.id);
+ const batches:number[][]=[];
+ for(let i=0;i<ids.length;i+=20)batches.push(ids.slice(i,i+20).sort((a,b)=>a-b));
+ const matches:XgMatch[]=[];const seen=new Set<number>();let failed=0;
+ // Reuse cached provider batches and keep concurrent request volume bounded.
+ for(let i=0;i<batches.length;i+=3){
+  const results=await Promise.allSettled(batches.slice(i,i+3).map(detailBatch));
+  for(const result of results){
+   if(result.status==="rejected"){failed++;continue;}
+   for(const row of result.value){
+    const m=map.get(row.fixture.id);
+    if(!m||seen.has(m.id)||row.league.id!==g.league.id||row.league.season!==g.season||row.fixture.status?.short!=="FT"||row.teams.home.id!==m.home.id||row.teams.away.id!==m.away.id)continue;
+    seen.add(m.id);
+    const xg=(id:number)=>numeric(row.statistics?.find(s=>s.team?.id===id)?.statistics?.find(s=>["expected_goals","xg"].includes(s.type?.trim().toLowerCase().replace(/\s+/g,"_")??""))?.value,true);
+    const h=xg(m.home.id),a=xg(m.away.id);
+    if(h===null||a===null)continue;
+    matches.push({id:m.id,date:m.date,homeId:m.home.id,awayId:m.away.id,home:m.home.name,away:m.away.name,homeXg:h,awayXg:a,homeGoals:m.homeScore!,awayGoals:m.awayScore!});
+   }
+  }
+ }
+ const teams=[...new Map(completed.flatMap(m=>[m.home,m.away]).map(t=>[t.id,t])).values()].map(t=>{
+  const rows=xgTeamRows(matches,t.id),played=completed.filter(m=>m.home.id===t.id||m.away.id===t.id).length;
+  return {id:t.id,name:t.name,played,overall:summarizeXg(rows),home:summarizeXg(rows.filter(r=>r.home)),away:summarizeXg(rows.filter(r=>!r.home)),recent:summarizeXg(rows.slice(0,5)),rows};
+ }).sort((a,b)=>(b.overall.xgd??-Infinity)-(a.overall.xgd??-Infinity)||a.name.localeCompare(b.name));
+ return {requested:ids.length,received:seen.size,covered:matches.length,failed,teams,matches};
+}

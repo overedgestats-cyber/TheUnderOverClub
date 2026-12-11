@@ -118,7 +118,7 @@ export default async function SubscriptionPage() {
           <div className={styles.featureRows}>
             <div><strong>FEATURE</strong><span>FREE</span><b>PREMIUM</b></div>
             {[
-              ["Basic team statistics","✓","✓"],["Current-season statistics","✓","✓"],["Historical multi-season comparisons","—","✓"],["Advanced statistical filters","—","✓"],["Detailed corners and cards analysis","Limited","✓"],["Provider-reported xG (where available)","—","✓"],["Advanced head-to-head analysis","Limited","✓"],["Custom match watchlist","—","✓"],["Personalised football dashboard","—","✓"],["Historical report export (CSV / Excel compatible)","—","✓"],["Advanced model performance breakdown","—","✓"],["Full daily prediction board","—","✓"],["Public historical ROI","✓","✓"],["Betslip calculator","✓","✓"],
+              ["Basic team statistics","✓","✓"],["Current-season statistics","✓","✓"],["Historical multi-season comparisons","—","✓"],["Advanced statistical filters","—","✓"],["Detailed corners and cards analysis","Limited","✓"],["Dedicated xG / xGA analytics (where available)","—","✓"],["Advanced head-to-head analysis","Limited","✓"],["Custom match watchlist","—","✓"],["Personalised football dashboard","—","✓"],["Historical report export (CSV / Excel compatible)","—","✓"],["Advanced model performance breakdown","—","✓"],["Full daily prediction board","—","✓"],["Public historical ROI","✓","✓"],["Betslip calculator","✓","✓"],
             ].map(([label,free,paid])=><div key={label}><p>{label}</p><span>{free}</span><b>{paid}</b></div>)}
           </div>
           <p>Historical data and xG availability depend on provider coverage. Premium event reports use up to 60 completed matches per selection.</p>
