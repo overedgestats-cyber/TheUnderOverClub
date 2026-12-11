@@ -1,4 +1,6 @@
 import Link from "next/link";
+import LiveMatchScore from "@/components/live-scores/LiveMatchScore";
+
 import { AddToBetslip } from "@/components/betslip/Betslip";
 import MatchComparison from "@/components/paid-picks/MatchComparison";
 import { notFound } from "next/navigation";
@@ -214,6 +216,7 @@ export default async function PaidPickPage({ params }: Props) {
 
       <section className={styles.panel}>
         <h2>Result and settlement</h2>
+        {!score && <LiveMatchScore fixtureId={pick.fixtureId} kickoffAt={pick.kickoffAt} resultStatus={pick.resultStatus} />}
         {score && <p>Final score <strong>{pick.home} {score} {pick.away}</strong></p>}
         <p>Pick result <strong>{result.charAt(0).toUpperCase() + result.slice(1)}</strong></p>
         {pick.unitProfit !== null && <p>Net return {pick.unitProfit.toFixed(2)} units</p>}
